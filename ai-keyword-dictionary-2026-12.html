@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12 月 AI 关键词增量词典 — AI 能力地图</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fff; --paper-2:#f7f8fa; --paper-3:#f1f3f6;
+  --line:rgba(17,24,39,.10); --line-2:rgba(17,24,39,.20);
+  --text:#111827; --text-2:#4b5565; --text-3:#6b7487;
+  --accent:#4f46e5; --accent-soft:#eef0fd; --danger:#be123c;
+  --dur-1:150ms; --ease:cubic-bezier(.22,1,.36,1);
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter','Noto Sans SC',-apple-system,system-ui,sans-serif;background:var(--paper);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:52px}
+.nav a{font-family:var(--mono);font-size:12px;color:var(--text);text-decoration:none;padding:5px 10px;border:1px solid var(--line);border-radius:6px}
+.nav a:hover{background:var(--paper-3)}
+.nav span{font-family:var(--mono);font-size:12px;color:var(--text-3)}
+.main{max-width:1120px;margin:auto;padding:38px 24px 80px}
+header.page{margin-bottom:8px}
+.kicker{font-family:var(--mono);font-size:12px;color:var(--text-3);margin-bottom:8px}
+h1{font-size:30px;font-weight:500;letter-spacing:-.01em;margin-bottom:10px}
+.lead{font-size:14px;color:var(--text-2);max-width:760px}
+.note{margin-top:14px;border-left:2px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 6px 6px 0;font-size:13px;color:var(--text-2);max-width:820px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:24px 0 6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{font-family:var(--mono);font-size:12px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--text-2);cursor:pointer;transition:background-color var(--dur-1) var(--ease)}
+.tab:hover{background:var(--paper-3)}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.search{flex:1;min-width:200px}
+.search input{width:100%;font-size:14px;padding:8px 12px;border:1px solid var(--line-2);border-radius:6px;font-family:inherit;color:var(--text)}
+.search input:focus{border-color:var(--accent);outline:none}
+.count{font-family:var(--mono);font-size:12px;color:var(--text-3);margin:8px 0 16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{text-align:left;font-family:var(--mono);font-size:11px;font-weight:400;color:var(--text-3);padding:8px 12px;border-bottom:1px solid var(--line-2);white-space:nowrap}
+tbody td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:hover{background:var(--paper-2)}
+.term{font-weight:500;white-space:nowrap}
+.term small{display:block;font-family:var(--mono);font-size:11px;color:var(--text-3);font-weight:400;margin-top:2px}
+.cat{font-family:var(--mono);font-size:11px;color:var(--text-2);border:1px solid var(--line);border-radius:4px;padding:2px 6px;white-space:nowrap}
+.old{color:var(--text-3);font-size:13px}
+.act{color:var(--text)}
+.tag{font-family:var(--mono);font-size:11px;padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--text-2)}
+.tag.new{color:#0e7490;border-color:rgba(14,116,144,.3)}
+.tag.chg{color:#b45309;border-color:rgba(180,83,9,.3)}
+.tag.down{color:var(--danger);border-color:rgba(190,18,60,.25)}
+.wrap{overflow-x:auto}
+.empty{padding:32px;text-align:center;color:var(--text-3);font-size:14px}
+footer{max-width:1120px;margin:auto;padding:32px 24px 60px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--text-3);display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:var(--text-2);text-decoration:none}
+footer a:hover{color:var(--accent)}
+@media(max-width:720px){h1{font-size:24px}.main{padding:26px 16px 60px}thead th:nth-child(2){display:none}tbody td:nth-child(2){display:none}}
+</style>
+</head>
+<body>
+<div class="nav"><div class="nav-inner"><a href="index.html">← 返回能力地图</a><span>词典 · 2026-12 增量版</span></div></div>
+<main class="main">
+  <header class="page">
+    <div class="kicker">DICTIONARY · 2026-09 → 2026-12</div>
+    <h1>12 月 AI 关键词增量词典</h1>
+    <p class="lead">只收录三件事：<strong>9 月之后新出现的词</strong>、<strong>旧词但含义变了的词</strong>、<strong>该降温的词</strong>。完整基线见 9 月版。</p>
+    <div class="note">
+      口径：截至 2026-12-01。每条都写「旧机制」而不是只写定义——因为 2026 年大量新词是旧机制换了名字；分不清这两者，就会把重新包装当成能力跃迁。数字均带「约」，上线前应回到一手来源复核。
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tabs" id="tabs"></div>
+    <div class="search"><input id="q" type="search" placeholder="搜索术语、旧机制或行动…" aria-label="搜索"></div>
+  </div>
+  <div class="count" id="count"></div>
+  <div class="wrap"><table>
+    <thead id="thead"></thead>
+    <tbody id="tbody"></tbody>
+  </table></div>
+  <div class="empty" id="empty" style="display:none">没有匹配的词条</div>
+</main>
+<footer>
+  <span>AI 能力地图 2026.12 · 词典增量版校准 2026-12-01</span>
+  <span><a href="ai-keyword-dictionary-2026-09.html">查看 9 月版（基线）</a> · <a href="ai-capability-drills.html">实操训练</a> · <a href="ai-capability-quiz.html">分层测验</a></span>
+</footer>
+<script>
+const DATA={
+new:[
+ {t:'AAIF 智能体互操作基金会',e:'Agentic AI Foundation',c:'治理/标准',o:'各厂商自建插件体系与私有集成',a:'Linux 基金会下的基金会握有十个厂商中立项目，覆盖 API、能力包、连接、路由、执行五层；2026-10 一次性接收 Agent Skills、Open Responses、OpenEnv、OpenSandbox 四个项目。',p:'选型时先看目标能力属于哪一层，再找该层的标准项目，而不是追单一厂商。'},
+ {t:'Open Responses',e:'',c:'API 层',o:'各家 function calling 形状不一致，每接一个模型改一次代码',a:'把消息、工具调用、结构化输出的 API 形状标准化，成为可替换模型的基础。',p:'合同或架构里写清「按 Open Responses 兼容」，为换模型留出退路。'},
+ {t:'Agent Skills',e:'agentskills.io',c:'能力包',o:'提示词库、Runbook、内部模板散落在文档里',a:'把流程知识封装成可发现、可按需加载的文件资源：探索期只读名称与描述，命中任务才展开指令与脚本。约百万级技能、近三亿次安装、70+ 平台接入。',p:'把可复用流程资产化：命名、作用域、版本、与评测挂钩，否则装得越多越乱。'},
+ {t:'AGENTS.md',e:'',c:'能力包',o:'给 AI 编程工具反复粘贴同一段上下文',a:'仓库级常驻指令：进入该仓库的 agent 无条件读取，用来约束架构、测试与提交规范。',p:'和 Skills 分工：常驻规则进 AGENTS.md，长尾流程做成 Skills，别让上下文爆掉。'},
+ {t:'MCP 无状态化 + MRTR',e:'2026-07 规范',c:'连接层',o:'有状态长连接，难路由、难审计、难弹性扩缩',a:'协议核心改为无状态请求响应，引入多轮往返（MRTR），授权对齐 OAuth2/OIDC，可部署在无服务器与边缘。',p:'私有化与审计需求强的客户，这是可讲清的技术卖点；同时意味着客户端要自己管更多状态。'},
+ {t:'MCP Apps / Tasks',e:'',c:'连接层',o:'工具只能返回纯文本',a:'工具可返回交互式 UI；Tasks 扩展支持长任务的生命周期管理，进入版本化扩展框架。',p:'长任务与「工具内置界面」是两个新交互面，需单独设计中断、恢复与权限。'},
+ {t:'A2A 1.0',e:'Agent-to-Agent',c:'连接层',o:'Agent 之间靠人工复制粘贴协作',a:'稳定版加入签名 Agent Card 与多租户，用于跨组织、跨框架的发现与委派；但真实渗透率低（全网 agent card 以百计，合规约七成）。',p:'别把「支持 A2A」写进卖点却不验证对方是否真的接；先做单组织内闭环。'},
+ {t:'OpenSandbox',e:'',c:'执行层',o:'自己在容器里拼隔离，粒度靠自觉',a:'面向 agent 生成代码的隔离执行规范，统一网络、文件、进程与凭证的边界表达。',p:'安全方案里要写隔离到什么粒度；只做进程隔离等于没隔离。'},
+ {t:'OpenEnv',e:'',c:'执行层',o:'训练与评测环境各搞一套，无法复现',a:'强化学习/评测环境的通用规范，让 agent 能力可在可比环境中训练与复现。',p:'做垂类能力时，环境比模型更决定可复现性。'},
+ {t:'Agent Router / agentgateway',e:'',c:'路由层',o:'切换供应商要改业务代码',a:'把「请求走哪个模型/供应商」抽成独立层：按成本、延迟、区域与合规路由，并统一限流与观测。',p:'分层路由落地靠这一层；也是成本优化最先见效的地方。'},
+ {t:'Trajectory（轨迹）与 Fork 回放',e:'',c:'可观测',o:'可覆盖的文本日志，出事后无法还原决策序列',a:'仅追加的事件日志：不可变、可按版本回放、可 Fork 出分支复现某次失败。',p:'客诉、法务与审计要的都是这份可回溯证据；产品上对应「会话回放」。'},
+ {t:'PTC 代码化工具调用',e:'Programmatic Tool Calling',c:'工具调用',o:'声明式 JSON Schema 逐次往返',a:'模型用代码编排循环与分支，一次完成多步工具调用，减少往返；代价是执行面扩大，必须配套沙箱与审计。',p:'评估收益时同时算往返次数下降与新的执行风险，别只报「少了几轮」。'},
+ {t:'B2A',e:'Business-to-Agent',c:'商业分发',o:'SEO/GEO、应用商店、人工比价',a:'Agent 成为直接买家与调用方：需要机器可读的能力声明（llms.txt）、可调用接口（MCP server/API）与可被比价的定价。',p:'把「被 agent 选中」当渠道做：能力声明含限制、失败说明与版本，而不是营销文案。'},
+ {t:'Agentic OS / 端侧智能体',e:'',c:'终端形态',o:'以 App 为调度单位的操作系统',a:'调度对象从进程转向意图与任务，出现智能体电脑、机器人手机等形态；界面从必经之路变成备选项。',p:'交互设计要处理「用户不打开 App 也能完成任务」后的状态可见性与容错。'},
+ {t:'Agent 准入（Admission）',e:'',c:'治理',o:'插件市场的签名与人工审核',a:'十个标准项目提供了格式，但没有任何一个规定「谁能发布制品、加载后能碰什么」——准入仍由宿主产品自己定。',p:'准入四要素：发布者身份、版本与审查记录、可达资源范围、可撤销性。这是差异化，不是合规负担。'},
+ {t:'分层路由',e:'Decision Model + Flagship',c:'成本',o:'一个模型打全场，按单价×次数算成本',a:'高频简单任务给廉价档、复杂推理给旗舰；有效单位成本可降一个数量级，但要多算重试、校验与人工复核。',p:'选型表里加两栏：路由策略、一次任务的有效成本，而不是只比单价。'},
+ {t:'Digital Omnibus on AI',e:'EU 2026/1744',c:'合规',o:'AI Act 原定 2026-08 全面适用高风险义务',a:'高风险义务延期：附件 III 系统延至 2027-12，嵌入受监管产品延至 2028-08；水印义务延至 2026-12。延期的原因是标准与主管机关没准备好，不是价值观变了。',p:'延期不等于取消：现在要做的变成「留证 + 准备材料」，而不是「等 2027」。'},
+ {t:'Skill 市场',e:'',c:'分发',o:'插件商店、模板售卖、课程',a:'能力包成为新的分发与收入渠道：上架要过规范、安全审查与维护承诺，按订阅或买断收费。',p:'卖的是「装一次就能用的流程」，不是模型；边界与更新承诺比功能多少更决定复购。'}
+],
+chg:[
+ {t:'Agent',e:'',c:'概念',o:'会聊天、会调几个工具的大模型',a:'协议栈 + 运行时 + 编排：MCP 连工具、A2A 连 agent、Skills 装流程、沙箱管执行。评价标准从「答得好」变成「能不能可靠地做完」。',p:'说 Agent 时先说清是哪一层能力，否则讨论会滑回「换个更强的模型」。'},
+ {t:'Harness',e:'',c:'运行时',o:'一个模糊的「框架」',a:'可横向比的十个维度：架构哲学、许可与部署、扩展机制、可观测性、启动体验、预设模式、工具调用方式、沙箱隔离、会话持久化、多 Agent。',p:'选型用十维评分卡，含一票否决（如必须私有化）与退出条件。'},
+ {t:'Skills',e:'',c:'能力包',o:'更长的提示词 / 提示词模板',a:'可发现、可版本化、按需加载的能力包，带脚本与资源；与 AGENTS.md 分工明确。',p:'评估「装了多少技能」没意义，要看「命中率」与「加载后的行为回归」。'},
+ {t:'MCP',e:'',c:'连接层',o:'给模型接工具的协议（有状态）',a:'无状态请求响应 + 多轮往返 + 扩展框架（Apps/Tasks）+ OAuth2/OIDC 对齐；生态规模到达数万 server、月下载数亿次。',p:'它已是默认选项，讨论重点从「要不要接」变成「接了怎么治理」。'},
+ {t:'GEO → AEO',e:'',c:'营销',o:'让内容在 AI 答案里被引用（GEO）',a:'再往前一步是「被 agent 调用并下单」：结构化能力声明、可调用接口、可被机器比价的定价。',p:'GEO 管被引用，B2A/AEO 管被调用；后者要改产品与商务，不只是写内容。'},
+ {t:'RAG',e:'',c:'知识',o:'分块→向量化→检索→重排→生成',a:'知识供给：解析保真、混合检索、语义层唯一口径、按需即时检索，以及知识的版本、权限与下线传播。',p:'上下文学不会解决口径冲突；先修语义层，再谈更大的窗口。'},
+ {t:'评测',e:'',c:'质量',o:'评最终答案对不对',a:'评轨迹：选了哪些工具、走了几步、有没有越权、花了多少钱；再用人工双评校准裁判（一致率 ≥85%）。',p:'答案对可能是运气，轨迹才暴露生产风险。'},
+ {t:'多模态',e:'',c:'能力',o:'一个模型能看图、能生图',a:'按生成链路组织：关键帧 → 图生视频 → 运镜 → 多轨合成 → 音画对齐，每段单独度量成本、延迟与典型失败。',p:'别记模型清单，记链路与失败模式。'},
+ {t:'提示词工程',e:'',c:'方法',o:'写出更巧的提示词',a:'上下文工程 + 指令资产化：系统指令、AGENTS.md、Skills、工具定义、外部数据、历史、记忆与压缩共同决定输出。',p:'提示词要当资产管理：命名、作用域、版本、与评测挂钩、废弃流程。'}
+],
+down:[
+ {t:'「Agent 元年」',e:'',c:'叙事',o:'2025-2026 是 Agent 元年',a:'这个说法在 2026 年已经过期：真正的变化是协议标准化与治理，而不是「元年」。继续用它会让路线图停在概念层。',p:'改成「哪一层已经可用、哪一层还没」，比「元年」更能指导排期。'},
+ {t:'「提示词工程师」岗位',e:'',c:'岗位',o:'专门写提示词的新职业',a:'被拆进两个更实的角色：上下文/指令资产管理者，与评测/质量负责人。单纯写提示词已不构成岗位。',p:'个人能力往「评测 + 上下文设计 + 准入治理」迁移。'},
+ {t:'「多智能体普及」',e:'',c:'架构',o:'多 Agent 协作是默认架构',a:'编排确实成为默认开发范式，但代价是编排税：协调、结果合并、一致性校验与成本上升。子 Agent 的价值在隔离上下文，不在「更多智能体」。',p:'用子 Agent 解决上下文污染，不要为架构好看而上多 Agent。'},
+ {t:'A2A 已普及',e:'',c:'协议',o:'Agent 之间互联已成熟',a:'全网 agent card 仅以百计、合规约七成；MCP 赢了连接，A2A 还没赢对话。',p:'对外宣传前先验证对方是否真的实现，别把「支持」当「在用」。'},
+ {t:'「数字人无限逼真」',e:'',c:'内容',o:'数字人已高度逼真，随便用',a:'真正的约束不在画质，在标识与授权：生成内容需显式+隐式标识（国内 2025-09 起），肖像需授权，平台有处置权。',p:'先解决合规，再谈逼真度。'},
+ {t:'「AI 会替代 XX 岗位」',e:'',c:'叙事',o:'AI 直接替代整类岗位',a:'2026 年的现实是按任务替代：可自动化的、被增强的、必须留给人负责的分开算；整岗替代的讨论缺乏可验证依据。',p:'用任务矩阵（自动化/增强/保留/停止）代替岗位替代论。'}
+]};
+const TABS=[['new','新增词条',18],['chg','语义变化',9],['down','降温与误区',6]];
+let cur='new';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function tabs(){
+  $('tabs').innerHTML=TABS.map(([k,n,c])=>`<button class="tab ${cur===k?'on':''}" data-k="${k}">${n} <span style="opacity:.6">${c}</span></button>`).join('');
+  $('tabs').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{cur=b.dataset.k;render()});
+}
+function head(){
+  const h=cur==='chg'?['术语','类别','9 月口径','12 月口径','PM 行动']:cur==='down'?['说法','类别','它假设什么','2026-12 的真实情况','怎么用']:['术语','类别','旧机制','2026-12 变化','PM 行动'];
+  $('thead').innerHTML='<tr>'+h.map(x=>`<th>${x}</th>`).join('')+'</tr>';
+}
+function render(){
+  tabs();head();
+  const q=($('q').value||'').trim().toLowerCase();
+  const rows=DATA[cur].filter(r=>!q||[r.t,r.o,r.a,r.c].join(' ').toLowerCase().includes(q));
+  $('count').textContent=`${rows.length} / ${DATA[cur].length} 条`;
+  $('empty').style.display=rows.length?'none':'block';
+  const tagCls=cur==='new'?'new':cur==='chg'?'chg':'down';
+  $('tbody').innerHTML=rows.map(r=>`<tr>
+    <td class="term">${esc(r.t)}${r.e?`<small>${esc(r.e)}</small>`:''}</td>
+    <td><span class="cat">${esc(r.c)}</span></td>
+    <td class="old">${esc(r.o)}</td>
+    <td><span class="tag ${tagCls}">${cur==='new'?'新':cur==='chg'?'变':'降'}</span> ${esc(r.a)}</td>
+    <td class="act">${esc(r.p)}</td>
+  </tr>`).join('');
+}
+$('q').addEventListener('input',render);
+render();
+</script>
+</body>
+</html>
