@@ -4,26 +4,106 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>分层能力测验 — AI 能力地图</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f5f5;--surface:#fff;--raised:#f0f0f0;--border:#e8e8e8;--border-visible:#ccc;--disabled:#999;--secondary:#666;--text:#1a1a1a;--display:#000;--accent:#d71921;--success:#4a9e5c;--warning:#d4a843;--interactive:#007aff;--layer:#4f46e5;}
 *{margin:0;padding:0;box-sizing:border-box}body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}.nav-inner{max-width:840px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:52px}.nav-back,.nav-title{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase}.nav-back{color:var(--interactive);text-decoration:none;padding:6px 12px;border:1px solid rgba(0,122,255,.2);border-radius:6px}.nav-title{color:var(--secondary)}.main{max-width:760px;margin:auto;padding:40px 20px 80px}.page-header{margin-bottom:24px}.label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--disabled);margin-bottom:6px}.page-header h1{font-size:28px;line-height:1.25;color:var(--display);margin-bottom:7px}.page-header p{font-size:14px;color:var(--secondary)}
 .layer-tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:20px 0}.layer-tab{font-family:'Space Mono',monospace;font-size:10px;text-align:center;text-decoration:none;color:var(--secondary);padding:9px 4px;border:1px solid var(--border-visible);border-radius:5px;background:var(--surface);cursor:pointer}.layer-tab:hover{border-color:var(--layer);color:var(--layer)}.layer-tab.active{color:#fff;background:var(--layer);border-color:var(--layer)}.quiz{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px}.quiz-title{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--secondary);margin-bottom:4px}.quiz-desc{font-size:12px;color:var(--disabled);margin-bottom:16px}.scoreboard{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--raised);border:1px solid var(--border);border-radius:6px;margin-bottom:16px;font-family:'Space Mono',monospace;font-size:11px}.score-label{color:var(--secondary);letter-spacing:.04em}.score-value{font-weight:700}.score-status{padding:2px 8px;border-radius:4px;font-size:10px;letter-spacing:.04em;font-weight:500}.score-status.pass{background:rgba(74,158,92,.12);color:var(--success);border:1px solid rgba(74,158,92,.3)}.score-status.review{background:rgba(212,168,67,.12);color:var(--warning);border:1px solid rgba(212,168,67,.3)}.score-reset{margin-left:auto;background:none;border:0;font-family:'Space Mono',monospace;font-size:10px;color:var(--disabled);cursor:pointer;padding:4px 8px}.score-reset:hover{color:var(--accent)}
-.question{margin-bottom:14px;padding:12px 14px;border:1px solid var(--border);border-radius:6px;transition:.2s}.q-meta{font-family:'Space Mono',monospace;font-size:9px;color:var(--layer);letter-spacing:.05em;margin-bottom:3px}.q-text{font-size:13px;font-weight:500;margin-bottom:8px;line-height:1.5}.options{display:flex;flex-direction:column;gap:5px}.option{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--border);border-radius:4px;cursor:pointer;transition:.15s;font-size:13px}.option:hover{background:var(--raised);border-color:var(--border-visible)}.radio{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--border-visible);flex:none;display:flex;align-items:center;justify-content:center}.option.selected{border-color:var(--interactive);background:rgba(0,122,255,.06)}.option.selected .radio{border-color:var(--interactive)}.option.selected .radio:after{content:'';width:7px;height:7px;border-radius:50%;background:var(--interactive)}.feedback{display:none;margin-top:8px;padding:8px 10px;border-radius:4px;font-size:12px}.feedback.show{display:block}.feedback.correct{background:rgba(74,158,92,.08);color:var(--success);border:1px solid rgba(74,158,92,.2)}.feedback.wrong{background:rgba(215,25,33,.06);color:var(--accent);border:1px solid rgba(215,25,33,.2)}.summary{display:block;margin-top:4px;font-size:11px;line-height:1.45;color:var(--secondary)}.question.correct{border-color:var(--success);background:rgba(74,158,92,.04)}.question.wrong{border-color:var(--accent);background:rgba(215,25,33,.04)}.option.correct-answer{border-color:var(--success);background:rgba(74,158,92,.08)}.option.wrong-answer{border-color:var(--accent);background:rgba(215,25,33,.06)}.option.correct-answer .radio{border-color:var(--success)}.option.correct-answer .radio:after{background:var(--success)}.option.wrong-answer .radio{border-color:var(--accent)}.option.wrong-answer .radio:after{background:var(--accent)}
+.question{margin-bottom:14px;padding:12px 14px;border:1px solid var(--border);border-radius:6px;transition:.2s}.q-meta{font-family:'Space Mono',monospace;font-size:9px;color:var(--layer);letter-spacing:.05em;margin-bottom:3px}.q-text{font-size:14px;font-weight:500;margin-bottom:8px;line-height:1.5}.options{display:flex;flex-direction:column;gap:5px}.option{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--border);border-radius:6px;cursor:pointer;font-size:14px}.option:hover{background:var(--raised);border-color:var(--border-visible)}.radio{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--border-visible);flex:none;display:flex;align-items:center;justify-content:center}.option.selected{border-color:var(--interactive);background:rgba(0,122,255,.06)}.option.selected .radio{border-color:var(--interactive)}.option.selected .radio:after{content:'';width:7px;height:7px;border-radius:50%;background:var(--interactive)}.feedback{display:none;margin-top:10px;padding:10px 12px;border-radius:6px;font-size:13px}.feedback.show{display:block}.feedback.correct{background:rgba(74,158,92,.08);color:var(--success);border:1px solid rgba(74,158,92,.2)}.feedback.wrong{background:rgba(215,25,33,.06);color:var(--accent);border:1px solid rgba(215,25,33,.2)}.summary{display:block;margin-top:4px;font-size:13px;line-height:1.45;color:var(--secondary)}.question.correct{border-color:var(--success);background:rgba(74,158,92,.04)}.question.wrong{border-color:var(--accent);background:rgba(215,25,33,.04)}.option.correct-answer{border-color:var(--success);background:rgba(74,158,92,.08)}.option.wrong-answer{border-color:var(--accent);background:rgba(215,25,33,.06)}.option.correct-answer .radio{border-color:var(--success)}.option.correct-answer .radio:after{background:var(--success)}.option.wrong-answer .radio{border-color:var(--accent)}.option.wrong-answer .radio:after{background:var(--accent)}
 .practice{margin-top:20px}.task{padding:12px 14px;border:1px dashed var(--border-visible);border-radius:6px;margin:10px 0}.task-title{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.04em;color:var(--secondary);margin-bottom:4px}.task-desc{font-size:13px}.sources{margin-top:20px;padding:15px;background:var(--raised);border-radius:6px;font-size:11px;color:var(--secondary)}.sources a{color:var(--interactive);text-decoration:none}.footer{text-align:center;padding:40px 20px;font-family:'Space Mono',monospace;font-size:10px;color:var(--disabled)}
 @media(max-width:640px){.main{padding:28px 14px 60px}.layer-tabs{grid-template-columns:repeat(3,1fr)}.quiz{padding:14px}.scoreboard{gap:7px}.score-status{display:none}.page-header h1{font-size:24px}}
 </style>
+<style>
+/* unified: P2 typography + P4 motion */
+
+/* ===== unified tokens (unslop P2/P4) ===== */
+:root{
+  --bg:#ffffff; --surface:#fff; --raised:#f1f3f6;
+  --border:rgba(17,24,39,.10); --border-visible:rgba(17,24,39,.22);
+  --disabled:#6b7487; --secondary:#4b5565; --text:#111827; --display:#111827;
+  --success:#16a34a; --warning:#b45309; --accent:#4f46e5;
+  --interactive:#4f46e5; --layer:#4f46e5; --layer-soft:#eef0fd;
+  --paper-3:#f1f3f6; --text-3:#6b7487;
+  --dur-1:150ms; --dur-2:200ms; --dur-3:250ms;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+body{ font-family:'Inter','Noto Sans SC',-apple-system,system-ui,sans-serif; }
+:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; border-radius:4px; }
+input[type=checkbox],input[type=radio]{ accent-color:var(--accent); }
+
+/* mono only wraps latin / digits */
+.nav-back,.nav-title,.label,.progress-label span,.progress-label strong,.layer-count,.badge,
+.item-time,.item-status,.item-link,.section-title,.task-title,.reset,.footer,.meta span,
+.quiz-title,.scoreboard,.score-label,.score-value,.score-reset,.score-status,.q-meta,
+.pager a,.pager strong{ font-family:var(--mono); }
+.page-header h1{ font-size:28px; font-weight:500; letter-spacing:-.01em; }
+.page-header p{ font-size:14px; color:var(--text-3); }
+
+/* type floor: nothing under 12px */
+.nav-back,.nav-title{ font-size:12px; letter-spacing:0; text-transform:none; }
+.label,.progress-label span,.layer-count,.badge,.item-time,.item-status,.item-link,
+.section-title,.task-title,.reset,.footer,.meta span,.quiz-title,.q-meta,.score-status,
+.score-label,.score-reset,.nav-progress{ font-size:12px; letter-spacing:0; text-transform:none; }
+.nav-back,.nav-title,.label,.section-title,.quiz-title,.meta span,.nav-progress{ color:var(--text-3); }
+.nav-back{ border-color:var(--border); color:var(--text); }
+.nav-back:hover{ background:var(--raised); }
+.badge{ background:var(--layer-soft); border-color:transparent; color:var(--layer); font-weight:500; }
+.item-link{ border-color:var(--border); color:var(--text); }
+.item-link:hover{ background:var(--raised); border-color:var(--border-visible); }
+.footer{ color:var(--text-3); }
+.layer-tab{ font-family:var(--mono); font-size:12px; letter-spacing:0; }
+.sources{ font-size:12px; line-height:1.65; }
+.sources a{ font-size:12px; }
+.score-value{ font-size:14px; font-weight:500; }
+.quiz-desc{ font-size:13px; color:var(--text-3); }
+.task-desc{ font-size:14px; line-height:1.6; }
+
+/* motion */
+.item{ transition:background-color var(--dur-1) var(--ease); }
+.check{ transition:border-color var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease); }
+.seg{ transition:background-color var(--dur-3) var(--ease); }
+@keyframes tickIn{ from{opacity:0;transform:rotate(45deg) scale(.4)} to{opacity:1;transform:rotate(45deg) scale(1)} }
+.item.checked .check:after{ animation:tickIn var(--dur-2) var(--ease); }
+
+.option{
+  border-radius:6px;
+  transition:background-color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease);
+}
+.option .radio{ transition:border-color var(--dur-1) var(--ease); }
+.option .radio:after{
+  transform:scale(.3); opacity:0;
+  transition:transform var(--dur-1) var(--ease),opacity var(--dur-1) var(--ease);
+}
+.option.selected .radio:after{ transform:scale(1); opacity:1; }
+.option.correct-answer{ border-color:var(--success); background:rgba(22,163,74,.06); }
+.option.wrong-answer{ border-color:#dc2626; background:rgba(220,38,38,.05); }
+.question{ transition:border-color var(--dur-2) var(--ease),background-color var(--dur-2) var(--ease); }
+@keyframes fbIn{ from{opacity:0;transform:translateY(-4px)} to{opacity:1;transform:none} }
+.feedback.show{ animation:fbIn var(--dur-2) var(--ease); }
+.qprog{ height:2px; background:var(--border); border-radius:2px; overflow:hidden; margin:-10px 0 16px; }
+.qprog i{ display:block; height:100%; background:var(--accent); transform-origin:left center; transform:scaleX(0); transition:transform var(--dur-3) var(--ease); }
+.quiz.complete .score-value{ color:var(--accent); transition:color var(--dur-3) var(--ease); }
+.score-value{ font-variant-numeric:tabular-nums; }
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
+</style>
+<style>html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar{width:0;height:0;display:none}</style>
 </head>
 <body>
-<div class="nav"><div class="nav-inner"><a class="nav-back" href="ai-capability-map.html">← BACK TO MAP</a><span class="nav-title">AI 能力地图</span></div></div>
+<div class="nav"><div class="nav-inner"><a class="nav-back" href="ai-capability-map.html">← 返回能力地图</a><span class="nav-title">AI 能力地图</span></div></div>
 <main class="main">
   <header class="page-header"><div class="label" id="label"></div><h1 id="title"></h1><p id="description"></p></header>
   <nav class="layer-tabs" id="tabs" aria-label="能力层级测验"></nav>
   <section class="quiz">
-    <div class="quiz-title">[ 能力检验 ]</div><div class="quiz-desc">每题作答后立即显示结果与解析；答题记录仅保存在当前浏览器</div>
-    <div class="scoreboard"><span class="score-label">SCORE</span><span class="score-value" id="score">0/8</span><span class="score-status" id="status">PENDING</span><button class="score-reset" id="reset">[ RESET ]</button></div>
+    <div class="quiz-title">能力检验</div><div class="quiz-desc">每题作答后立即显示结果与解析；答题记录仅保存在当前浏览器</div>
+    <div class="scoreboard"><span class="score-label">得分</span><span class="score-value" id="score">0/8</span><span class="score-status" id="status">PENDING</span><button class="score-reset" id="reset">重新开始</button></div>
+    <div class="qprog" aria-hidden="true"><i id="qprogFill"></i></div>
     <div id="questions"></div>
-    <div class="practice"><div class="quiz-title">[ 动手实践 ]</div><div id="tasks"></div></div>
+    <div class="practice"><div class="quiz-title">动手实践</div><div id="tasks"></div></div>
     <div class="sources" id="sources"></div>
   </section>
 </main>
@@ -68,7 +148,7 @@ l2:{title:'L2 · 核心技能',label:'L2 核心技能 · 分层测验',color:'#0
 ['Agent Harness','测试工具连续超时且 Agent 不断重试，运行时最合理的治理措施是什么？',O('无限重试直到成功','限制重试并触发熔断，降级或人工接管，同时记录可追溯 Trace','删除超时日志','向模型开放更多无关工具'),'B','有限重试、熔断和降级可以防止故障扩散与成本失控；Trace 用于关联 Profile、工具和版本并支持恢复。']],
 tasks:['为“内部知识问答助手”建立 30 条回归集，分别评分解析、Recall@5、引用忠实度、任务成功率、权限与无答案处理。','为“门店巡检助手”设计图片质量门禁、区域级评测和人工修正流程，并比较实时与异步方案的延迟及每成功任务成本。','为“可修改代码的 Agent”画出 Agent Loop、工具权限、审批、沙箱、超时、幂等、Trace、熔断和回滚链路。'],
 sources:[['OpenAI Model Spec','https://model-spec.openai.com/'],['Google Cloud · RAG','https://cloud.google.com/use-cases/retrieval-augmented-generation'],['Google Cloud · 多模态提示','https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/design-multimodal-prompts'],['Hugging Face PEFT','https://huggingface.co/docs/peft/index'],['MDN Web 开发入门','https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Getting_started'],['DeepSeek Harness','https://github.com/deepseek-ai/deepseek-harness'],['MCP Tools 规范','https://modelcontextprotocol.io/specification/2025-06-18/server/tools']]},
-l3:{title:'L3 · 产品应用能力',label:'L3 产品应用 · 分层测验',color:'#d97706',desc:'检验场景战略、产品设计、数据飞轮、评估、安全合规、上线运营与指标分析能力。',questions:[
+l3:{title:'L3 · 产品应用能力',label:'L3 产品应用 · 分层测验',color:'#d97706',version:'product-v1',desc:'检验场景战略、产品设计、数据飞轮、评估、安全合规、上线运营与指标分析能力。',questions:[
 ['场景战略','面对流程稳定、规则清晰且要求结果完全一致的任务，PM 首先应考虑什么方案？',O('直接使用自主 Agent','优先评估规则或确定性 Workflow，再判断是否需要模型','训练最大参数模型','先做对话界面再找需求'),'B','AI 不是默认答案。先从用户任务、价值、确定性要求和异常复杂度判断规则、Workflow、生成式能力或 Agent。'],
 ['概率性产品','面向概率性输出，最合理的交互与原型设计是？',O('把所有输出伪装成确定事实','覆盖引用、低置信、修正、重试、撤销和人工接管，并用真实任务验证','隐藏失败状态','只验证页面视觉'),'B','AI 产品需要让不确定性可核验、可修正、可恢复；原型应验证任务价值和关键风险。'],
 ['数据飞轮','把生产反馈转化为可靠改进资产，正确闭环是？',O('收集所有对话后直接自动训练','对失败 Trace 抽样、脱敏和标注，形成评测集，再验证提示、检索、工具或模型改动','只统计点赞数','每次改版都删除旧样本'),'B','生产纠错要经过权利与隐私控制、分类标注和稳定回归评测，才能形成可审计的数据飞轮。'],
@@ -79,7 +159,7 @@ l3:{title:'L3 · 产品应用能力',label:'L3 产品应用 · 分层测验',col
 ['产品指标','哪个指标组合最能支持 AI 产品迭代决策？',O('调用次数与生成字数','任务成功率、纠错/接管率、质量分层、延迟、单位成本及业务结果','模型参数量与网页访问量','只看用户点赞'),'B','有效指标树要把模型与系统质量、用户行为、成本和业务结果连成因果链，并按任务与版本分群。']],
 tasks:['为一个候选场景完成“规则 / Workflow / AI / Agent”选择，并写出价值、数据、风险与停止条件。','制作上线评分卡和监控方案：评测集、阈值、权限、灰度、六类生产信号、告警、降级与回滚。'],
 sources:[['OpenAI · Agent 实践指南','https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/'],['NIST · Agent 身份与授权','https://www.nist.gov/news-events/news/2026/02/new-concept-paper-identity-and-authority-software-agents'],['NIST · AI 生产监控','https://www.nist.gov/news-events/news/2026/03/new-report-challenges-monitoring-deployed-ai-systems'],['欧盟 AI Act 透明度指南','https://digital-strategy.ec.europa.eu/en/news/commission-publishes-guidelines-transparency-obligations-providers-and-deployers-certain-ai-systems']]},
-l4:{title:'L4 · 业务赋能能力',label:'L4 业务赋能 · 分层测验',color:'#059669',desc:'检验场景判断、流程改造、ROI、知识管理、自动化与组织落地。',questions:[
+l4:{title:'L4 · 业务赋能能力',label:'L4 业务赋能 · 分层测验',color:'#059669',version:'business-v1',desc:'检验场景判断、流程改造、ROI、知识管理、自动化与组织落地。',questions:[
 ['场景选择','最适合优先做 AI 试点的业务场景通常具备什么特征？',O('频次高、基线清楚、数据可得、风险可控','完全无流程且责任不明','一年只发生一次','价值无法衡量'),'A','高频、可测、数据可用且风险可控的场景更容易形成快速反馈和可信 ROI。'],
 ['客服','AI 客服的正确升级机制是？',O('永不转人工','按意图、置信度、用户情绪与风险触发人工接管，并携带上下文','每轮都转人工','只在用户投诉后保存记录'),'B','升级策略应结合任务风险和质量信号，同时无缝传递上下文，避免用户重复描述。'],
 ['知识管理','企业知识问答持续答错旧政策，根因最可能在哪？',O('网页颜色','知识源治理、版本、权限或索引更新链路','用户名字太短','模型温度不够高'),'B','企业 RAG 的核心不仅是检索算法，还包括内容所有权、版本、权限、更新与删除传播。'],
@@ -101,7 +181,7 @@ l5:{title:'L5 · 个人提效能力',label:'L5 个人提效 · 分层测验',col
 ['网站分工','要比较多模型 API 与提供商、追查开源项目版本和 Issue、审查模型卡与数据集，正确的平台对应关系是什么？',O('OpenRouter / GitHub / Hugging Face','GitHub / OpenRouter / 邮件客户端','Hugging Face / 日历 / OpenRouter','三个任务都只看模型排行榜'),'A','OpenRouter 适合多模型调用与路由发现，GitHub 适合代码版本和协作信号，Hugging Face 适合模型、数据集与 Space 资产审查。'],
 ['网站尽调','某模型在 Hugging Face 下载量高、GitHub Star 多，产品采用前最合理的动作是什么？',O('直接部署并把热度当作 SLA','只体验一次在线 Demo','核对准确版本、模型卡、许可证、数据与评测，审查 Release/Issue/安全和提供商隐私，再用真实任务样本测试','等待 Star 再增加一倍'),'C','热度只用于发现候选；生产采用还要完成版本、许可、安全、服务政策与业务样本的跨站核验。']],
 tasks:['挑一份本周交付物，记录不用 AI 与使用 AI 的总时长、核验时长、返工次数和质量评分。','围绕一个真实 AI 产品问题，使用 OpenRouter、GitHub、Hugging Face 和至少两个评测源制作跨站证据矩阵，记录准确版本、来源角色、冲突、风险、首选、回退与复评日期。'],sources:[['OpenRouter · Provider Routing','https://openrouter.ai/docs/guides/routing/provider-selection'],['GitHub · Repositories','https://docs.github.com/en/repositories/creating-and-managing-repositories'],['Hugging Face · Model Cards','https://huggingface.co/docs/hub/model-cards'],['NIST GenAI Profile','https://www.nist.gov/itl/ai-risk-management-framework']]},
-l6:{title:'L6 · 副业变现能力',label:'L6 副业变现 · 分层测验',color:'#ea580c',desc:'检验需求验证、定价、交付、数据权益、单位经济与可持续增长。',questions:[
+l6:{title:'L6 · 副业变现能力',label:'L6 副业变现 · 分层测验',color:'#ea580c',version:'income-v1',desc:'检验需求验证、定价、交付、数据权益、单位经济与可持续增长。',questions:[
 ['需求验证','做 AI 副业产品前，最有价值的早期证据是？',O('朋友说很酷','目标客户愿意为一个具体痛点试用、预付或投入迁移成本','生成了漂亮 Logo','模型排行榜上升'),'B','真实行为比口头兴趣更强，预付、试点承诺或持续投入能验证痛点与付费意愿。'],
 ['定位','AI 服务最可持续的卖点通常是？',O('使用了某个热门模型','为明确人群交付可量化结果与可靠服务','提示词数量最多','完全无人负责'),'B','模型会快速同质化，场景理解、交付结果、数据/流程积累和信任更能形成差异化。'],
 ['定价','调用成本波动明显的 SaaS，合理定价方式是？',O('永久免费且不限量','价值分层 + 用量边界，并监控毛利与异常消耗','只按代码行收费','永不调整套餐'),'B','定价要同时反映客户价值和单位经济，设置用量、限额与超额规则控制尾部风险。'],
@@ -115,11 +195,33 @@ tasks:['为一个 AI 副业写单位经济表：客单价、获客、推理、�
 const label=document.getElementById('label'),title=document.getElementById('title'),description=document.getElementById('description'),tabs=document.getElementById('tabs'),questions=document.getElementById('questions'),tasks=document.getElementById('tasks'),sources=document.getElementById('sources'),score=document.getElementById('score'),status=document.getElementById('status'),reset=document.getElementById('reset');
 const letters=['A','B','C','D'];let layer=new URLSearchParams(location.search).get('layer');if(!bank[layer])layer='l1';let saved={};const key='ai-capability-quiz-'+layer+(bank[layer].version?'-'+bank[layer].version:'');try{saved=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){const d=bank[layer];document.documentElement.style.setProperty('--layer',d.color);document.title=d.title+' — AI 能力地图';label.textContent=d.label;title.textContent=d.title;description.textContent=d.desc;tabs.innerHTML=Object.entries(bank).map(([id,x])=>`<a class="layer-tab ${id===layer?'active':''}" href="?layer=${id}">${id.toUpperCase()} ${x.title.split('·')[1].trim()}</a>`).join('');questions.innerHTML=d.questions.map((q,i)=>`<div class="question" data-id="${i}"><div class="q-meta">${esc(q[0])} · ${i+1}/${d.questions.length}</div><div class="q-text">Q${i+1}. ${esc(q[1])}</div><div class="options">${q[2].map((x,j)=>`<div class="option" data-v="${letters[j]}"><span class="radio"></span>${letters[j]}) ${esc(x)}</div>`).join('')}</div><div class="feedback"></div></div>`).join('');tasks.innerHTML=d.tasks.map((x,i)=>`<div class="task"><div class="task-title">T${i+1}. 实践任务</div><div class="task-desc">${esc(x)}</div></div>`).join('');sources.innerHTML='<strong>校准来源（截至 2026-08-19）：</strong> '+d.sources.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(' · ');bind();scoreNow()}
-function show(q,selected,restore=false){const idx=+q.dataset.id,answer=bank[layer].questions[idx][3],summary=bank[layer].questions[idx][4],ok=selected===answer;q.classList.add(ok?'correct':'wrong');q.querySelectorAll('.option').forEach(o=>{if(o.dataset.v===selected)o.classList.add('selected');if(o.dataset.v===answer)o.classList.add('correct-answer');if(o.dataset.v===selected&&!ok)o.classList.add('wrong-answer')});const f=q.querySelector('.feedback');f.className='feedback show '+(ok?'correct':'wrong');f.innerHTML=`<strong>${ok?'CORRECT':'WRONG · 正确答案是 '+answer}</strong><span class="summary">${esc(summary)}</span>`;if(!restore){saved[idx]={selected,ok};localStorage.setItem(key,JSON.stringify(saved));scoreNow()}}
+function render(){const d=bank[layer];document.title=d.title+' — AI 能力地图';label.textContent=d.label;title.textContent=d.title;description.textContent=d.desc;tabs.innerHTML=Object.entries(bank).map(([id,x])=>`<a class="layer-tab ${id===layer?'active':''}" href="?layer=${id}">${id.toUpperCase()} ${x.title.split('·')[1].trim()}</a>`).join('');questions.innerHTML=d.questions.map((q,i)=>`<div class="question" data-id="${i}"><div class="q-meta">${esc(q[0])} · ${i+1}/${d.questions.length}</div><div class="q-text">Q${i+1}. ${esc(q[1])}</div><div class="options">${q[2].map((x,j)=>`<div class="option" data-v="${letters[j]}"><span class="radio"></span>${letters[j]}) ${esc(x)}</div>`).join('')}</div><div class="feedback"></div></div>`).join('');tasks.innerHTML=d.tasks.map((x,i)=>`<div class="task"><div class="task-title">T${i+1}. 实践任务</div><div class="task-desc">${esc(x)}</div></div>`).join('');sources.innerHTML='<strong>校准来源（截至 2026-08-19）：</strong> '+d.sources.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(' · ');bind();scoreNow()}
+function show(q,selected,restore=false){const idx=+q.dataset.id,answer=bank[layer].questions[idx][3],summary=bank[layer].questions[idx][4],ok=selected===answer;q.classList.add(ok?'correct':'wrong');q.querySelectorAll('.option').forEach(o=>{if(o.dataset.v===selected)o.classList.add('selected');if(o.dataset.v===answer)o.classList.add('correct-answer');if(o.dataset.v===selected&&!ok)o.classList.add('wrong-answer')});const f=q.querySelector('.feedback');f.className='feedback show '+(ok?'correct':'wrong');f.innerHTML=`<strong>${ok?'答对了':'答错了 · 正确答案是 '+answer}</strong><span class="summary">${esc(summary)}</span>`;if(!restore){saved[idx]={selected,ok};localStorage.setItem(key,JSON.stringify(saved));scoreNow()}}
 function bind(){document.querySelectorAll('.question').forEach(q=>{const v=saved[q.dataset.id];if(v){show(q,v.selected,true);return}q.querySelectorAll('.option').forEach(o=>o.addEventListener('click',()=>{if(saved[q.dataset.id])return;show(q,o.dataset.v)}))})}
-function scoreNow(){const vals=Object.values(saved),correct=vals.filter(x=>x.ok).length,total=bank[layer].questions.length,passMark=Math.ceil(total*.75);score.textContent=correct+'/'+total;status.className='score-status '+(vals.length===0?'':correct>=passMark?'pass':'review');status.textContent=vals.length===0?'PENDING':vals.length<total?'IN PROGRESS':correct===total?'PERFECT':correct>=passMark?'PASS':'REVIEW'}
-reset.addEventListener('click',()=>{saved={};localStorage.removeItem(key);render()});render();
+let shownScore=0,rafId=0;
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tweenScore(to,total){
+  cancelAnimationFrame(rafId);
+  if(reduce){score.textContent=to+'/'+total;shownScore=to;return}
+  const from=shownScore,t0=performance.now(),dur=200;
+  (function step(t){
+    const p=Math.min(1,(t-t0)/dur),v=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));
+    score.textContent=v+'/'+total;
+    if(p<1)rafId=requestAnimationFrame(step);else shownScore=to;
+  })(t0);
+}
+function scoreNow(){
+  const vals=Object.values(saved),correct=vals.filter(x=>x.ok).length,
+        total=bank[layer].questions.length,passMark=Math.ceil(total*.75);
+  tweenScore(correct,total);
+  const fill=document.getElementById('qprogFill');
+  if(fill)fill.style.transform='scaleX('+(total?vals.length/total:0)+')';
+  const quizEl=document.querySelector('.quiz');
+  if(quizEl)quizEl.classList.toggle('complete',vals.length===total&&correct>=passMark);
+  status.className='score-status '+(vals.length===0?'':correct>=passMark?'pass':'review');
+  status.textContent=vals.length===0?'未开始':vals.length<total?'进行中':correct===total?'全对':correct>=passMark?'通过':'待复评';
+}
+reset.addEventListener('click',()=>{saved={};shownScore=0;localStorage.removeItem(key);render()});render();
 </script>
 </body>
 </html>

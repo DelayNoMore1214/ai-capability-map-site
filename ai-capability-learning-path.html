@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>专项学习路径 — AI 能力地图</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f5f5;--surface:#fff;--raised:#f0f0f0;--border:#e8e8e8;--border-visible:#ccc;--disabled:#999;--secondary:#666;--text:#1a1a1a;--display:#000;--success:#4a9e5c;--interactive:#007aff;--layer:#4f46e5;--layer-soft:rgba(79,70,229,.08)}
 *{margin:0;padding:0;box-sizing:border-box}body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}.nav-inner{max-width:800px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:52px}.nav-back,.nav-title{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase}.nav-back{color:var(--interactive);text-decoration:none;padding:6px 12px;border:1px solid rgba(0,122,255,.2);border-radius:6px}.nav-title{color:var(--secondary)}.main{max-width:720px;margin:auto;padding:40px 20px 80px}.page-header{margin-bottom:24px}.label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--disabled);margin-bottom:6px}.page-header h1{font-size:28px;line-height:1.25;color:var(--display);margin-bottom:7px}.page-header p{font-size:14px;color:var(--secondary)}.meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.meta span{font-family:'Space Mono',monospace;font-size:9px;padding:3px 9px;border:1px solid var(--border-visible);border-radius:4px;color:var(--secondary);background:#fff}
@@ -12,9 +13,81 @@
 .item{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border-radius:6px;cursor:pointer;margin-bottom:2px;transition:.15s}.item:hover{background:var(--raised)}.check{width:16px;height:16px;margin-top:3px;border:1.5px solid var(--border-visible);border-radius:2px;flex:none;position:relative}.item.checked .check{border-color:var(--success);background:var(--success)}.item.checked .check:after{content:'';position:absolute;left:4px;top:1px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}.item.checked .item-title{text-decoration:line-through;color:var(--disabled)}.item-title{font-size:14px;font-weight:500}.item-desc{font-size:12px;color:var(--secondary);margin-top:2px;line-height:1.5}.item-detail{cursor:default;align-items:center;border:1px solid transparent;margin:5px 0}.item-detail:hover{border-color:var(--border);background:#fafafa}.item-detail.checked .item-title{text-decoration:none;color:var(--text)}.item-copy{min-width:0;flex:1}.item-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px}.item-time,.item-status{font-family:'Space Mono',monospace;font-size:9px}.item-time{color:var(--disabled)}.item-status{color:var(--secondary)}.item.checked .item-status{color:var(--success)}.item-link{flex:none;font-family:'Space Mono',monospace;font-size:9px;text-decoration:none;color:var(--interactive);border:1px solid rgba(0,122,255,.24);border-radius:4px;padding:5px 8px}.item-link:hover{background:rgba(0,122,255,.06)}.section-title{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--secondary);margin-bottom:4px}.section-desc{font-size:12px;color:var(--disabled);margin-bottom:14px}.task{padding:12px 14px;border:1px dashed var(--border-visible);border-radius:6px;margin-top:10px}.task-title{font-family:'Space Mono',monospace;font-size:10px;color:var(--layer);margin-bottom:4px}.task p{font-size:13px}.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.pager a{background:#fff;border:1px solid var(--border);border-radius:8px;padding:11px 13px;text-decoration:none;color:var(--secondary);font-size:11px}.pager a:last-child{text-align:right}.pager strong{display:block;color:var(--text);font-size:12px;margin-top:2px}.reset{width:100%;margin-top:14px;background:none;border:0;color:var(--disabled);font-family:'Space Mono',monospace;font-size:10px;cursor:pointer}.reset:hover{color:#d71921}.footer{text-align:center;padding:36px 20px;font-family:'Space Mono',monospace;font-size:10px;color:var(--disabled)}
 @media(max-width:600px){.main{padding:28px 14px 60px}.page-header h1{font-size:24px}.layer,.practice{padding:15px}.item-detail{align-items:flex-start;flex-wrap:wrap}.item-detail .item-link{margin-left:26px}.pager{grid-template-columns:1fr}.pager a:last-child{text-align:left}}
 </style>
+<style>
+/* unified: P2 typography + P4 motion */
+
+/* ===== unified tokens (unslop P2/P4) ===== */
+:root{
+  --bg:#ffffff; --surface:#fff; --raised:#f1f3f6;
+  --border:rgba(17,24,39,.10); --border-visible:rgba(17,24,39,.22);
+  --disabled:#6b7487; --secondary:#4b5565; --text:#111827; --display:#111827;
+  --success:#16a34a; --warning:#b45309; --accent:#4f46e5;
+  --interactive:#4f46e5; --layer:#4f46e5; --layer-soft:#eef0fd;
+  --paper-3:#f1f3f6; --text-3:#6b7487;
+  --dur-1:150ms; --dur-2:200ms; --dur-3:250ms;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+body{ font-family:'Inter','Noto Sans SC',-apple-system,system-ui,sans-serif; }
+:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; border-radius:4px; }
+input[type=checkbox],input[type=radio]{ accent-color:var(--accent); }
+
+/* mono only wraps latin / digits */
+.nav-back,.nav-title,.label,.progress-label span,.progress-label strong,.layer-count,.badge,
+.item-time,.item-status,.item-link,.section-title,.task-title,.reset,.footer,.meta span,
+.quiz-title,.scoreboard,.score-label,.score-value,.score-reset,.score-status,.q-meta,
+.pager a,.pager strong{ font-family:var(--mono); }
+.page-header h1{ font-size:28px; font-weight:500; letter-spacing:-.01em; }
+.page-header p{ font-size:14px; color:var(--text-3); }
+
+/* type floor: nothing under 12px */
+.nav-back,.nav-title{ font-size:12px; letter-spacing:0; text-transform:none; }
+.label,.progress-label span,.layer-count,.badge,.item-time,.item-status,.item-link,
+.section-title,.task-title,.reset,.footer,.meta span,.quiz-title,.q-meta,.score-status,
+.score-label,.score-reset,.nav-progress{ font-size:12px; letter-spacing:0; text-transform:none; }
+.nav-back,.nav-title,.label,.section-title,.quiz-title,.meta span,.nav-progress{ color:var(--text-3); }
+.nav-back{ border-color:var(--border); color:var(--text); }
+.nav-back:hover{ background:var(--raised); }
+.badge{ background:var(--layer-soft); border-color:transparent; color:var(--layer); font-weight:500; }
+.item-link{ border-color:var(--border); color:var(--text); }
+.item-link:hover{ background:var(--raised); border-color:var(--border-visible); }
+.footer{ color:var(--text-3); }
+
+/* motion */
+.item{ transition:background-color var(--dur-1) var(--ease); }
+.check{ transition:border-color var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease); }
+.seg{ transition:background-color var(--dur-3) var(--ease); }
+@keyframes tickIn{ from{opacity:0;transform:rotate(45deg) scale(.4)} to{opacity:1;transform:rotate(45deg) scale(1)} }
+.item.checked .check:after{ animation:tickIn var(--dur-2) var(--ease); }
+
+.option{
+  border-radius:6px;
+  transition:background-color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease);
+}
+.option .radio{ transition:border-color var(--dur-1) var(--ease); }
+.option .radio:after{
+  transform:scale(.3); opacity:0;
+  transition:transform var(--dur-1) var(--ease),opacity var(--dur-1) var(--ease);
+}
+.option.selected .radio:after{ transform:scale(1); opacity:1; }
+.option.correct-answer{ border-color:var(--success); background:rgba(22,163,74,.06); }
+.option.wrong-answer{ border-color:#dc2626; background:rgba(220,38,38,.05); }
+.question{ transition:border-color var(--dur-2) var(--ease),background-color var(--dur-2) var(--ease); }
+@keyframes fbIn{ from{opacity:0;transform:translateY(-4px)} to{opacity:1;transform:none} }
+.feedback.show{ animation:fbIn var(--dur-2) var(--ease); }
+.qprog{ height:2px; background:var(--border); border-radius:2px; overflow:hidden; margin:-10px 0 16px; }
+.qprog i{ display:block; height:100%; background:var(--accent); transform-origin:left center; transform:scaleX(0); transition:transform var(--dur-3) var(--ease); }
+.quiz.complete .score-value{ color:var(--accent); transition:color var(--dur-3) var(--ease); }
+.score-value{ font-variant-numeric:tabular-nums; }
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
+</style>
+<style>html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar{width:0;height:0;display:none}</style>
 </head>
 <body>
-<div class="nav"><div class="nav-inner"><a class="nav-back" href="ai-capability-map.html">← BACK TO MAP</a><span class="nav-title">AI 能力地图</span></div></div>
+<div class="nav"><div class="nav-inner"><a class="nav-back" href="ai-capability-map.html">← 返回能力地图</a><span class="nav-title">AI 能力地图</span></div></div>
 <main class="main">
   <header class="page-header"><div class="label" id="label"></div><h1 id="title"></h1><p id="desc"></p><div class="meta" id="meta"></div></header>
   <section class="total"><div class="progress-label"><span>总进度</span><strong id="totalText">0/6</strong></div><div class="bar" id="totalBar"></div></section>
@@ -22,7 +95,7 @@
   <section class="practice"><div class="section-title">[ 动手实践 ]</div><div class="section-desc">用可评审的交付物证明你真正掌握了这项能力</div><div id="tasks"></div></section>
   <nav class="pager" id="pager"></nav><button class="reset" id="reset">[ RESET THIS PATH ]</button>
 </main>
-<div class="footer">AI 能力地图 2026 · 43 项能力专属学习路径</div>
+<div class="footer">AI 能力地图 2026.12 · 42 项能力专属学习路径（Agent 专题另有独立页）</div>
 <script>
 const E=(title,desc)=>({title,desc});
 const P=(layer,title,desc,weeks,concepts,practice,delivery,tasks,resources)=>({layer,title,desc,weeks,phases:[concepts,practice,delivery],tasks,resources});

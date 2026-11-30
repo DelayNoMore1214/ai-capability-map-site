@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Agent 学习路径 — AI 能力地图</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
   --lp-bg: #F5F5F5;
@@ -25,7 +26,7 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
-  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-family: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
   background: var(--lp-bg);
   color: var(--lp-text-primary);
   line-height: 1.6;
@@ -45,8 +46,8 @@ body {
   padding: 0 20px; height: 52px;
 }
 .nav-back {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size:12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--lp-interactive);
@@ -61,8 +62,8 @@ body {
   border-color: var(--lp-interactive);
 }
 .nav-title {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size:12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--lp-text-secondary);
@@ -80,8 +81,8 @@ body {
   margin-bottom: 32px;
 }
 .page-header .label {
-  font-family: 'Space Mono', monospace;
-  font-size: 10px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size:12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--lp-text-disabled);
@@ -117,20 +118,26 @@ body {
 }
 .lp-badge {
   display: inline-block;
-  font-family: 'Space Mono', monospace;
-  font-size: 9px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size:12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 3px 10px;
   border-radius: 3px;
   border: 1px solid;
 }
-.lp-badge-p1 { color: #4f46e5; border-color: rgba(79,70,229,0.3); background: rgba(79,70,229,0.06); }
-.lp-badge-p2 { color: #0891b2; border-color: rgba(8,145,178,0.3); background: rgba(8,145,178,0.06); }
-.lp-badge-p3 { color: #d97706; border-color: rgba(217,119,6,0.3); background: rgba(217,119,6,0.06); }
+.lp-badge-p1 { color:#4f46e5; border-color:rgba(79,70,229,.28); background:#eef0fd; }
+.lp-badge-p2 { color:#4b5565; border-color:rgba(17,24,39,.16); background:#f1f3f6; }
+.lp-badge-p3 { color:#4b5565; border-color:rgba(17,24,39,.16); background:#f1f3f6; }
+.lp-badge-p1 { color:#4f46e5; border-color:rgba(79,70,229,.28); background:#eef0fd; }
+.lp-badge-p2 { color:#4b5565; border-color:rgba(17,24,39,.16); background:#f1f3f6; }
+.lp-badge-p3 { color:#4b5565; border-color:rgba(17,24,39,.16); background:#f1f3f6; }
+.lp-badge-p1 { color:#4f46e5; border-color:rgba(79,70,229,.28); background:#eef0fd; }
+.lp-badge-p2 { color:#4b5565; border-color:rgba(17,24,39,.16); background:#f1f3f6; }
+.lp-badge-p3 { color:#4b5565; border-color:rgba(17,24,39,.16); background:#f1f3f6; }
 .lp-layer-progress {
-  font-family: 'Space Mono', monospace;
-  font-size: 10px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size:12px;
   color: var(--lp-text-disabled);
   letter-spacing: 0.04em;
 }
@@ -165,14 +172,14 @@ body {
   margin-bottom: 8px;
 }
 .total-progress-label .lbl {
-  font-family: 'Space Mono', monospace;
-  font-size: 10px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size:12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--lp-text-secondary);
 }
 .total-progress-label .val {
-  font-family: 'Space Mono', monospace;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 12px;
   color: var(--lp-text-primary);
   font-weight: 500;
@@ -239,8 +246,8 @@ body {
   flex-wrap: wrap;
 }
 .lp-item-links a {
-  font-family: 'Space Mono', monospace;
-  font-size: 10px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size:12px;
   letter-spacing: 0.02em;
   color: var(--lp-interactive);
   text-decoration: none;
@@ -263,8 +270,8 @@ body {
   margin-top: 20px;
 }
 .lp-quiz-title {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size:12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--lp-text-secondary);
@@ -286,15 +293,15 @@ body {
   border: 1px solid var(--lp-border);
   border-radius: 6px;
   margin-bottom: 16px;
-  font-family: 'Space Mono', monospace;
-  font-size: 11px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size:12px;
 }
 .lp-score-label { color: var(--lp-text-secondary); letter-spacing: 0.04em; }
 .lp-score-value { color: var(--lp-text-primary); font-weight: 700; }
 .lp-score-status {
   padding: 2px 8px;
   border-radius: 4px;
-  font-size: 10px;
+  font-size:12px;
   letter-spacing: 0.04em;
   font-weight: 500;
 }
@@ -312,8 +319,8 @@ body {
   margin-left: auto;
   background: none;
   border: none;
-  font-family: 'Space Mono', monospace;
-  font-size: 10px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size:12px;
   color: var(--lp-text-disabled);
   cursor: pointer;
   text-transform: uppercase;
@@ -396,7 +403,7 @@ body {
 .lp-q-summary {
   display: block;
   margin-top: 4px;
-  font-size: 11px;
+  font-size:12px;
   line-height: 1.4;
   color: var(--lp-text-secondary);
   opacity: 0.9;
@@ -420,8 +427,8 @@ body {
   margin-bottom: 14px;
 }
 .lp-task-title {
-  font-family: 'Space Mono', monospace;
-  font-size: 10px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size:12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--lp-text-secondary);
@@ -437,19 +444,36 @@ body {
 .footer {
   text-align: center;
   padding: 40px 20px;
-  font-family: 'Space Mono', monospace;
-  font-size: 10px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size:12px;
   color: var(--lp-text-disabled);
   letter-spacing: 0.04em;
 }
 </style>
+<style>
+/* unified: P2 */
+:root{
+  --lp-bg:#ffffff; --lp-surface:#fff; --lp-surface-raised:#f1f3f6;
+  --lp-border:rgba(17,24,39,.10); --lp-border-visible:rgba(17,24,39,.22);
+  --lp-text-disabled:#6b7487; --lp-text-secondary:#4b5565;
+  --lp-text-primary:#111827; --lp-text-display:#111827;
+  --lp-accent:#4f46e5; --lp-accent-subtle:#eef0fd;
+  --lp-success:#16a34a; --lp-warning:#b45309; --lp-interactive:#4f46e5;
+  --dur-1:150ms; --dur-2:200ms; --dur-3:250ms; --ease:cubic-bezier(.22,1,.36,1);
+}
+body{ font-family:'Inter','Noto Sans SC',system-ui,sans-serif; }
+:focus-visible{ outline:2px solid #4f46e5; outline-offset:2px; border-radius:4px; }
+a,button{ transition:color var(--dur-1) var(--ease),background-color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease); }
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+</style>
+<style>html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar{width:0;height:0;display:none}</style>
 </head>
 <body>
 
 <!-- Nav -->
 <div class="nav">
   <div class="nav-inner">
-    <a class="nav-back" href="ai-capability-map.html">← BACK TO MAP</a>
+    <a class="nav-back" href="ai-capability-map.html">← 返回能力地图</a>
     <span class="nav-title">AI 能力地图</span>
   </div>
 </div>
