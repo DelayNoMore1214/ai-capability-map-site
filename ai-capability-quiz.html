@@ -99,6 +99,10 @@ input[type=checkbox],input[type=radio]{ accent-color:var(--accent); }
 .gchip.ok{color:var(--success);border-color:rgba(22,163,74,.32)}
 .gchip.bad{color:#dc2626;border-color:rgba(220,38,38,.28)}
 </style>
+<style>
+.drill-link{font-family:var(--mono);font-size:13px;color:var(--accent);text-decoration:none;border:1px solid rgba(79,70,229,.3);border-radius:6px;padding:7px 12px;display:inline-block;margin-top:4px}
+.drill-link:hover{background:var(--layer-soft)}
+</style>
 </head>
 <body>
 <div class="nav"><div class="nav-inner"><a class="nav-back" href="ai-capability-map.html">← 返回能力地图</a><span class="nav-title">AI 能力地图</span></div></div>
@@ -111,7 +115,10 @@ input[type=checkbox],input[type=radio]{ accent-color:var(--accent); }
     <div class="qprog" aria-hidden="true"><i id="qprogFill"></i></div>
     <div class="gchips" id="groups"></div>
     <div id="questions"></div>
-    <div class="practice"><div class="quiz-title">动手实践</div><div id="tasks"></div></div>
+    <div class="practice"><div class="quiz-title">动手实践</div>
+      <p class="quiz-desc">选择题检验「认不认得出」，动手才算「做不做得出」。本层实操题（T1–T4）已独立成库，带素材包与验收线。</p>
+      <p><a class="drill-link" id="drillLink" href="ai-capability-drills.html">进入实操训练 →</a></p>
+    </div>
     <div class="sources" id="sources"></div>
   </section>
 </main>
@@ -196,7 +203,7 @@ l4:{title:'L4 · 业务赋能能力',label:'L4 业务赋能 · 分层测验',col
 ['计费边界','AI 功能按积分计费，上线前必须写清的规则是什么？',O('只写单价','失败与重试是否扣费、降级是否退差、重复提交是否去重','只写会员价格','只写赠送额度'),'B','规则不清会直接变成客诉与退款；好的标准是客服能用一句话复述。','mechanism','L4-09'],
 ['研发效能','agent 承担大量代码生成后，衡量研发价值更应看什么？',O('生成代码行数','评审负担、回归缺陷与交付周期','PR 数量','模型调用次数'),'B','产量不等于交付；编排税体现在评审、返工与回滚成本上。','mechanism','L4-06']],
 tasks:['选择一个部门流程，画出现状与 AI 后流程，并量化节省时长、返工率、风险成本和采用率。','为一个 AI 产品制作三档套餐与单位经济表，并规划从试用、激活到续费扩张的 90 天路径。'],sources:[['OpenAI 企业评测框架','https://openai.com/index/evals-drive-next-chapter-of-ai/'],['OpenAI · 工作流机会优先级','https://academy.openai.com/public/clubs/champions-ecqup/resources/workflow-discovery-and-prioritization-matrix-2026-05-05'],['NIST AI RMF','https://www.nist.gov/itl/ai-risk-management-framework']]},
-l5:{title:'L5 · 个人提效能力',label:'L5 个人提效 · 分层测验',color:'#db2777',version:'efficiency-v3',desc:'检验搜索核验、文档协作、会议管理、学习决策，以及 AI 高质量网站与社区的产品化使用。',questions:[
+l5:{title:'L5 · 个人提效能力',label:'L5 个人提效 · 分层测验',color:'#db2777',version:'efficiency-v4',desc:'检验搜索核验、文档协作、会议管理、学习决策，以及 AI 高质量网站与社区的产品化使用。',questions:[
 ['AI 搜索','用 AI 做行业调研时，最可靠的流程是？',O('只读生成摘要','先定义问题，追溯一手来源，交叉核验并记录日期与不确定性','只看引用数量','把最新等同于最可靠'),'B','AI 可加速搜集和综合，但关键事实仍需回到一手来源并记录时效。'],
 ['事实核验','AI 给出一项可能变化的价格或法规时，应怎么做？',O('凭语气判断','查看权威原文、发布日期与适用范围','让同一模型再说一次','删掉日期'),'B','时效性事实必须用当前权威来源校验，重复生成并不构成独立证据。'],
 ['文档写作','用 AI 写 PRD 的最佳分工是？',O('AI 决定目标和优先级','人定义目标与取舍，AI 辅助结构化、反例检查和表达','AI 直接发布','只让 AI 改字体'),'B','责任判断留在人，AI 适合发散、整理、审阅与改写。'],
@@ -208,7 +215,10 @@ l5:{title:'L5 · 个人提效能力',label:'L5 个人提效 · 分层测验',col
 ['网站分工','要比较多模型 API 与提供商、追查开源项目版本和 Issue、审查模型卡与数据集，正确的平台对应关系是什么？',O('OpenRouter / GitHub / Hugging Face','GitHub / OpenRouter / 邮件客户端','Hugging Face / 日历 / OpenRouter','三个任务都只看模型排行榜'),'A','OpenRouter 适合多模型调用与路由发现，GitHub 适合代码版本和协作信号，Hugging Face 适合模型、数据集与 Space 资产审查。'],
 ['网站尽调','某模型在 Hugging Face 下载量高、GitHub Star 多，产品采用前最合理的动作是什么？',O('直接部署并把热度当作 SLA','只体验一次在线 Demo','核对准确版本、模型卡、许可证、数据与评测，审查 Release/Issue/安全和提供商隐私，再用真实任务样本测试','等待 Star 再增加一倍'),'C','热度只用于发现候选；生产采用还要完成版本、许可、安全、服务政策与业务样本的跨站核验。'],
 ['工具分工','判断一个开源项目是否值得采用，最该交叉核对的三处是什么？',O('热搜、公众号、朋友推荐','仓库 Release/Issue、模型卡与许可证、真实任务样本','下载量、Star 数、官网配色','榜单、广告、发布会'),'B','热度只用于发现候选；版本、许可、安全与业务样本才决定能不能用。','concept','L5-05'],
-['生态真伪','判断一个协议是“真生态”还是“发布会生态”，最有效的信号是什么？',O('官网设计是否精致','第三方实现的接入数量与合规调用比例','创始人知名度','是否有中文文档'),'B','连接层赢在成为默认选项：看有多少真实实现、多少符合规范、多少在生产环境被调用。','mechanism','L1-07']],
+['生态真伪','判断一个协议是“真生态”还是“发布会生态”，最有效的信号是什么？',O('官网设计是否精致','第三方实现的接入数量与合规调用比例','创始人知名度','是否有中文文档'),'B','连接层赢在成为默认选项：看有多少真实实现、多少符合规范、多少在生产环境被调用。','mechanism','L1-07'],
+['搜索结论','AI 搜索给出带引用的结论，最需要人工补的一步是什么？',O('再看一遍摘要','回到引用原文核对数字、日期与适用范围','换个模型再问一次','把引用数量当可信度'),'B','引用只证明「有人这么写过」，不证明写对了；数字、日期与口径必须回原文。','mechanism','L5-01'],
+['工具分工','同一调研任务，AI 搜索、Deep Research、智能体浏览器该怎么分工？',O('三者随便选一个','快速定位用搜索，多步综合用深度研究，需要操作网页才用浏览器代操作','都用最贵的那个','都别用，人工更准'),'B','三者成本与失败模式不同：搜索省时、深度研究覆盖广但耗时、浏览器能操作但风险最高。','mechanism','L5-01'],
+['学习判断','学完一个概念，怎样才算「能迁移」？',O('能复述定义','能在没见过的新场景里做出判断并说明依据','收藏了相关资料','做题全对'),'B','复述与做题验证的是识别；迁移要在新情境下仍能给出可辩护的判断。','mechanism','L5-04']],
 tasks:['挑一份本周交付物，记录不用 AI 与使用 AI 的总时长、核验时长、返工次数和质量评分。','围绕一个真实 AI 产品问题，使用 OpenRouter、GitHub、Hugging Face 和至少两个评测源制作跨站证据矩阵，记录准确版本、来源角色、冲突、风险、首选、回退与复评日期。'],sources:[['OpenRouter · Provider Routing','https://openrouter.ai/docs/guides/routing/provider-selection'],['GitHub · Repositories','https://docs.github.com/en/repositories/creating-and-managing-repositories'],['Hugging Face · Model Cards','https://huggingface.co/docs/hub/model-cards'],['NIST GenAI Profile','https://www.nist.gov/itl/ai-risk-management-framework']]},
 l6:{title:'L6 · 副业变现能力',label:'L6 副业变现 · 分层测验',color:'#ea580c',version:'income-v2',desc:'检验需求验证、定价、交付、数据权益、单位经济与可持续增长。',questions:[
 ['需求验证','做 AI 副业产品前，最有价值的早期证据是？',O('朋友说很酷','目标客户愿意为一个具体痛点试用、预付或投入迁移成本','生成了漂亮 Logo','模型排行榜上升'),'B','真实行为比口头兴趣更强，预付、试点承诺或持续投入能验证痛点与付费意愿。'],
@@ -225,14 +235,14 @@ l6:{title:'L6 · 副业变现能力',label:'L6 副业变现 · 分层测验',col
 ['验收标准','AI 咨询项目最容易扯皮的验收写法是什么？',O('按样本评测与阈值定义','按业务结果与例外处理定义','交付提示词文件即视为完成','约定人工兜底责任'),'C','只交工具不交结果，客户无法判断价值；验收必须落到样本、阈值与例外处理。','mechanism','L6-03']],
 tasks:['为一个 AI 副业写单位经济表：客单价、获客、推理、人工复核、工具、退款/赔付与毛利。','访谈 5 位目标用户，用“现有替代方案、发生频次、损失、预算、决策人”验证需求，禁止只问“你想不想要”。'],sources:[['NIST GenAI Profile','https://www.nist.gov/itl/ai-risk-management-framework'],['欧盟 AI 透明度指南','https://digital-strategy.ec.europa.eu/en/news/commission-publishes-guidelines-transparency-obligations-providers-and-deployers-certain-ai-systems']]}
 };
-const label=document.getElementById('label'),title=document.getElementById('title'),description=document.getElementById('description'),tabs=document.getElementById('tabs'),questions=document.getElementById('questions'),tasks=document.getElementById('tasks'),sources=document.getElementById('sources'),score=document.getElementById('score'),status=document.getElementById('status'),reset=document.getElementById('reset');
+const label=document.getElementById('label'),title=document.getElementById('title'),description=document.getElementById('description'),tabs=document.getElementById('tabs'),questions=document.getElementById('questions'),sources=document.getElementById('sources'),score=document.getElementById('score'),status=document.getElementById('status'),reset=document.getElementById('reset');
 const letters=['A','B','C','D'];let layer=new URLSearchParams(location.search).get('layer');if(!bank[layer])layer='l1';let saved={};const key='ai-capability-quiz-'+layer+(bank[layer].version?'-'+bank[layer].version:'');try{saved=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
 const TYPE={concept:'基础概念',mechanism:'机制判断',scenario:'场景实操'};
 const ORDER=['concept','mechanism','scenario'];
 const typeOf=q=>q[5]||'concept';
 function grouped(d){return ORDER.map(t=>({t,items:d.questions.map((q,i)=>[q,i]).filter(([q])=>typeOf(q)===t)})).filter(g=>g.items.length)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){const d=bank[layer];document.title=d.title+' — AI 能力地图';label.textContent=d.label;title.textContent=d.title;description.textContent=d.desc;tabs.innerHTML=Object.entries(bank).map(([id,x])=>`<a class="layer-tab ${id===layer?'active':''}" href="?layer=${id}">${id.toUpperCase()} ${x.title.split('·')[1].trim()}</a>`).join('');{const gs=grouped(d);let n=0,html='';gs.forEach(g=>{html+=`<div class="grp">${TYPE[g.t]} · ${g.items.length} 题</div>`;g.items.forEach(([q,i])=>{n++;html+=`<div class="question" data-id="${i}" data-type="${g.t}"><div class="q-meta">${esc(q[0])} · ${n}/${d.questions.length}${q[6]?' · '+esc(q[6]):''}</div><div class="q-text">Q${n}. ${esc(q[1])}</div><div class="options">${q[2].map((x,j)=>`<div class="option" data-v="${letters[j]}"><span class="radio"></span>${letters[j]}) ${esc(x)}</div>`).join('')}</div><div class="feedback"></div></div>`})});questions.innerHTML=html};tasks.innerHTML=d.tasks.map((x,i)=>`<div class="task"><div class="task-title">T${i+1}. 实践任务</div><div class="task-desc">${esc(x)}</div></div>`).join('');sources.innerHTML='<strong>校准来源（截至 2026-12-01）：</strong> '+d.sources.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(' · ');bind();scoreNow()}
+function render(){const d=bank[layer];document.title=d.title+' — AI 能力地图';label.textContent=d.label;title.textContent=d.title;description.textContent=d.desc;tabs.innerHTML=Object.entries(bank).map(([id,x])=>`<a class="layer-tab ${id===layer?'active':''}" href="?layer=${id}">${id.toUpperCase()} ${x.title.split('·')[1].trim()}</a>`).join('');{const gs=grouped(d);let n=0,html='';gs.forEach(g=>{html+=`<div class="grp">${TYPE[g.t]} · ${g.items.length} 题</div>`;g.items.forEach(([q,i])=>{n++;html+=`<div class="question" data-id="${i}" data-type="${g.t}"><div class="q-meta">${esc(q[0])} · ${n}/${d.questions.length}${q[6]?' · '+esc(q[6]):''}</div><div class="q-text">Q${n}. ${esc(q[1])}</div><div class="options">${q[2].map((x,j)=>`<div class="option" data-v="${letters[j]}"><span class="radio"></span>${letters[j]}) ${esc(x)}</div>`).join('')}</div><div class="feedback"></div></div>`})});questions.innerHTML=html};const dl=document.getElementById('drillLink');if(dl)dl.href='ai-capability-drills.html?layer='+layer;sources.innerHTML='<strong>校准来源（截至 2026-12-01）：</strong> '+d.sources.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(' · ');bind();scoreNow()}
 function show(q,selected,restore=false){const idx=+q.dataset.id,answer=bank[layer].questions[idx][3],summary=bank[layer].questions[idx][4],ok=selected===answer;q.classList.add(ok?'correct':'wrong');q.querySelectorAll('.option').forEach(o=>{if(o.dataset.v===selected)o.classList.add('selected');if(o.dataset.v===answer)o.classList.add('correct-answer');if(o.dataset.v===selected&&!ok)o.classList.add('wrong-answer')});const f=q.querySelector('.feedback');f.className='feedback show '+(ok?'correct':'wrong');f.innerHTML=`<strong>${ok?'答对了':'答错了 · 正确答案是 '+answer}</strong><span class="summary">${esc(summary)}</span>`;if(!restore){saved[idx]={selected,ok};localStorage.setItem(key,JSON.stringify(saved));scoreNow()}}
 function bind(){document.querySelectorAll('.question').forEach(q=>{const v=saved[q.dataset.id];if(v){show(q,v.selected,true);return}q.querySelectorAll('.option').forEach(o=>o.addEventListener('click',()=>{if(saved[q.dataset.id])return;show(q,o.dataset.v)}))})}
 let shownScore=0,rafId=0;

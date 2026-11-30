@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实操训练 — AI 能力地图</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --surface:#fff; --raised:#f1f3f6;
+  --border:rgba(17,24,39,.10); --border-visible:rgba(17,24,39,.22);
+  --disabled:#6b7487; --secondary:#4b5565; --text:#111827; --display:#111827;
+  --success:#16a34a; --warning:#b45309; --accent:#4f46e5; --danger:#dc2626;
+  --paper-3:#f1f3f6; --text-3:#6b7487; --layer-soft:#eef0fd;
+  --dur-1:150ms; --dur-2:200ms; --ease:cubic-bezier(.22,1,.36,1);
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter','Noto Sans SC',-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:920px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:52px}
+.nav-back,.nav-title{font-family:var(--mono);font-size:12px}
+.nav-back{color:var(--text);text-decoration:none;padding:5px 10px;border:1px solid var(--border);border-radius:6px}
+.nav-back:hover{background:var(--raised)}
+.nav-title{color:var(--text-3)}
+.main{max-width:920px;margin:auto;padding:36px 20px 80px}
+.page-header{margin-bottom:20px}
+.label{font-family:var(--mono);font-size:12px;color:var(--text-3);margin-bottom:6px}
+.page-header h1{font-size:28px;font-weight:500;letter-spacing:-.01em;margin-bottom:8px}
+.page-header p{font-size:14px;color:var(--text-3);max-width:640px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.meta span{font-family:var(--mono);font-size:12px;padding:3px 9px;border:1px solid var(--border);border-radius:4px;color:var(--secondary)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 10px}
+.chip{font-family:var(--mono);font-size:12px;padding:6px 11px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--secondary);cursor:pointer;transition:background-color var(--dur-1) var(--ease)}
+.chip:hover{background:var(--raised)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.progress{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px;font-family:var(--mono);font-size:12px;color:var(--text-3)}
+.progress b{color:var(--text);font-weight:500}
+.drill{border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:var(--surface);overflow:hidden}
+.d-head{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;cursor:pointer}
+.d-head:hover{background:var(--raised)}
+.tbadge{font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:4px;border:1px solid var(--border-visible);color:var(--secondary);flex:none}
+.tbadge.T1{color:#0e7490;border-color:rgba(14,116,144,.35)}
+.tbadge.T2{color:#4f46e5;border-color:rgba(79,70,229,.35)}
+.tbadge.T3{color:#b45309;border-color:rgba(180,83,9,.35)}
+.tbadge.T4{color:#be123c;border-color:rgba(190,18,60,.35)}
+.d-main{flex:1;min-width:0}
+.d-name{font-size:15px;font-weight:500;line-height:1.45}
+.d-sub{font-family:var(--mono);font-size:12px;color:var(--text-3);margin-top:3px}
+.d-state{font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:4px;border:1px solid var(--border);color:var(--text-3);flex:none}
+.d-state.done{color:var(--success);border-color:rgba(22,163,74,.35)}
+.d-body{display:none;padding:0 16px 16px;border-top:1px solid var(--border)}
+.drill.open .d-body{display:block}
+.sec{margin-top:14px}
+.sec h4{font-family:var(--mono);font-size:12px;color:var(--text-3);font-weight:400;margin-bottom:5px}
+.sec p,.sec li{font-size:14px}
+.sec ol,.sec ul{padding-left:20px}
+.sec li{margin:3px 0}
+.files{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.files a{font-family:var(--mono);font-size:12px;color:var(--accent);text-decoration:none;border:1px solid rgba(79,70,229,.25);border-radius:4px;padding:3px 8px}
+.files a:hover{background:var(--layer-soft)}
+.out{font-family:var(--mono);font-size:13px;background:var(--raised);border-radius:6px;padding:8px 10px;display:inline-block}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:14px;padding:5px 0;cursor:pointer}
+.check input{margin-top:4px;accent-color:var(--accent)}
+.check.on{color:var(--success)}
+.fails{font-size:13px;color:var(--text-3)}
+.fails li{margin:2px 0}
+.rub{display:grid;grid-template-columns:1fr repeat(3,42px);gap:6px;align-items:center;margin-top:6px}
+.rub .rh{font-family:var(--mono);font-size:11px;color:var(--text-3)}
+.rub .rl{font-size:13px}
+.rub button{font-family:var(--mono);font-size:12px;padding:4px 0;border:1px solid var(--border);background:var(--surface);border-radius:4px;cursor:pointer;color:var(--secondary)}
+.rub button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.scoreline{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--text-3)}
+.scoreline b{font-size:14px;color:var(--text)}
+.btn{margin-top:14px;font-size:14px;padding:9px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+.btn[disabled]{background:var(--raised);border-color:var(--border);color:var(--disabled);cursor:not-allowed}
+.btn.ghost{background:var(--surface);color:var(--accent)}
+.empty{padding:40px 0;text-align:center;color:var(--text-3);font-size:14px}
+.footer{text-align:center;padding:36px 20px;font-family:var(--mono);font-size:12px;color:var(--text-3)}
+@media(max-width:640px){.main{padding:24px 14px 60px}.page-header h1{font-size:23px}.rub{grid-template-columns:1fr repeat(3,36px)}}
+</style>
+</head>
+<body>
+<div class="nav"><div class="nav-inner"><a class="nav-back" href="index.html">← 返回能力地图</a><span class="nav-title">实操训练</span></div></div>
+<main class="main">
+  <header class="page-header">
+    <div class="label">DRILLS · 动手才算学会</div>
+    <h1>实操训练题库</h1>
+    <p>四类题型：T1 微操作（15–30 分钟）、T2 场景演练（2–4 小时）、T3 故障诊断（1–2 小时）、T4 决策评审（1–2 小时）。每题带素材包、交付物与可勾选验收线，5 维自评 ≥7 分算通过。</p>
+    <div class="meta"><span>32 道题</span><span>T1–T4 全类型</span><span>30% 通用 / 70% 场景</span><span>进度本地保存</span></div>
+  </header>
+  <div class="filters" id="layerFilter"></div>
+  <div class="filters" id="typeFilter"></div>
+  <div class="progress" id="progress"></div>
+  <div id="list"></div>
+</main>
+<div class="footer">AI 能力地图 2026.12 · 实操题校准 2026-12-01</div>
+<script src="ai-capability-drills-data.js"></script>
+<script>
+const LA={l1:'L1 认知地基',l2:'L2 核心技能',l3:'L3 产品应用',l4:'L4 业务赋能',l5:'L5 个人提效',l6:'L6 副业变现'};
+const TB={T1:'T1 微操作',T2:'T2 场景演练',T3:'T3 故障诊断',T4:'T4 决策评审'};
+const DIMS=['可复现','有证据','有边界','有回退','可交付'];
+const KEY='ai-capability-drills-v1';
+let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+let fLayer=new URLSearchParams(location.search).get('layer')||'all';
+let fType='all';
+const el=id=>document.getElementById(id);
+const save=()=>localStorage.setItem(KEY,JSON.stringify(store));
+const st=id=>store[id]||(store[id]={checks:[],rub:[0,0,0,0,0],done:false});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function filters(){
+  const ls=[['all','全部层级'],...Object.entries(LA)];
+  el('layerFilter').innerHTML=ls.map(([k,v])=>`<button class="chip ${fLayer===k?'on':''}" data-l="${k}">${v}</button>`).join('');
+  const ts=[['all','全部题型'],...Object.entries(TB)];
+  el('typeFilter').innerHTML=ts.map(([k,v])=>`<button class="chip ${fType===k?'on':''}" data-t="${k}">${v}</button>`).join('');
+  el('layerFilter').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{fLayer=b.dataset.l;render()});
+  el('typeFilter').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{fType=b.dataset.t;render()});
+}
+
+function progress(){
+  const done=DRILLS.filter(d=>st(d.id).done).length;
+  const per=Object.keys(LA).map(l=>{const all=DRILLS.filter(d=>d.l===l),n=all.filter(d=>st(d.id).done).length;return `${l.toUpperCase()} <b>${n}/${all.length}</b>`}).join(' · ');
+  el('progress').innerHTML=`已通过 <b>${done}/${DRILLS.length}</b> ｜ ${per}`;
+}
+
+function rubHTML(d){
+  const s=st(d.id);
+  return `<div class="rub"><span class="rh">自评维度</span><span class="rh">0</span><span class="rh">1</span><span class="rh">2</span></div>`+
+  DIMS.map((n,i)=>`<div class="rub"><span class="rl">${n}</span>${[0,1,2].map(v=>`<button data-d="${d.id}" data-i="${i}" data-v="${v}" class="${s.rub[i]===v&&v>0?'on':''}">${v}</button>`).join('')}</div>`).join('');
+}
+
+function card(d){
+  const s=st(d.id);
+  return `<article class="drill" data-id="${d.id}">
+    <div class="d-head">
+      <span class="tbadge ${d.t}">${d.t}</span>
+      <div class="d-main">
+        <div class="d-name">${esc(d.name)}</div>
+        <div class="d-sub">${LA[d.l]} · ${esc(d.cap)} · ${d.mode} · ${d.min} 分钟</div>
+      </div>
+      <span class="d-state ${s.done?'done':''}">${s.done?'已通过':'未开始'}</span>
+    </div>
+    <div class="d-body">
+      <div class="sec"><h4>场景</h4><p>${esc(d.scene)}</p></div>
+      <div class="sec"><h4>输入</h4><p>${esc(d.input)}</p>${d.files&&d.files.length?`<div class="files">${d.files.map(f=>`<a href="${f}" target="_blank">${f.split('/').pop()}</a>`).join('')}</div>`:''}</div>
+      <div class="sec"><h4>任务</h4><ol>${d.task.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>
+      <div class="sec"><h4>交付物</h4><div class="out">${esc(d.out)}</div></div>
+      <div class="sec"><h4>验收线（全勾才算完成）</h4>${d.checks.map((c,i)=>`<label class="check ${s.checks.includes(i)?'on':''}"><input type="checkbox" data-c="${d.id}" data-i="${i}" ${s.checks.includes(i)?'checked':''}><span>${esc(c)}</span></label>`).join('')}</div>
+      <div class="sec"><h4>常见失败（做完再看）</h4><ul class="fails">${d.fails.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>
+      <div class="sec"><h4>5 维自评（0–2 分，≥7 通过）</h4>${rubHTML(d)}
+        <div class="scoreline">合计 <b>${s.rub.reduce((a,b)=>a+b,0)}/10</b><span>${s.rub.reduce((a,b)=>a+b,0)>=7?'达到通过线':'未达通过线'}</span></div>
+      </div>
+      <button class="btn" data-done="${d.id}">${s.done?'标记为未完成':'标记完成'}</button>
+    </div>
+  </article>`;
+}
+
+function render(){
+  filters();progress();
+  const list=DRILLS.filter(d=>(fLayer==='all'||d.l===fLayer)&&(fType==='all'||d.t===fType));
+  el('list').innerHTML=list.length?list.map(card).join(''):'<div class="empty">该筛选下暂无题目</div>';
+  el('list').querySelectorAll('.d-head').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('open'));
+  el('list').querySelectorAll('input[data-c]').forEach(inp=>inp.onchange=()=>{
+    const id=inp.dataset.c,i=+inp.dataset.i,s=st(id);
+    s.checks=inp.checked?[...new Set([...s.checks,i])]:s.checks.filter(x=>x!==i);
+    if(!inp.checked&&s.done){s.done=false}
+    save();render();reopen(id);
+  });
+  el('list').querySelectorAll('.rub button').forEach(b=>b.onclick=()=>{
+    const s=st(b.dataset.d);s.rub[+b.dataset.i]=+b.dataset.v;save();render();reopen(b.dataset.d);
+  });
+  el('list').querySelectorAll('[data-done]').forEach(btn=>btn.onclick=()=>{
+    const id=btn.dataset.done,s=st(id),d=DRILLS.find(x=>x.id===id);
+    if(!s.done){
+      if(s.checks.length<d.checks.length){alert('验收线还没全勾完');return}
+      if(s.rub.reduce((a,b)=>a+b,0)<7){alert('自评需 ≥7 分才能标记通过');return}
+    }
+    s.done=!s.done;save();render();reopen(id);
+  });
+}
+function reopen(id){const c=el('list').querySelector(`.drill[data-id="${id}"]`);if(c)c.classList.add('open')}
+render();
+</script>
+</body>
+</html>

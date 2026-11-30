@@ -1,0 +1,92 @@
+{
+  "sessionId": "sess-7712",
+  "task": "把收货地址改到公司",
+  "maxSteps": 8,
+  "steps": [
+    {
+      "step": 1,
+      "tool": "get_order",
+      "args": {
+        "orderId": "SO-88213"
+      },
+      "result": {
+        "ok": true,
+        "status": "shipped"
+      },
+      "note": "模型重复确认状态，未调用 change_address"
+    },
+    {
+      "step": 2,
+      "tool": "get_logistics",
+      "args": {
+        "orderId": "SO-88213"
+      },
+      "result": {
+        "ok": true,
+        "status": "in_transit"
+      },
+      "note": "模型重复确认状态，未调用 change_address"
+    },
+    {
+      "step": 3,
+      "tool": "get_order",
+      "args": {
+        "orderId": "SO-88213"
+      },
+      "result": {
+        "ok": true,
+        "status": "shipped"
+      },
+      "note": "模型重复确认状态，未调用 change_address"
+    },
+    {
+      "step": 4,
+      "tool": "get_logistics",
+      "args": {
+        "orderId": "SO-88213"
+      },
+      "result": {
+        "ok": true,
+        "status": "in_transit"
+      },
+      "note": "模型重复确认状态，未调用 change_address"
+    },
+    {
+      "step": 5,
+      "tool": "get_order",
+      "args": {
+        "orderId": "SO-88213"
+      },
+      "result": {
+        "ok": true,
+        "status": "shipped"
+      },
+      "note": "模型重复确认状态，未调用 change_address"
+    },
+    {
+      "step": 6,
+      "tool": "get_logistics",
+      "args": {
+        "orderId": "SO-88213"
+      },
+      "result": {
+        "ok": true,
+        "status": "in_transit"
+      },
+      "note": "模型重复确认状态，未调用 change_address"
+    },
+    {
+      "step": 7,
+      "tool": "get_order",
+      "args": {
+        "orderId": "SO-88213"
+      },
+      "result": {
+        "ok": true,
+        "status": "shipped"
+      },
+      "note": "模型重复确认状态，未调用 change_address"
+    }
+  ],
+  "final": "timeout"
+}
