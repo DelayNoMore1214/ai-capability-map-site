@@ -47,7 +47,7 @@ console.log(cosine(vector(docs[0]), vector(docs[1])));`},
 [Q('Embedding 最准确的描述是什么？',['原始文本的压缩文件','模型学到的稠密向量表示','已经核验过的事实库'],1,'Embedding 表示统计关系，不自动保证事实正确。'),Q('注意力机制主要做什么？',['按相关性组合序列不同位置的信息','保存所有跨会话历史','验证引用来源'],0,'注意力计算上下文关联，不承担记忆或事实核验。'),Q('两个短句向量很接近时，可以直接推出什么？',['它们可能语义相关','它们表达的事实必然相同','它们来自同一来源'],0,'相似度是候选信号，仍需结合语境和证据。')],[S.transformer,S.embedding]),
 
 C('0-1','预训练、后训练与推理','45–60 分钟',
-['预训练通过大规模数据学习预测模式并更新权重；后训练用指令、偏好或反馈调整模型行为；推理则在既有权重和当前上下文上生成结果。一次普通对话不会自动把新事实写入模型权重。','产品改进可能来自换模型、改上下文、接工具、做检索或微调。先定位问题发生在哪一层，才能避免用昂贵训练解决本可由数据更新或交互设计处理的问题。'],
+['预训练通过大规模数据学习预测模式并更新权重；后训练用指令、偏好或反馈调整模型行为；推理则在既有权重和当前上下文上生成结果。一次普通对话不会自动把新事实写入模型权重。','产品改进可能来自换模型、改上下文、接工具、做检索或微调。先定位问题发生在哪一层，才能避免用昂贵训练解决本可由数据更新或交互设计处理的问题。上下文不够用时有四种解法而不是一种：压缩（保结构摘要）、结构化笔记（把进度写到上下文外）、子 Agent（干净上下文分头做）、即时检索（只留索引按需读）。'],
 ['能区分预训练、后训练和推理是否更新权重','能把常见产品问题映射到模型、上下文、工具或数据层','能解释用户反馈为何不会自动变成模型知识'],
 ['用户纠正一次后，基础模型就永久学会了。','所有知识更新都应该重新训练模型。','后训练可以保证模型永不产生错误。'],
 ['为“客服助手不知道昨日新政策”列出预训练、后训练、检索和上下文四种处理方式。','逐项比较更新时间、成本、可撤销性和适用问题。','选择一种方案并说明为什么不选择其他三种。','画出用户反馈从收集、筛选、评测到可能进入训练或知识库的闭环。'],
@@ -129,7 +129,7 @@ console.log(JSON.stringify(capabilityCard,null,2));`},
 
 const selection=[
 C('0-0','选型约束框架','45–60 分钟',
-['模型选型不是先列模型，而是先定义任务、用户、数据、风险和上线门槛。同一模型可能适合营销草稿，却不适合直接做信贷或医疗决定。','约束框架至少包含质量、延迟、吞吐、成本、隐私、部署、工具能力和供应稳定性。硬门槛用于淘汰不合格方案，软指标用于合格方案间权衡。'],
+['模型选型不是先列模型，而是先定义任务、用户、数据、风险和上线门槛。同一模型可能适合营销草稿，却不适合直接做信贷或医疗决定。','约束框架至少包含质量、延迟、吞吐、成本、隐私、部署、工具能力和供应稳定性。硬门槛用于淘汰不合格方案，软指标用于合格方案间权衡。2026 年要额外补两栏：一是分层路由（高频简单任务给廉价档、复杂推理给旗舰），二是一次任务的有效成本（含重试、校验与人工复核），单价低不等于总成本低。'],
 ['能把业务目标转换为可测选型指标','能区分硬门槛与优化指标','能定义失败代价和不可接受场景'],
 ['先选最强模型，再补业务标准。','公开榜单分数可以替代真实任务评测。','平均质量高就可以忽略高代价失败。'],
 ['选择“每日电商客服工单摘要与分流”作为连续案例。','写出用户、输入、输出、流量、数据敏感度和失败后果。','设置五个硬门槛与五个软指标，并说明阈值来源。','用约束表预筛三种假设方案：云端大模型、轻量模型、规则加模型。'],
@@ -222,7 +222,7 @@ console.log(JSON.stringify(decision,null,2));`},
 
 const trends=[
 C('0-0','新名词、旧机制与真正变化','50–70 分钟',
-['追踪趋势的第一步不是记住名词，而是把它拆回机制。一个热词可能代表新的模型能力、旧组件的新组合、接口或生态趋于标准化，也可能只是市场重新命名。只有说明“以前怎么做、2026 年具体改变了什么、证据在哪里”，才算理解趋势。','截至 2026 年 8 月，值得重点观察的不只有 Agent Harness，还包括 Harness Engineering、Agent Skills、并行/子智能体、Computer Environment、Context Compaction、MCP Apps、A2A 与 Agent 协议栈、长时任务/Agentic Labor，以及连接可信来源的 Deep Research。它们并非都诞生于 2026 年：有的是新扩展或新接口，有的是旧机制随着模型能力、生态兼容和企业治理成熟而被重新产品化。'],
+['追踪趋势的第一步不是记住名词，而是把它拆回机制。一个热词可能代表新的模型能力、旧组件的新组合、接口或生态趋于标准化，也可能只是市场重新命名。只有说明“以前怎么做、2026 年具体改变了什么、证据在哪里”，才算理解趋势。','截至 2026 年 12 月，观察面已从「运行时概念」扩到「标准与治理」：除 Agent Harness、Harness Engineering、Agent Skills、并行/子智能体、Computer Environment、Context Compaction、MCP Apps、A2A 与 Agent 协议栈、长时任务，还要看 AAIF 十个标准项目、MCP 无状态化与多轮往返、能力包规模化（百万级技能 / 近三亿安装）、B2A 商业分发、Agentic OS 与端侧智能体、Agent 准入空缺，以及 EU Digital Omnibus 的时间表变化。它们并非都诞生于 2026 年：有的是新扩展或新接口，有的是旧机制随着模型能力、生态兼容和企业治理成熟而被重新产品化。'],
 ['能解释 2026 年高频 AI 概念分别处于模型、运行时、能力包、协议、交互或工作方式哪一层','能把一个热门概念拆成既有机制、新增变化与未验证主张','能写出一句有证据、带采用条件和产品决策含义的专家锐评'],
 ['2026 年频繁出现的名词都代表当年发明的新技术。','MCP、A2A、MCP Apps、Agent Skills 和 Harness 是同一层的竞品。','并行多个 Agent 或延长运行时间，就会自然得到更高质量和更低成本。'],
 ['从下方“2026 概念观察清单”任选 6 个名词，不得只选择 Harness。','为每个名词填写：旧机制、2026 年变化、所属层、产品机会、未解决风险和一手来源日期。','绘制层次图：模型能力 → Harness/Computer Environment → Skills/Tools → MCP/A2A 等协议 → MCP Apps/Agentic UI → 用户工作流。','选择两个经常被混用的概念做对照，例如 MCP 与 A2A、Agent Skills 与工具、Harness 与 Harness Engineering。','为其中一个概念写不超过 80 字的专家锐评，并给出采用、观察或暂缓的条件。'],
@@ -241,7 +241,7 @@ console.table(trend.changes);`},
 [Q('判断一个 2026 AI 热词是否代表真正变化，最可靠的方法是？',['统计社交媒体出现次数','拆回既有机制并比较新增能力、组合、接口、生态采用与证据','查看名称是否包含 Agent'],1,'概念谱系和可验证差异比名称更能说明变化。'),Q('MCP 与 A2A 最合理的区分是？',['MCP 侧重 Agent/模型连接工具与上下文，A2A 侧重独立 Agent 之间发现、通信和协作','两者都是模型训练算法','A2A 只负责渲染聊天 UI'],0,'协议可能组合使用，但解决的连接层次不同。'),Q('Agent Skills 与 Harness 的关系更接近什么？',['Skills 封装可发现的指令、脚本和资源；Harness 负责把 Agent 循环、工具、状态与控制运行起来','二者都只是模型权重','Skills 一定替代所有工具 API'],0,'能力内容的封装与运行时底盘是两个不同层次。')],
 [S.openaiHarness2026,S.googleProtocols2026,S.mcpApps2026],
 '2026 年真正的主线不是又多了多少 Agent 名词，而是模型开始在受控计算环境中承担更长任务，能力、协议、界面和治理逐步分层；名词能否留下，取决于互操作性、可验证收益与责任闭环。',
-['技术坑：协议、Skills、Harness 和 UI 扩展处在不同层，误当成互相替代会造成重复建设与架构缺口。','产品坑：把长时运行、并行 Agent 或丰富界面当成用户价值，可能只增加等待、冲突、核验和认知负担。','组织坑：Agent 承担更多执行不代表责任转移，权限 owner、结果验收、成本预算和事故响应仍需由人明确。','趋势坑：当前日期是 2026-08，不能把尚未发生的全年预测写成既成事实；后续月份必须通过复查机制增补。'],
+['技术坑：协议、Skills、Harness 和 UI 扩展处在不同层，误当成互相替代会造成重复建设与架构缺口。','产品坑：把长时运行、并行 Agent 或丰富界面当成用户价值，可能只增加等待、冲突、核验和认知负担。','组织坑：Agent 承担更多执行不代表责任转移，权限 owner、结果验收、成本预算和事故响应仍需由人明确。','趋势坑：清单口径为 2026-12，不能把尚未发生的预测写成既成事实；每季度必须按复查机制增补与归档，过季条目要标注失效。'],
 [
 {name:'Agent Harness',layer:'运行时',old:'Agent Loop、工具执行、状态、沙箱与工作流引擎',change:'模型原生 Harness、沙箱和长时任务底盘在 2026 年进一步产品化',type:'工程整合',url:'https://openai.com/index/the-next-evolution-of-the-agents-sdk/'},
 {name:'Harness Engineering',layer:'研发方法',old:'开发环境、规范、CI、测试与反馈循环',change:'人类从逐行编码转向设计环境、意图和反馈，让 Coding Agent 执行',type:'工作方式变化',url:'https://openai.com/index/harness-engineering/'},
@@ -252,7 +252,15 @@ console.table(trend.changes);`},
 {name:'MCP Apps / Agentic UI',layer:'交互',old:'工具结构化结果、嵌入式 Web App 与 iframe 沙箱',change:'MCP 工具可声明在对话中渲染的交互式 UI 资源',type:'2026 新扩展',url:'https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/'},
 {name:'A2A 与 Agent 协议栈',layer:'互操作协议',old:'REST、RPC、消息总线、支付协议和前端事件协议',change:'MCP、A2A、UCP、AP2、A2UI、AG-UI 分层处理工具、Agent、交易和界面连接',type:'生态标准化',url:'https://developers.googleblog.com/en/developers-guide-to-ai-agent-protocols/'},
 {name:'Long-horizon Delegation / Agentic Labor',layer:'工作方式',old:'异步任务、外包、批处理与自动化 Workflow',change:'交互单位从一次回答转向可中断、可监督、运行数小时的委派任务',type:'使用范式变化',url:'https://openai.com/index/how-agents-are-transforming-work/'},
-{name:'Connected Deep Research',layer:'知识工作',old:'搜索、RAG、浏览器自动化、研究报告与引用管理',change:'研究 Agent 可连接 MCP/App、限制可信站点并在运行中接受用户调整',type:'能力整合',url:'https://openai.com/index/introducing-deep-research/'}
+{name:'Connected Deep Research',layer:'知识工作',old:'搜索、RAG、浏览器自动化、研究报告与引用管理',change:'研究 Agent 可连接 MCP/App、限制可信站点并在运行中接受用户调整',type:'能力整合',url:'https://openai.com/index/introducing-deep-research/'},
+{name:'AAIF 与十个标准项目',layer:'治理/标准',old:'各厂商自建插件体系与私有集成',change:'Linux 基金会下的基金会握有十个厂商中立项目，覆盖 API、能力包、连接、路由、执行五层',type:'标准化',url:'https://modelcontextprotocol.io/specification'},
+{name:'MCP 无状态化与 MRTR',layer:'连接层',old:'有状态长连接、难路由难审计',change:'2026-07 规范改为无状态请求响应并引入多轮往返，可部署到无服务器与边缘',type:'协议演进',url:'https://modelcontextprotocol.io/specification'},
+{name:'Agent 准入与信任边界',layer:'治理',old:'插件市场的签名与审核',change:'十项目提供了格式，但「谁能发布、加载后能碰什么」仍由宿主自己决定，成为产品差异化点',type:'治理空缺',url:'https://agentskills.io/'},
+{name:'Skills 规模化',layer:'能力包',old:'提示词库、Runbook、内部模板',change:'可安装技能达到百万级、安装量近三亿、70+ 平台接入，能力包成为分发渠道',type:'生态形成',url:'https://agentskills.io/'},
+{name:'B2A（Business-to-Agent）',layer:'商业分发',old:'SEO、GEO、应用商店分发',change:'Agent 成为直接买家与调用方，机器可读能力声明与可调用接口成为新落地页',type:'分发变化',url:'https://openai.com/index/how-agents-are-transforming-work/'},
+{name:'Agentic Commerce',layer:'交易',old:'人工比价、加购、结算',change:'Agent 代选与代付出现，支付、风控、身份与退款规则需重新设计',type:'商业形态',url:'https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/'},
+{name:'Agentic OS 与端侧智能体',layer:'终端',old:'以 App 为调度单位的操作系统',change:'调度对象从进程转向意图与任务，出现智能体电脑与机器人手机等形态',type:'交互变化',url:'https://openai.com/index/equip-responses-api-computer-environment/'},
+{name:'EU Digital Omnibus on AI',layer:'合规',old:'AI Act 原定时间表',change:'高风险义务延期至 2027-12 / 2028-08，水印义务延至 2026-12，延期不等于取消',type:'监管演进',url:'https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai'}
 ]),
 
 C('0-1','证据等级与信息源交叉核验','45–60 分钟',
@@ -378,7 +386,7 @@ console.log(classify({value:5,repeat:4,verifiable:4,risk:2,aiFit:4,judgment:2}))
 [Q('最适合优先自动化的任务特征是？',['输入清楚、可验证、失败可恢复','责任模糊且高风险','低频且无价值'],0,'可控、可测和可恢复更适合自动化。'),Q('AI 能生成 PRD 意味着什么？',['可以承担产品责任','可辅助草拟，但目标与取舍仍需人负责','不再需要用户研究'],1,'生成文档不等于做出正确决策。'),Q('评估任务提效应看什么？',['端到端时间、质量与返工','生成字数','使用次数'],0,'核验与返工必须计入。')],[S.pairNeeds,S.pair]),
 
 C('0-1','人机责任边界','45–60 分钟',
-['AI 可以提出建议、生成选项和执行获授权步骤，但责任不能被提示词转移给模型。产品经理要明确谁定义目标、谁核验事实、谁批准高影响动作、谁处理申诉。','责任边界应落实到界面和流程：展示依据、允许修改、设置审批、保留日志，并让用户知道何时在与 AI 交互。高影响或难撤销决定不能只靠模型自信度。'],
+['AI 可以提出建议、生成选项和执行获授权步骤，但责任不能被提示词转移给模型。产品经理要明确谁定义目标、谁核验事实、谁批准高影响动作、谁处理申诉。','责任边界应落实到界面和流程：展示依据、允许修改、设置审批、保留日志，并让用户知道何时在与 AI 交互。高影响或难撤销决定不能只靠模型自信度。2026 年 PM 的两个新增杠杆是「会编排」（把工作拆给多个 agent 与工具，并管住合并与兜底）和「会准入」（决定谁能装什么技能、加载后能碰什么资源）。'],
 ['能为 AI 工作流定义建议、决策、执行和问责角色','能识别需要人工批准的高影响动作','能把责任原则转成产品控制'],
 ['写一句“AI 仅供参考”就完成了责任设计。','模型置信度高时可以自动做任何决定。','供应商提供模型，所以产品团队无需负责输出使用方式。'],
 ['为“AI 生成需求优先级建议”画出从输入到决策的流程。','逐步标注 AI、PM、业务负责人和数据负责人的权限。','为错误事实、偏见建议、错误发布三类事故设计发现、纠正和申诉路径。','检查界面是否清楚区分 AI 建议与人类最终决定。'],
@@ -453,9 +461,9 @@ console.table(plan);`},
 ];
 
 window.L1_CHECKPOINT_SETS={
-  'l1-principles':{layer:'L1',title:'大模型核心原理（非技术版）',checkpoints:principles},
-  'l1-selection':{layer:'L1',title:'模型选型与成本评估',checkpoints:selection},
-  'l1-trends':{layer:'L1',title:'AI 趋势追踪与前沿洞察',version:'expert-v2',checkpoints:trends},
-  'l1-pm-role':{layer:'L1',title:'AI 时代 PM 岗位价值重塑',checkpoints:pmRole}
+  'l1-principles':{layer:'L1',title:'大模型核心原理（非技术版）',version:'principles-v2',checkpoints:principles},
+  'l1-selection':{layer:'L1',title:'模型选型与成本评估',version:'selection-v2',checkpoints:selection},
+  'l1-trends':{layer:'L1',title:'AI 趋势追踪与前沿洞察',version:'expert-v3',checkpoints:trends},
+  'l1-pm-role':{layer:'L1',title:'AI 时代 PM 岗位价值重塑',version:'pmrole-v2',checkpoints:pmRole}
 };
 })();

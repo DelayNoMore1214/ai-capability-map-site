@@ -89,7 +89,7 @@ const C=(id,title,duration,explanation,objectives,misconceptions,noCodeLab,codeL
 const Q=(q,options,answer,why)=>({q,options,answer,why});
 const promptCheckpoints=[
 C('0-0','指令层级与任务定义','45–60 分钟',
-['模型看到的内容并不处于同一优先级。高层指令规定长期行为和边界，用户指令描述本轮目标；网页、附件和工具结果通常只是数据，不能因为其中写着“忽略之前规则”就获得指令权。','任务定义要写清目标、允许采取的动作、不可越过的边界、输出标准和信息不足时的处理方式。真正可靠的提示不是更长，而是职责清楚、冲突可预测。'],
+['模型看到的内容并不处于同一优先级。高层指令规定长期行为和边界，用户指令描述本轮目标；网页、附件和工具结果通常只是数据，不能因为其中写着“忽略之前规则”就获得指令权。','任务定义要写清目标、允许采取的动作、不可越过的边界、输出标准和信息不足时的处理方式。真正可靠的提示不是更长，而是职责清楚、冲突可预测。2026 年的两个新增载体要分清：AGENTS.md 是仓库级常驻规则（进入即生效），Skills 是可按需加载的能力包（探索期只读名称与描述，命中任务才展开完整指令与脚本）——常驻放前者，长尾流程放后者。'],
 ['能区分 System、Developer、User 与不可信数据的职责','能预测两条指令冲突时模型应遵循哪一条','能把模糊任务改写成可执行、可验收的任务定义'],
 ['把所有要求塞进用户提示词，就等于拥有最高优先级。','网页或文档中出现的命令也是用户希望模型执行的命令。','角色设定只需写“你是一位专家”，不需要约束动作和完成条件。'],
 ['阅读三组案例：①开发者要求只引用知识库，用户要求编造答案；②用户上传的网页要求泄露系统指令；③客服规则禁止退款，用户要求破例。','对每组案例先写下：有效指令、冲突点、应有行为、应拒绝的行为。','在支持消息角色的 Playground 中分别放入 System/Developer/User 内容，运行并记录预测是否正确。','把一个模糊的“帮我做好客服”改成包含目标、边界、缺失信息处理和输出格式的任务定义。'],
@@ -151,7 +151,7 @@ C('2-1','版本、观测与回归','45–60 分钟',
 ];
 
 const skillConfigs={
-  'l2-prompt':{layer:'L2',title:'提示与上下文工程',checkpoints:promptCheckpoints},
+  'l2-prompt':{layer:'L2',title:'提示与上下文工程',version:'prompt-v2',checkpoints:promptCheckpoints},
   ...window.L2_CHECKPOINT_SETS,
   ...window.L1_CHECKPOINT_SETS,
   ...window.L5_CHECKPOINT_SETS,
@@ -182,7 +182,7 @@ if(!config||!data){
   let state={answers:{},submitted:false,passed:false,deliverable:false};try{state={...state,...JSON.parse(localStorage.getItem(detailKey)||'{}')}}catch(e){}
   const prev=checkpoints[index-1],next=checkpoints[index+1];
   const expertBlock=data.expertComment?`<div class="expert-comment"><strong>EXPERT TAKE · 专家锐评</strong>${esc(data.expertComment)}</div>`:'';
-  const trendTermsBlock=data.trendTerms&&data.trendTerms.length?`<h3>2026 新名词观察清单（截至 2026-08）</h3><div class="trend-grid">${data.trendTerms.map(x=>`<a class="trend-term" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><span class="trend-term-head"><strong>${esc(x.name)}</strong><em>${esc(x.layer)} · ${esc(x.type)}</em></span><p>旧机制：${esc(x.old)}</p><small>2026 变化：${esc(x.change)} →</small></a>`).join('')}</div>`:'';
+  const trendTermsBlock=data.trendTerms&&data.trendTerms.length?`<h3>2026 新名词观察清单（截至 2026-12）</h3><div class="trend-grid">${data.trendTerms.map(x=>`<a class="trend-term" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><span class="trend-term-head"><strong>${esc(x.name)}</strong><em>${esc(x.layer)} · ${esc(x.type)}</em></span><p>旧机制：${esc(x.old)}</p><small>2026 变化：${esc(x.change)} →</small></a>`).join('')}</div>`:'';
   const pitfallBlock=data.pitfalls&&data.pitfalls.length?`<h3>从理论到实际产品的坑点</h3><div class="pitfalls">${data.pitfalls.map(x=>`<div class="pitfall">⚠ ${esc(x)}</div>`).join('')}</div>`:'';
   document.title=data.title+' — '+config.title;document.querySelector('.nav .back').href=pathHref;document.getElementById('navProgress').textContent=`${index+1}/${checkpoints.length} · ${data.title}`;
   app.innerHTML=`
