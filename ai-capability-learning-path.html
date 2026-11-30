@@ -155,7 +155,7 @@ const catalog=[
 ['l6-media','AI 自媒体内容创作'],['l6-tools','AI 工具开发（无代码/低代码）'],['l6-consulting','AI 咨询与培训'],['l6-digital-human','AI 数字人 / 虚拟主播'],['l6-data-service','AI 数据标注与微调服务'],['l6-saas-agent','AI 自动化服务（SaaS + Agent）']];
 const colors={L1:['#4f46e5','rgba(79,70,229,.08)'],L2:['#0891b2','rgba(8,145,178,.08)'],L3:['#d97706','rgba(217,119,6,.08)'],L4:['#059669','rgba(5,150,105,.08)'],L5:['#db2777','rgba(219,39,119,.08)'],L6:['#ea580c','rgba(234,88,12,.08)']};
 const phaseNames=['P1 概念认知','P2 方法实践','P3 业务交付'];
-const detailedSkills=new Set(['l1-principles','l1-selection','l1-trends','l1-pm-role','l2-prompt','l2-rag','l2-multimodal','l2-finetune','l2-coding','l2-harness','l5-ai-sites']);
+const detailedSkills=new Set(['l1-history','l1-principles','l1-selection','l1-infra','l1-trends','l1-pm-role','l1-stack','l2-prompt','l2-rag','l2-multimodal','l2-finetune','l2-coding','l2-harness','l5-ai-sites']);
 const q=new URLSearchParams(location.search);let id=q.get('skill');if(id==='l2-agent')location.replace('ai-agent-learning-path.html');if(!paths[id])id='l1-history';const data=paths[id],all=data.phases.flat(),storeKey='ai-capability-path-'+id+(data.version?'-'+data.version:'');let saved={};try{saved=JSON.parse(localStorage.getItem(storeKey))||{}}catch(e){}
 const $=x=>document.getElementById(x),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function bars(n){return Array.from({length:n},()=>'<span class="seg"></span>').join('')}
