@@ -79,7 +79,9 @@ input[type=checkbox],input[type=radio]{ accent-color:var(--accent); }
 <div class="nav"><div class="nav-inner"><a class="back" href="ai-capability-learning-path.html?skill=l2-prompt">← 返回专项路径</a><span class="nav-progress" id="navProgress">提示与上下文工程</span></div></div>
 <main class="main" id="app"></main>
 <div class="footer">AI 能力地图 2026 · 学习进度仅保存在当前浏览器</div>
+<script src="ai-capability-question-pool.js"></script>
 <script src="ai-capability-checkpoint-l1-data.js"></script>
+<script src="ai-capability-checkpoint-l1b-data.js"></script>
 <script src="ai-capability-checkpoint-l2-data.js"></script>
 <script src="ai-capability-checkpoint-l5-data.js"></script>
 <script>
@@ -152,12 +154,23 @@ const skillConfigs={
   'l2-prompt':{layer:'L2',title:'提示与上下文工程',checkpoints:promptCheckpoints},
   ...window.L2_CHECKPOINT_SETS,
   ...window.L1_CHECKPOINT_SETS,
-  ...window.L5_CHECKPOINT_SETS
+  ...window.L5_CHECKPOINT_SETS,
+  ...(window.L1B_CHECKPOINT_SETS||{})
 };
 const app=document.getElementById('app');
 const params=new URLSearchParams(location.search);const skill=params.get('skill');const checkpoint=params.get('checkpoint');
 const config=skillConfigs[skill];const checkpoints=config?config.checkpoints:[];
 const index=checkpoints.findIndex(x=>x.id===checkpoint);const data=checkpoints[index];
+if(data&&(!data.quiz||!data.quiz.length)){
+  const lyr=((config&&config.layer)||'').toLowerCase();
+  const pool=(window.QUESTION_POOL&&window.QUESTION_POOL[lyr]&&window.QUESTION_POOL[lyr].questions)||[];
+  const used=new Set(),picked=[];
+  const push=x=>{if(x&&!used.has(x[1])&&picked.length<3){used.add(x[1]);picked.push({q:x[1],options:x[2],answer:'ABCD'.indexOf(x[3]),why:x[4]})}};
+  (data.quizTags||[]).forEach(t=>push(pool.find(x=>x[0]===t)));
+  if(picked.length<3&&data.cap)pool.filter(x=>x[6]===data.cap).forEach(push);
+  pool.forEach(push);
+  data.quiz=picked;
+}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const list=items=>`<ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
 if(!config||!data){
