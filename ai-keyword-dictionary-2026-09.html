@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9月 AI 关键词词典 — AI 产品经理速查手册</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #4f46e5;
+  --primary-dark: #3730a3;
+  --primary-light: #818cf8;
+  --accent: #06b6d4;
+  --bg: #ffffff;
+  --bg-alt: #f8fafc;
+  --text: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --border: #e2e8f0;
+  --radius: 12px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Inter", "Noto Sans SC", -apple-system, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== Hero ===== */
+.hero {
+  padding: 96px 24px 56px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+  text-align: center; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 20% 50%, rgba(79,70,229,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 50%, rgba(6,182,212,0.1) 0%, transparent 60%);
+}
+.hero .inner { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; }
+.hero .badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 18px; border-radius: 20px;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+  color: var(--primary-light); font-size: 0.8rem; font-weight: 500;
+  letter-spacing: 1px; margin-bottom: 24px;
+}
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 16px;
+  background: linear-gradient(135deg, #fff 20%, var(--primary-light) 50%, var(--accent) 80%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero p { font-size: 1.05rem; color: rgba(255,255,255,0.65); max-width: 680px; margin: 0 auto; line-height: 1.7; }
+
+/* ===== Tabs ===== */
+.tabs-bar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: center; gap: 4px;
+  padding: 10px 16px; flex-wrap: wrap;
+}
+.tab-btn {
+  padding: 8px 18px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text-secondary);
+  font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+  font-family: inherit;
+}
+.tab-btn:hover { border-color: var(--primary-light); color: var(--primary); }
+.tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 32px 24px 80px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ===== Search ===== */
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  margin-bottom: 20px;
+}
+.search-box { position: relative; flex: 1; min-width: 260px; }
+.search-box input {
+  width: 100%; padding: 12px 16px 12px 42px; font-size: 0.95rem;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  font-family: inherit; background: var(--bg-alt); color: var(--text);
+  outline: none; transition: all 0.2s;
+}
+.search-box input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(79,70,229,0.12); }
+.search-box::before {
+  content: '⌕'; position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  font-size: 1.2rem; color: var(--text-muted);
+}
+.result-count { font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.chip {
+  padding: 5px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text-secondary);
+  cursor: pointer; transition: all 0.15s; font-family: inherit;
+}
+.chip:hover { border-color: var(--primary-light); }
+.chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+/* ===== Dictionary table ===== */
+.dict-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.dict-table th {
+  text-align: left; padding: 10px 12px; font-size: 0.78rem; font-weight: 700;
+  color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;
+  border-bottom: 2px solid var(--border); white-space: nowrap;
+}
+.dict-table td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.dict-table tr:hover td { background: var(--bg-alt); }
+.kw { font-weight: 700; color: var(--text); white-space: nowrap; }
+.kw .en { display: block; font-family: "Space Mono", monospace; font-size: 0.75rem; color: var(--text-muted); font-weight: 400; margin-top: 2px; }
+.cat-tag {
+  display: inline-block; padding: 2px 10px; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 700; white-space: nowrap;
+}
+.cat-arch { background: #ede9fe; color: #5b21b6; }
+.cat-sec { background: #fee2e2; color: #b91c1c; }
+.cat-proto { background: #cffafe; color: #0e7490; }
+.cat-prod { background: #dcfce7; color: #15803d; }
+.cat-policy { background: #fef3c7; color: #b45309; }
+.pm-cell { color: var(--text-secondary); }
+mark { background: #fde68a; color: inherit; padding: 0 1px; border-radius: 2px; }
+.empty { text-align: center; padding: 48px 0; color: var(--text-muted); }
+
+/* ===== Section titles ===== */
+.sec-title { font-size: 1.35rem; font-weight: 800; margin: 40px 0 6px; letter-spacing: -0.01em; }
+.sec-sub { font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 18px; }
+.sec-title:first-child { margin-top: 0; }
+
+/* ===== Compare tables ===== */
+.cmp-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-bottom: 8px; }
+.cmp-table th {
+  text-align: left; padding: 10px 12px; font-size: 0.76rem; font-weight: 700;
+  color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;
+  border-bottom: 2px solid var(--border);
+}
+.cmp-table td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.cmp-table tr:hover td { background: var(--bg-alt); }
+.cmp-table td:first-child { font-weight: 700; white-space: nowrap; }
+.heat { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; }
+.heat-h { background: #fee2e2; color: #b91c1c; }
+.heat-m { background: #fef3c7; color: #b45309; }
+.heat-l { background: #e2e8f0; color: #475569; }
+
+/* ===== Competitor cards ===== */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-bottom: 8px; }
+.card {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px; background: var(--bg); transition: all 0.2s;
+}
+.card:hover { border-color: var(--primary-light); box-shadow: 0 6px 24px rgba(79,70,229,0.08); transform: translateY(-2px); }
+.card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.card h3 { font-size: 1.05rem; font-weight: 800; }
+.card .vendor { font-size: 0.76rem; color: var(--text-muted); white-space: nowrap; }
+.card .pos {
+  display: inline-block; font-size: 0.78rem; font-weight: 700; color: var(--primary);
+  background: #eef2ff; border-radius: 6px; padding: 2px 10px; margin-bottom: 10px;
+}
+.card ul { list-style: none; margin: 0 0 10px; }
+.card li { font-size: 0.86rem; color: var(--text-secondary); padding-left: 16px; position: relative; margin-bottom: 5px; }
+.card li::before { content: '▸'; position: absolute; left: 0; color: var(--primary-light); }
+.card .takeaway {
+  font-size: 0.84rem; border-top: 1px dashed var(--border); padding-top: 10px;
+  color: var(--text);
+}
+.card .takeaway strong { color: var(--primary-dark); }
+
+/* ===== Insight box ===== */
+.insight {
+  background: linear-gradient(135deg, #eef2ff, #ecfeff);
+  border: 1px solid #c7d2fe; border-radius: var(--radius);
+  padding: 18px 22px; margin-top: 28px; font-size: 0.92rem;
+}
+.insight strong { color: var(--primary-dark); }
+.insight ul { margin: 8px 0 0 18px; }
+.insight li { margin-bottom: 4px; color: var(--text-secondary); }
+
+footer {
+  border-top: 1px solid var(--border); padding: 24px; text-align: center;
+  font-size: 0.8rem; color: var(--text-muted); line-height: 1.8;
+}
+footer a { color: var(--primary); text-decoration: none; }
+
+@media (max-width: 720px) {
+  .dict-table th:nth-child(4), .dict-table td:nth-child(4) { display: none; }
+  .cmp-table th:nth-child(3), .cmp-table td:nth-child(3) { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="inner">
+    <div class="badge">2026.09.01 – 09.29 · 产品经理知识补充</div>
+    <h1>9 月 AI 关键词词典</h1>
+    <p>覆盖模型发布、安全治理、协议生态、产品形态与政策五个维度。支持关键词 / 别名 / 释义全文检索，附「Agent 办公」与「AI 视频」两大赛道术语对照与竞品拆解。</p>
+  </div>
+</div>
+
+<div class="tabs-bar">
+  <button class="tab-btn active" data-tab="t1">关键词词典</button>
+  <button class="tab-btn" data-tab="t2">赛道术语对照</button>
+  <button class="tab-btn" data-tab="t3">竞品功能拆解</button>
+</div>
+
+<div class="wrap">
+
+<!-- ============ TAB 1: 词典 ============ -->
+<div class="tab-panel active" id="t1">
+  <div class="toolbar">
+    <div class="search-box"><input id="q" type="text" placeholder="搜索关键词、英文别名或释义，如：分级开放 / MoE / MCP…"></div>
+    <span class="result-count" id="count"></span>
+  </div>
+  <div class="chips" id="chips">
+    <button class="chip active" data-cat="all">全部</button>
+    <button class="chip" data-cat="arch">架构与成本</button>
+    <button class="chip" data-cat="sec">安全与治理</button>
+    <button class="chip" data-cat="proto">协议与生态</button>
+    <button class="chip" data-cat="prod">产品形态</button>
+    <button class="chip" data-cat="policy">政策与行业</button>
+  </div>
+  <table class="dict-table">
+    <thead><tr><th style="width:190px">关键词</th><th style="width:110px">分类</th><th>一句话定义</th><th style="width:280px">对产品经理的含义</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <div class="empty" id="empty" style="display:none">没有匹配的词条，换个关键词试试。</div>
+</div>
+
+<!-- ============ TAB 2: 赛道术语对照 ============ -->
+<div class="tab-panel" id="t2">
+  <div class="sec-title">赛道一：Agent 办公产品</div>
+  <div class="sec-sub">9 月行业主线：从「套件里加 AI」走向「接个目标、Agent 自己跑」。代表动态：千问办公云栖发布企业上下文 / 数字员工；腾讯 WorkBuddy 称中国日活第一效率智能体。</div>
+  <table class="cmp-table">
+    <thead><tr><th>术语</th><th>热度</th><th>含义与代表产品</th><th style="width:260px">PM 行动</th></tr></thead>
+    <tbody>
+      <tr><td>企业上下文<br><span style="font-weight:400;color:var(--text-muted);font-size:0.78rem">Enterprise Context</span></td><td><span class="heat heat-h">高</span></td><td>把企业数据/知识作为 Agent 进入业务流程的前提，让数字员工「懂业务」。千问办公 9/22 云栖大会核心发布。</td><td>把「上下文质量」列为产品核心指标，而非 prompt 技巧。</td></tr>
+      <tr><td>数字员工</td><td><span class="heat heat-h">高</span></td><td>基于企业上下文构建的、能在钉钉等 IM 与人协同的 Agent。覆盖研发/制造/供应链/财务/销售/合规。</td><td>按「岗位」而非「功能」设计 Agent 能力地图。</td></tr>
+      <tr><td>多 Agent 协作</td><td><span class="heat heat-h">高</span></td><td>从「6 个独立 Agent」演进为「协同工作流」；腾讯 Agent Runtime 2.0 支持并行调度。</td><td>重新设计「一个团队」而非「一个助手」的交互。</td></tr>
+      <tr><td>人机协同工作流</td><td><span class="heat heat-h">高</span></td><td>Agent 嵌入现有 Office/IM 处理繁琐环节，人掌控全局；使用占比 42%→68%。</td><td>明确「哪些动作必须人工确认」（发邮件/审批）。</td></tr>
+      <tr><td>决策可追溯 / 可解释</td><td><span class="heat heat-m">中</span></td><td>复杂决策成功率 35%→62%，法律责任归属成企业采购关注点。</td><td>把决策日志、可解释接口做成默认模块。</td></tr>
+      <tr><td>垂直行业 Skills</td><td><span class="heat heat-h">高</span></td><td>法律/医疗/金融行业技能爆发（+166%/+189%/+149%），客单价为通用 5–10 倍。</td><td>选 1–2 个垂直场景做深，数据壁垒是护城河。</td></tr>
+      <tr><td>安全沙箱 + 决策日志</td><td><span class="heat heat-h">高</span></td><td>提示词注入攻击 Q2 同比 +292%；信通院已出《AI Agent 安全能力要求》草案。</td><td>无安全认证进不了企业采购清单，提前合规。</td></tr>
+      <tr><td>硬件入口</td><td><span class="heat heat-m">中</span></td><td>千问办公 QwenNote：语音唤起干活，把线下沟通沉淀为「外部上下文」。</td><td>评估「软硬一体」是否适合你的场景与成本。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sec-title">赛道二：AI 视频生成产品（以 TapNow 为样本）</div>
+  <div class="sec-sub">9 月行业主线：从「能不能生成」进入「稳定、可控、批量产出成片」的工业化阶段。选型新逻辑 = 工作流打通 × 长内容协同 × 成本可控。</div>
+  <table class="cmp-table">
+    <thead><tr><th>术语</th><th>热度</th><th>含义与代表产品</th><th style="width:260px">PM 行动</th></tr></thead>
+    <tbody>
+      <tr><td>节点式工作流画布</td><td><span class="heat heat-h">高</span></td><td>可视化画布把「参考图→分镜→视频→音频」串成全流程。TapNow、RunningHub、LibTV 的标配形态。</td><td>从「生成框」升级为「编排层」的产品架构。</td></tr>
+      <tr><td>多模型聚合</td><td><span class="heat heat-h">高</span></td><td>画布内接入 Veo / Kling / Sora / Luma 等，做「模型路由器」而非自研模型。</td><td>评估聚合 vs 自研的毛利与差异化平衡。</td></tr>
+      <tr><td>长叙事 / 多镜头协同</td><td><span class="heat heat-h">高</span></td><td>Seedance 2.5 主打 30 秒超长叙事（9/16 上线）；LibTV 可做 5 分钟叙事短片。</td><td>把「叙事时长」作为产品分级的核心卖点。</td></tr>
+      <tr><td>Draft 样片模式</td><td><span class="heat heat-h">高</span></td><td>Seedance 2.5（9/22）：480P 快速验证创意 → 1080P 出成片，抽卡 4 次省 57%，20 抽 1 省 77%。</td><td>「低成本试错」是视频产品最实用的成本功能。</td></tr>
+      <tr><td>原生音频</td><td><span class="heat heat-h">高</span></td><td>Vidu Q3 / Seedance 2.5：生成含语音、BGM、环境音、多说话人的视频，声音成为镜头组成部分。</td><td>验收标准从画面扩展到「人声时序/底噪/对白」。</td></tr>
+      <tr><td>实时数字人 / 实时编辑</td><td><span class="heat heat-m">中</span></td><td>Vidu S2-Avatar（语音驱动数字人、换装）、S2-Editing（基于参考图实时改风格）。</td><td>打开直播电商、虚拟客服等新场景。</td></tr>
+      <tr><td>垂类模板</td><td><span class="heat heat-m">中</span></td><td>动漫漫剧（小云雀/漫聚星球）、电商（栖影）；AI 短剧占 Q1 微短剧 &gt;95%。</td><td>行业模板成护城河，别做「什么都能生」的通用框。</td></tr>
+      <tr><td>点数 / 订阅混合计价</td><td><span class="heat heat-m">中</span></td><td>TapNow：月费 + Tapies 点数（免费 200 / $15 / $56 / $258 四档）。</td><td>抽卡损耗决定成本模型，先算单位成片成本。</td></tr>
+      <tr><td>商业化瓶颈</td><td><span class="heat heat-h">高</span></td><td>商品保形、时序一致、长视频叙事、算力计价、合规审核（尤其电商）。</td><td>把这五点写进入选评分表，逐项验收。</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ============ TAB 3: 竞品拆解 ============ -->
+<div class="tab-panel" id="t3">
+  <div class="sec-title">Agent 办公产品竞品拆解</div>
+  <div class="sec-sub">按「上下文 → 执行 → 协作 → 安全」四层对比，看清各自占位。</div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-head"><h3>千问办公</h3><span class="vendor">阿里巴巴</span></div>
+      <span class="pos">企业上下文 + 数字员工</span>
+      <ul>
+        <li>9/22 云栖大会发布「企业上下文」，定位「数据是 Agent 进入企业业务流程的前提」</li>
+        <li>数字员工在钉钉等 IM 协同；已接入金龙鱼、一汽丰田等，覆盖研发/制造/供应链/财务/合规</li>
+        <li>硬件 QwenNote：语音唤起 + 线下沟通沉淀为外部上下文；接入 Salesforce on Alibaba Cloud</li>
+      </ul>
+      <div class="takeaway"><strong>启示：</strong>上下文先行——先解决「Agent 懂不懂业务」，再谈自动化。</div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>WorkBuddy</h3><span class="vendor">腾讯（CodeBuddy 团队）</span></div>
+      <span class="pos">开箱即用的办公执行体</span>
+      <ul>
+        <li>自然语言指令自动拆解多步骤，直接操作电脑文件，从「问答」到「干活」</li>
+        <li>已独立公司运营，称 2026 Q1 中国日活最高的效率 AI 智能体</li>
+        <li>与 Coze/Dify 差异：面向普通员工的成品工具，而非开发者乐高平台</li>
+      </ul>
+      <div class="takeaway"><strong>启示：</strong>「直接操作电脑」的执行力 + 低门槛，是日活关键。</div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>搭子（企业版）</h3><span class="vendor">百度</span></div>
+      <span class="pos">交付物导向的通用智能体</span>
+      <ul>
+        <li>强调「交付物而非问答」，多人协作 + 移动端跨端同步</li>
+        <li>用户规模环比增 9 倍；提供专家套件与硬件标准化 API</li>
+        <li>面向企业 AI 工作台：团队知识 / 任务状态 / 工作模板</li>
+      </ul>
+      <div class="takeaway"><strong>启示：</strong>把「可交付成果」作为验收口径，比「对话轮次」更有说服力。</div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Microsoft Copilot</h3><span class="vendor">微软</span></div>
+      <span class="pos">套件原生 + 人机协同范式</span>
+      <ul>
+        <li>《2026 工作趋势指数》：员工已就绪，组织待重塑；竞争关键是重建人机协作工作模式</li>
+        <li>Agent 产生的信号/知识持续沉淀，企业进化为「学习型系统」</li>
+      </ul>
+      <div class="takeaway"><strong>启示：</strong>卖「组织能力进化」而非「个人提效」，客单价更高。</div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>EIOSpace（雅典娜）</h3><span class="vendor">鼎捷</span></div>
+      <span class="pos">多 Agent 企业运行空间</span>
+      <ul>
+        <li>2026/5/28 发布，定位「可感知、可协同、可治理、可进化」的企业运行空间</li>
+        <li>不是单一工具，而是 AI 原生企业基础设施</li>
+      </ul>
+      <div class="takeaway"><strong>启示：</strong>「治理与进化」是大企业差异化叙事。</div>
+    </div>
+  </div>
+
+  <div class="sec-title">AI 视频产品竞品拆解</div>
+  <div class="sec-sub">四种产品哲学：工程化生产（RunningHub）、叙事画布（LibTV）、轻量快出（TapNow）、垂直风格（小云雀），加上模型原厂（Seedance / Vidu）。</div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-head"><h3>TapNow</h3><span class="vendor">深圳添科智能</span></div>
+      <span class="pos">AI 创意工作流平台</span>
+      <ul>
+        <li>节点式工作流画布，聚合 Veo / Kling / Sora / Luma 等多模型</li>
+        <li>分镜拆解 + 视频 + 音频一体化；社区模板；月费 + Tapies 点数（免费 200 / $15 / $56 / $258）</li>
+        <li>轻量快捷，适合新手量产与效率优先场景</li>
+      </ul>
+      <div class="takeaway"><strong>启示：</strong>「画布 + 多模型聚合 + 模板」是轻量切入的最优解。</div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>RunningHub</h3><span class="vendor">—</span></div>
+      <span class="pos">工作流自动化生产</span>
+      <ul>
+        <li>节点编排自动化链路（文生图→图生视频→局部重绘→风格统一）批量跑分镜</li>
+        <li>可复现、可微调：改一词整链变</li>
+        <li>短板：强叙事机械化、学习门槛高，适合「生产」而非「创作」</li>
+      </ul>
+      <div class="takeaway"><strong>启示：</strong>面向工作室的「可复现管线」比「一键成片」更专业。</div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>LibTV</h3><span class="vendor">—</span></div>
+      <span class="pos">无限画布 + 叙事结构</span>
+      <ul>
+        <li>主打长内容协同创作，实测可做 5 分钟叙事短片</li>
+        <li>把创作拆解成节点工程，给用户最大掌控感</li>
+      </ul>
+      <div class="takeaway"><strong>启示：</strong>「长内容」是通用工具与专业工具的分水岭。</div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>小云雀</h3><span class="vendor">—</span></div>
+      <span class="pos">动漫垂直 + 账号矩阵</span>
+      <ul>
+        <li>死咬动漫风格化赛道，服务系列动漫短视频矩阵</li>
+        <li>与漫聚星球、幻舟、OiiOii 等同台竞技，靠风格化与流程控制差异化</li>
+      </ul>
+      <div class="takeaway"><strong>启示：</strong>垂直风格 + 批量稳定 = 矩阵化变现。</div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Seedance 2.5</h3><span class="vendor">火山引擎</span></div>
+      <span class="pos">模型原厂：长叙事 + 样片模式</span>
+      <ul>
+        <li>9/16 上线：30 秒超长叙事、50 个多模态参考资产、3D 白模预演</li>
+        <li>9/22 Draft 模式：480P 验证 → 1080P 成片，抽卡 4 次省 57%、20 抽 1 省 77%</li>
+        <li>配套「剧创」管线：自定义分镜解析、重制工坊</li>
+      </ul>
+      <div class="takeaway"><strong>启示：</strong>模型厂开始打「成本工程」，聚合层要防被上下挤压。</div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Vidu S2</h3><span class="vendor">生数科技</span></div>
+      <span class="pos">模型原厂：实时交互</span>
+      <ul>
+        <li>9 月发布 S2-Avatar（语音驱动数字人、换装、背景替换）与 S2-Editing（参考图实时改风格）</li>
+        <li>Q3 已支持原生音频：语音、BGM、环境音、多说话人</li>
+      </ul>
+      <div class="takeaway"><strong>启示：</strong>「实时」能力把视频产品推向直播/客服等交互场景。</div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Runway / Midjourney</h3><span class="vendor">海外</span></div>
+      <span class="pos">插件化 + 订阅普惠</span>
+      <ul>
+        <li>Runway 推 Adobe 插件（Premiere / AE 内直接调用生成），Nano Banana 2 Lite 快速生图</li>
+        <li>Midjourney 向标准订阅开放 1080P 视频生成、批量处理，渲染提速 30%</li>
+      </ul>
+      <div class="takeaway"><strong>启示：</strong>嵌入既有剪辑软件 = 最低迁移成本的获客路径。</div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>跨赛道速记（3 条）</strong>
+    <ul>
+      <li><strong>编排层吃掉价值：</strong>Agent 办公拼「上下文 + 协作」，AI 视频拼「画布 + 聚合」，两边都在从「模型调用」转向「工作流编排」。</li>
+      <li><strong>成本工程成卖点：</strong>Draft 样片模式、点数计价、effort 分层定价——「帮客户省钱」正在替代「参数更强」成为产品话术。</li>
+      <li><strong>安全合规是入场券：</strong>Agent 侧提示注入攻击 +292%、信通院标准草案；视频侧商品保形与合规审核——B 端产品不过这两关进不了采购清单。</li>
+    </ul>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  数据窗口：2026-09-01 – 09-29 ｜ 来源：各厂商官网动态、新华网、Local AI Zone、AI 之家、腾讯云开发者社区、CSDN 评测等公开报道<br>
+  模型命名与价格口径以官方为准（部分数据来自社区追踪器，建议二次确认）｜ <a href="index.html">返回站点首页</a>
+</footer>
+
+<script>
+// ===== 词典数据 =====
+var DATA = [
+  // 架构与成本
+  {kw:"训练后扩展", en:"Post-training scaling", cat:"arch", def:"能力提升主要来自训练后阶段（RL + 环境递归优化），而非新基础架构，同权重持续升级成常态。", pm:"升级路径不必「换底座」，可把预算投向后训练环境与数据。"},
+  {kw:"极限 MoE 稀疏", en:"Extreme MoE sparsity", cat:"arch", def:"总参数巨大（如 2.8T）但只激活 3–10%（如 42B/1T），总参是质量储备，推理成本低。", pm:"看模型要同时看「总参/激活」，激活比才是成本决定项。"},
+  {kw:"KV 缓存压缩", en:"KV cache compression", cat:"arch", def:"分组查询注意力 + 动态头剪枝 + 选择性层缓存，显存降至 25%。", pm:"长上下文场景的算力账可以重算了。"},
+  {kw:"扩散解码", en:"Diffusion decoding", cat:"arch", def:"并行细化式生成，可达 1000+ tok/s，趋近实时推理。", pm:"实时交互类产品（客服/同传）有了新底座。"},
+  {kw:"三元量化", en:"Ternary quantization", cat:"arch", def:"1.76 bit/weight，27B 模型压到 5.9GB，保留 98.2% 能力。", pm:"「单卡可跑」成为私有部署选型硬指标。"},
+  {kw:"线性/混合注意力", en:"Linear/Hybrid attention", cat:"arch", def:"O(N) 复杂度，256K 上下文 24GB 显存可跑，平衡长上下文与成本。", pm:"长文档产品的自托管门槛大幅下降。"},
+  {kw:"努力层级定价", en:"Effort-based pricing", cat:"arch", def:"同一模型按 low/med/high 努力层级切价，成本差可达 2.4 倍。", pm:"给产品设计「按需切 effort」开关，直接省成本。"},
+  {kw:"开放权重", en:"Open weights", cat:"arch", def:"GLM-5.3、MiMo v2.6、Command A+ 等开放权重与闭源正面竞争。", pm:"自托管/BYOK 应进入你的选型矩阵。"},
+  {kw:"BYOK", en:"Bring Your Own Key", cat:"arch", def:"用户自带模型密钥接入平台，平台收编排费而非 token 费。", pm:"改变毛利结构，也降低企业数据外流顾虑。"},
+
+  // 安全与治理
+  {kw:"分级开放", en:"Tiered access", cat:"sec", def:"能力越强、开放越分级，已成旗舰模型的默认发布形态。", pm:"产品要做「通用版 / 门控版」双 SKU 设计。"},
+  {kw:"Daybreak", en:"—", cat:"sec", def:"OpenAI 面向防御场景的分级安全项目，GPT-6 Astra 公开版裁剪网络攻击能力。", pm:"高危能力不会直接开放，规划功能时留好降级方案。"},
+  {kw:"Fairwind", en:"—", cat:"sec", def:"Google 的可信防御者计划，Gemini 3.8 Flash Cyber 仅面向受信方。", pm:"安全能力走「白名单邀请制」，客户需自证资质。"},
+  {kw:"双轨护栏", en:"Dual guardrails", cat:"sec", def:"Anthropic 一套权重两套护栏：Fable 5.1 全量开放，Mythos 5.1 仅受邀。", pm:"同底座不同开放度， licensing 谈判空间变大。"},
+  {kw:"Critical 网络安全阈值", en:"Critical cyber threshold", cat:"sec", def:"OpenAI Preparedness Framework 最高能力档，触发即受限开放。", pm:"涉安全类功能上线前必须评估能力阈值。"},
+  {kw:"可信访问计划", en:"Trusted Access Program", cat:"sec", def:"CVP / LSVP / Glasswing 等验证计划，高危模型能力需申请。", pm:"把「资质申请周期」写进项目排期。"},
+  {kw:"Plugin4Shell", en:"—", cat:"sec", def:"9 月曝光的 Coding Agent 插件供应链漏洞，影响 Claude Code / Codex / Copilot / Gemini CLI。", pm:"插件必须做来源签名、SHA 校验、最小权限与回滚。"},
+  {kw:"GUI 代理停止机制", en:"GUI agent stop mechanism", cat:"sec", def:"执行前检测指令冲突与可行性，抑制盲目操作。", pm:"桌面操作类 Agent 的必备安全模块。"},
+  {kw:"token 级安全干预", en:"Token-level safety intervention", cat:"sec", def:"生成过程中按需对 token 做安全干预，减少扰动（SafeRI 论文）。", pm:"比「输出后过滤」体验更好的安全范式。"},
+  {kw:"Agent 身份治理", en:"Agent identity governance", cat:"sec", def:"把 Agent 当「特权用户」做身份、权限与人工审批门管理。", pm:"企业侧安全架构要新增 Agent 身份层。"},
+
+  // 协议与生态
+  {kw:"MCP 无状态修订 + A2A 1.0", en:"—", cat:"proto", def:"Agent 协议分层走向标准化，MCP 已纳入 Linux 基金会 Agentic AI Foundation。", pm:"协议定型 = 工具生态红利期，优先做 MCP 兼容。"},
+  {kw:"Agentic AI Foundation", en:"—", cat:"proto", def:"Linux 基金会旗下 Agent 标准组织，MCP 等协议归入其治理。", pm:"跟进标准，避免自建私有协议被边缘化。"},
+  {kw:"Agentic Coding", en:"—", cat:"proto", def:"编程 Agent 已成最成熟 AI 应用，约 90% 专业开发者周活。", pm:"Coding 是验证 Agent 产品的最佳试验田。"},
+  {kw:"上下文工程", en:"Context Engineering", cat:"proto", def:"从「写好 prompt」升级为系统性设计 Agent 的上下文供给。", pm:"这是 PM 最能主导的技术杠杆之一。"},
+  {kw:"AI Gateway", en:"—", cat:"proto", def:"Kong AI Gateway 2.0 等：MCP 聚合、统一入口、权限过滤、多模态计费。", pm:"中台化产品的新品类，企业采购意愿强。"},
+  {kw:"Agent Runtime", en:"—", cat:"proto", def:"多 Agent 并行调度运行时（如腾讯 Agent Runtime 2.0）。", pm:"多 Agent 产品的底层架构关键词。"},
+  {kw:"多 Agent 协作", en:"Multi-agent collaboration", cat:"proto", def:"从「6 个独立 Agent」演进为「协同工作流」，按 Token 计费受挑战。", pm:"按「团队产出」重新设计计价与交互。"},
+
+  // 产品形态
+  {kw:"消费级 Agent", en:"Consumer agent", cat:"prod", def:"Meta Muse 登顶美 App Store，接真实账户（邮箱/金融/记忆）执行长周期任务。", pm:"真实账户接入是新卖点也是新风险点。"},
+  {kw:"Secure VM + Sentinel", en:"—", cat:"prod", def:"隔离虚拟机 + 安全 Agent，敏感动作需人类确认（Meta Muse 架构）。", pm:"消费 Agent 的隐私设计可直接借鉴。"},
+  {kw:"企业上下文", en:"Enterprise Context", cat:"prod", def:"千问办公 9/22 发布：企业数据/知识是 Agent 进业务流程的前提。", pm:"「上下文质量」应列为核心产品指标。"},
+  {kw:"数字员工", en:"Digital employee", cat:"prod", def:"基于企业上下文构建、在 IM 与人协同的 Agent。", pm:"按「岗位」设计 Agent，而非按「功能」。"},
+  {kw:"AI OS / 企业智能体平台", en:"—", cat:"prod", def:"Wonderful 完成 5.5 亿美元 C 轮，定位企业 Agent + 全球工作流平台。", pm:"「操作系统」叙事在 B 端仍有溢价。"},
+  {kw:"Agentic Video Understanding", en:"—", cat:"prod", def:"Gemini 上线：动态检索视频片段取证，token 最多省 88%、成本省 66%。", pm:"视频理解按需取材，成本可控是卖点。"},
+  {kw:"节点式工作流画布", en:"Node-based canvas", cat:"prod", def:"TapNow/LibTV/RunningHub 标配：可视化串联创意→分镜→视频→音频。", pm:"视频产品从「生成框」升级为「编排层」。"},
+  {kw:"Draft 样片模式", en:"Draft mode", cat:"prod", def:"Seedance 2.5（9/22）：480P 验证创意 → 1080P 出成片，最高省 77% 成本。", pm:"「低成本试错」是视频产品最实用的成本功能。"},
+  {kw:"原生音频", en:"Native audio", cat:"prod", def:"Vidu Q3 / Seedance 2.5：生成含语音、BGM、环境音、多说话人的视频。", pm:"验收标准从画面扩展到人声时序与对白。"},
+  {kw:"实时数字人", en:"Real-time avatar", cat:"prod", def:"Vidu S2-Avatar：语音驱动数字人、换装、背景替换。", pm:"打开直播电商、虚拟客服等交互场景。"},
+
+  // 政策与行业
+  {kw:"DSA / VLOSE", en:"—", cat:"policy", def:"欧盟将 ChatGPT 纳入《数字服务法》超大型平台监管，合规成本上升。", pm:"出海欧洲需单列合规预算。"},
+  {kw:"Carolina Principles", en:"—", cat:"policy", def:"美国 G20 倡导「更少 AI 专项监管、技术中立」。", pm:"欧美监管分化，产品策略要分区域设计。"},
+  {kw:"词元贷", en:"Token loan", cat:"policy", def:"以 AI 企业「词元」作为轻资产价值锚点的创新融资产品。", pm:"Token 消耗量开始被当作企业估值锚。"},
+  {kw:"具身智能 ChatGPT 时刻", en:"—", cat:"policy", def:"判断标准：机器人在完全陌生环境、仅靠语言指令完成 80% 陌生场景的 80% 任务。", pm:"具身产品宣传口径的行业标尺。"},
+  {kw:"防同质化重复建设", en:"—", cat:"policy", def:"发改委提示 AI 新兴产业避免一哄而上，资源向差异化技术与真实场景倾斜。", pm:"立项叙事要强调「场景壁垒」而非追风口。"}
+];
+
+var CAT_NAME = {arch:"架构与成本", sec:"安全与治理", proto:"协议与生态", prod:"产品形态", policy:"政策与行业"};
+var CAT_CLASS = {arch:"cat-arch", sec:"cat-sec", proto:"cat-proto", prod:"cat-prod", policy:"cat-policy"};
+
+var activeCat = "all";
+var tbody = document.getElementById("tbody");
+var empty = document.getElementById("empty");
+var countEl = document.getElementById("count");
+var qEl = document.getElementById("q");
+
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function hl(text, q){
+  var t = esc(text);
+  if(!q) return t;
+  var re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"), "gi");
+  return t.replace(re, function(m){ return "<mark>"+m+"</mark>"; });
+}
+
+function render(){
+  var q = qEl.value.trim();
+  var rows = "";
+  var n = 0;
+  for(var i=0;i<DATA.length;i++){
+    var d = DATA[i];
+    if(activeCat!=="all" && d.cat!==activeCat) continue;
+    if(q){
+      var hay = (d.kw+" "+d.en+" "+d.def+" "+d.pm+" "+CAT_NAME[d.cat]).toLowerCase();
+      if(hay.indexOf(q.toLowerCase())===-1) continue;
+    }
+    n++;
+    rows += "<tr>"
+      + "<td class='kw'>"+hl(d.kw,q)+"<span class='en'>"+hl(d.en,q)+"</span></td>"
+      + "<td><span class='cat-tag "+CAT_CLASS[d.cat]+"'>"+CAT_NAME[d.cat]+"</span></td>"
+      + "<td>"+hl(d.def,q)+"</td>"
+      + "<td class='pm-cell'>"+hl(d.pm,q)+"</td>"
+      + "</tr>";
+  }
+  tbody.innerHTML = rows;
+  empty.style.display = n ? "none" : "block";
+  countEl.textContent = "共 " + n + " / " + DATA.length + " 条";
+}
+
+qEl.addEventListener("input", render);
+document.getElementById("chips").addEventListener("click", function(e){
+  var btn = e.target.closest(".chip");
+  if(!btn) return;
+  var chips = this.querySelectorAll(".chip");
+  for(var i=0;i<chips.length;i++) chips[i].classList.remove("active");
+  btn.classList.add("active");
+  activeCat = btn.getAttribute("data-cat");
+  render();
+});
+
+// ===== Tabs =====
+document.querySelector(".tabs-bar").addEventListener("click", function(e){
+  var btn = e.target.closest(".tab-btn");
+  if(!btn) return;
+  var btns = this.querySelectorAll(".tab-btn");
+  for(var i=0;i<btns.length;i++) btns[i].classList.remove("active");
+  btn.classList.add("active");
+  var panels = document.querySelectorAll(".tab-panel");
+  for(var j=0;j<panels.length;j++) panels[j].classList.remove("active");
+  document.getElementById(btn.getAttribute("data-tab")).classList.add("active");
+});
+
+render();
+</script>
+</body>
+</html>
