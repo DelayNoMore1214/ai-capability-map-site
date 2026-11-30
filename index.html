@@ -619,7 +619,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
   </div>
   <div class="hero-stats">
     <div class="stat-item"><div class="stat-num">6</div><div class="stat-label">能力层级</div></div>
-    <div class="stat-item"><div class="stat-num">43</div><div class="stat-label">核心能力项</div></div>
+    <div class="stat-item"><div class="stat-num">46</div><div class="stat-label">核心能力项</div></div>
     <div class="stat-item"><div class="stat-num">65</div><div class="stat-label">道分层测验题</div></div>
   </div>
 </section>
@@ -629,11 +629,11 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
   <div class="layer-bar">
     <span class="layer-no">L1</span>
     <h2>认知地基</h2>
-    <span class="layer-meta"><span>6 项能力</span><a class="section-quiz-link" href="ai-capability-quiz.html?layer=l1">开始测验 · 17 题</a></span>
+    <span class="layer-meta"><span>7 项能力</span><a class="section-quiz-link" href="ai-capability-quiz.html?layer=l1">开始测验 · 17 题</a></span>
   </div>
   <p class="layer-desc">AI 产品经理的必修基本功 — 理解 AI 技术本质，建立技术判断力</p>
   <div class="feature-grid">
-    <div class="feature-card fc-1">
+    <div class="feature-card fc-1" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>AI 发展简史与关键里程碑</h3>
       <p>三段演进：模型能力竞赛（2023-2025）→ 运行时与协议标准化（2025-2026，MCP 无状态化、Agent Skills 捐赠、AAIF 成立）→ 编排与治理（2026）。看懂主线，才不会被每周的发布节奏带跑。</p>
@@ -645,7 +645,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <a class="res-badge res-badge-pg" href="https://www.promptingguide.ai/zh/models" target="_blank">提示工程指南</a>
       </div>
     </div>
-    <div class="feature-card fc-1">
+    <div class="feature-card fc-1" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>大模型核心原理（非技术版）</h3>
       <p>理解 Transformer 的"注意力"本质、大模型训练全流程（预训练 → 梯度回传更新参数 → 参数冻结/Checkpoint 保存 → 推理输出）、Token 经济学、上下文窗口的意义。不写代码，但懂原理。</p>
@@ -656,7 +656,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <a class="res-badge res-badge-pg" href="https://www.promptingguide.ai/zh/models" target="_blank">提示工程指南 · 模型介绍</a>
       </div>
     </div>
-    <div class="feature-card fc-1">
+    <div class="feature-card fc-1" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>模型选型与成本评估</h3>
       <p>闭源 vs 开源、通用 vs 垂直、云端 vs 本地。关键不是「哪个模型最强」，而是分层路由：高频简单任务交给廉价档，复杂推理交给旗舰，再算上重试、校验与人工复核的真实单位成本。</p>
@@ -671,7 +671,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <a class="res-badge res-badge-ai" href="https://artificialanalysis.ai/models" target="_blank" rel="noopener noreferrer">Artificial Analysis · 模型对比</a>
       </div>
     </div>
-    <div class="feature-card fc-1">
+    <div class="feature-card fc-1" data-reviewed="2026-12-01">
       <span class="level-badge">拓展</span>
       <h3>算力与基础设施认知</h3>
       <p>了解 GPU、推理优化（量化/蒸馏/投机解码）与云服务生态。2026 年两个新事实：推理成本大幅下降，让 Computer Use 这类高频动作可规模化；MCP 无状态化后可部署在无服务器与边缘，执行环境也走向标准化沙箱。</p>
@@ -682,7 +682,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <a class="res-badge res-badge-dc" href="https://deep-dive-claude-code.vercel.app/chapter/ch07" target="_blank">Deep Dive Claude Code · MCP协议</a>
       </div>
     </div>
-    <div class="feature-card fc-1">
+    <div class="feature-card fc-1" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>AI 趋势追踪与前沿洞察</h3>
       <p>以专家级 AI 产品视角追溯热词背后的既有机制，区分真正的能力跃迁、工程整合与重新命名；交叉核验证据，并把技术变化转成可试验、可退出的产品、组织与商业决策。</p>
@@ -694,12 +694,25 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <a class="res-badge res-badge-ai" href="https://www.nist.gov/publications/challenges-monitoring-deployed-ai-systems-center-ai-standards-and-innovation" target="_blank" rel="noopener noreferrer">NIST · 部署后监控</a>
       </div>
     </div>
-    <div class="feature-card fc-1">
+    <div class="feature-card fc-1" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>AI 时代 PM 岗位价值重塑</h3>
       <p>理解 AI 如何重新定义产品经理的核心竞争力：哪些能力被 AI 增强（信息整合/文档撰写/数据分析）、哪些不可替代（战略判断/用户共情/跨域决策）、如何将 AI 转化为个人"超级杠杆"而非威胁。</p>
       <div class="tags">
         <span>能力重构</span><span>人机协作</span><span>战略判断</span><span>超级杠杆</span><span>不可替代性</span>
+      </div>
+    </div>
+    <div class="feature-card fc-1" data-reviewed="2026-12-01">
+      <span class="level-badge is-core">必修</span>
+      <h3>智能体技术栈与标准地图</h3>
+      <p>十个项目把 agent 的每一层都标准化了：API（Open Responses）、能力包（Agent Skills / AGENTS.md）、连接（MCP / A2A）、路由（Agent Router / agentgateway）、执行（OpenSandbox / OpenEnv）。而「谁能发布制品、加载后能碰什么」这一层没人管——那正是产品要自己定的准入规则。</p>
+      <div class="tags">
+        <span>AAIF</span><span>Open Responses</span><span>Agent Skills</span><span>A2A</span><span>OpenSandbox</span><span>准入规则</span>
+      </div>
+      <div class="res-badges">
+        <a class="res-badge res-badge-gov" href="https://modelcontextprotocol.io/specification" target="_blank" rel="noopener noreferrer">MCP 规范</a>
+        <a class="res-badge res-badge-ai" href="https://agentskills.io/" target="_blank" rel="noopener noreferrer">Agent Skills 标准</a>
+        <a class="res-badge res-badge-dsh" href="deepseek-harness/docs/architecture.zh.md" target="_blank">DeepSeek Harness · 架构</a>
       </div>
     </div>
   </div>
@@ -714,7 +727,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
   </div>
   <p class="layer-desc">产品经理需要亲手掌握的 AI 实操能力 — 动手才是真理解</p>
   <div class="feature-grid">
-    <div class="feature-card fc-2">
+    <div class="feature-card fc-2" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>提示与上下文工程</h3>
       <p>从“写好一句 Prompt”升级为管理模型每次推理看到的完整信息：系统指令、仓库级 AGENTS.md、按需加载的 Skills、工具定义、MCP、外部数据、消息历史、记忆与压缩。</p>
@@ -727,7 +740,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <a class="res-badge res-badge-dc" href="https://deep-dive-claude-code.vercel.app/chapter/ch08" target="_blank">Deep Dive Claude Code · Plugin生态</a>
       </div>
     </div>
-    <div class="feature-card fc-2">
+    <div class="feature-card fc-2" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>RAG 检索增强生成</h3>
       <p>从“分块→向量化→检索→重排→生成”升级为知识供给：解析保真、混合检索、语义层口径统一、按需即时检索（agentic retrieval），以及知识的版本、权限与下线传播。</p>
@@ -740,7 +753,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <a class="res-badge res-badge-lc" href="https://python.langchain.com/docs/tutorials/rag/" target="_blank">LangChain · RAG教程</a>
       </div>
     </div>
-    <div class="feature-card fc-2">
+    <div class="feature-card fc-2" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>AI Agent / 智能体</h3>
       <p>别再把 Agent 讲成“会调工具的聊天机器人”。2026 年的现实是协议栈：MCP（2026-07 起无状态 + 多轮往返）、A2A 1.0（签名 Agent Card）、Agent Skills（按需加载的能力包）、子 Agent 并行（独立上下文与工作树）。能力来自编排，代价是编排税。</p>
@@ -756,7 +769,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
       </div>
       <a class="learning-path-link" href="ai-agent-learning-path.html">进入智能体学习路径 →</a>
     </div>
-    <div class="feature-card fc-2">
+    <div class="feature-card fc-2" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>多模态能力应用</h3>
       <p>多模态要按链路看，不是按模型名看：关键帧 → 图生视频 → 运镜 → 多轨合成（画面 + 配音 + BGM）→ 音画对齐。理解每段的成本、延迟与常见失败（风格漂移、音画不同步），比记模型清单有用。</p>
@@ -768,7 +781,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <a class="res-badge res-badge-pg" href="https://www.promptingguide.ai/zh/models/sora" target="_blank">提示工程指南 · Sora</a>
       </div>
     </div>
-    <div class="feature-card fc-2">
+    <div class="feature-card fc-2" data-reviewed="2026-12-01">
       <span class="level-badge">拓展</span>
       <h3>模型微调与定制（LoRA / Fine-tuning）</h3>
       <p>了解何时需要微调 vs RAG，掌握 LoRA/QLoRA 等高效微调方法、数据准备策略、评估方法论。在垂直场景中打造专属模型能力。</p>
@@ -779,7 +792,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <a class="res-badge res-badge-pg" href="https://www.promptingguide.ai/zh/applications/finetuning-gpt4o" target="_blank">提示工程指南 · 微调</a>
       </div>
     </div>
-    <div class="feature-card fc-2">
+    <div class="feature-card fc-2" data-reviewed="2026-12-01">
       <span class="level-badge">拓展</span>
       <h3>AI 编程辅助与低代码</h3>
       <p>从“AI 帮你补全代码”到“AI 帮你交付”：约 40% 的 PR 已由 agent 起草初稿，PM 的活是写清验收条件、审依赖与密钥、留回滚。不需要成为工程师，但要能判断 AI 写的原型能不能上线。</p>
@@ -792,7 +805,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <a class="res-badge res-badge-pg" href="https://www.promptingguide.ai/zh/applications/function_calling" target="_blank">提示工程指南 · Function Calling</a>
       </div>
     </div>
-    <div class="feature-card fc-2">
+    <div class="feature-card fc-2" data-reviewed="2026-12-01">
       <span class="level-badge">进阶</span>
       <h3>Agent Harness 与智能体运行时</h3>
       <p>模型是“大脑”、工具是“手脚”，Harness 是操作系统与总控台。选型按十个维度横向比：架构哲学、许可与部署、扩展机制、可观测性、启动体验、预设模式、工具调用方式（声明式 vs 代码化）、沙箱隔离、会话持久化（可 Fork 回放）、多 Agent 协作。</p>
@@ -814,11 +827,11 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
   <div class="layer-bar">
     <span class="layer-no">L3</span>
     <h2>产品应用能力</h2>
-    <span class="layer-meta"><span>9 项能力</span><a class="section-quiz-link" href="ai-capability-quiz.html?layer=l3">开始测验 · 8 题</a></span>
+    <span class="layer-meta"><span>10 项能力</span><a class="section-quiz-link" href="ai-capability-quiz.html?layer=l3">开始测验 · 8 题</a></span>
   </div>
   <p class="layer-desc">将 AI 能力转化为可落地产品的方法论与设计思维</p>
   <div class="feature-grid">
-    <div class="feature-card fc-3">
+    <div class="feature-card fc-3" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>AI 产品战略与场景机会识别</h3>
       <p>在设计方案前先判断“为什么做、做什么、是否真的需要 AI”。掌握用户任务与工作流拆解、AI vs 规则 vs Agent 判断、机会优先级和产品组合路线图。</p>
@@ -829,7 +842,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <a class="res-badge res-badge-ai" href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" target="_blank">OpenAI · Agent 场景判断</a>
       </div>
     </div>
-    <div class="feature-card fc-3">
+    <div class="feature-card fc-3" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>AI 产品设计方法论</h3>
       <p>从"确定性问题"到"概率性输出"的思维转变。掌握 AI 产品的分层设计：交互层→推理层→数据层→基础设施层。学会管理"幻觉"这个 AI 产品的固有特性。</p>
@@ -841,7 +854,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <a class="res-badge res-badge-dc" href="https://deep-dive-claude-code.vercel.app/chapter/ch12" target="_blank">Deep Dive Claude Code · 工程哲学</a>
       </div>
     </div>
-    <div class="feature-card fc-3">
+    <div class="feature-card fc-3" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>AI 数据策略与反馈飞轮</h3>
       <p>把数据从“模型原料”升级为产品资产：规划来源、权利、质量与版本，并将用户纠错和生产 Trace 转化为评测集、知识更新和持续改进。</p>
@@ -852,7 +865,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <a class="res-badge res-badge-ai" href="https://openai.com/index/building-self-improving-tax-agents-with-codex/" target="_blank">OpenAI · 生产反馈飞轮</a>
       </div>
     </div>
-    <div class="feature-card fc-3">
+    <div class="feature-card fc-3" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>AI 产品评估与测试</h3>
       <p>把“感觉不错”变成能上线的判断：多版本 × 多模型对比、四维口径（成功率 / 结构完整度 / 质量分 / 时延与 Token）、LLM-as-Judge 必须用人工双评校准（一致率 ≥85%），再加红队与轨迹级评测。</p>
@@ -864,7 +877,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <a class="res-badge res-badge-dc" href="https://deep-dive-claude-code.vercel.app/chapter/ch12" target="_blank">Deep Dive Claude Code · 测试策略</a>
       </div>
     </div>
-    <div class="feature-card fc-3">
+    <div class="feature-card fc-3" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>AI / Agent 安全与权限治理</h3>
       <p>Agent 能读数据、能执行动作，安全就不只是内容审核。2026 年的实证：7 款主流智能体浏览器里 4 款存在绕过同源策略的路径；自主模式下的注入成功率从 23.6% 压到 11.2%，但没有清零。安全要做在执行环境，不在提示词里。</p>
@@ -876,7 +889,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <a class="res-badge res-badge-ai" href="https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/" target="_blank">OWASP · Agentic Security</a>
       </div>
     </div>
-    <div class="feature-card fc-3">
+    <div class="feature-card fc-3" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>AI 合规与伦理</h3>
       <p>时间表比原则重要。欧盟 AI Act 首批条款 2026-08-02 落地（透明度、GPAI 执法权、沙盒），但高风险义务经 Digital Omnibus 延至 2027-12 与 2028-08，水印义务延至 2026-12——延期不等于取消。中国侧：2026-01 新《网络安全法》纳入 AI、2026-03 伦理审查办法、2025-09 起的生成内容标识办法。治理重心正从内容转向行为。</p>
@@ -888,7 +901,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <a class="res-badge res-badge-pg" href="https://www.promptingguide.ai/zh/risks/biases" target="_blank">提示工程指南 · 偏见</a>
       </div>
     </div>
-    <div class="feature-card fc-3">
+    <div class="feature-card fc-3" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>AI 上线运营与持续监控</h3>
       <p>离线评测通过不等于生产稳定。六类监控（功能 / 运行 / 人因 / 安全 / 合规 / 影响）之外，2026 年还要管两件：单位成本随分层路由漂移，以及会话能否回放复现——客诉、法务和审计要的都是那份可回溯的轨迹。</p>
@@ -899,7 +912,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <a class="res-badge res-badge-gov" href="https://www.nist.gov/news-events/news/2026/03/new-report-challenges-monitoring-deployed-ai-systems" target="_blank">NIST · AI 生产监控</a>
       </div>
     </div>
-    <div class="feature-card fc-3">
+    <div class="feature-card fc-3" data-reviewed="2026-12-01">
       <span class="level-badge">拓展</span>
       <h3>AI 产品数据分析</h3>
       <p>掌握 AI 产品特有的数据指标：Token 消耗、推理延迟、召回率、拒绝率、用户留存与 AI 交互深度。用数据驱动 AI 产品迭代。</p>
@@ -907,7 +920,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <span>产品指标</span><span>成本分析</span><span>用户行为</span><span>迭代策略</span>
       </div>
     </div>
-    <div class="feature-card fc-3">
+    <div class="feature-card fc-3" data-reviewed="2026-12-01">
       <span class="level-badge">拓展</span>
       <h3>原型与 Demo 快速构建</h3>
       <p>使用 AI 辅助工具快速搭建产品原型：从流程图→交互原型→可运行 Demo。2026 年已可实现"一句话生成完整 Web 应用"。</p>
@@ -916,6 +929,18 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
       </div>
       <div class="res-badges">
         <a class="res-badge res-badge-dc" href="https://deep-dive-claude-code.vercel.app/" target="_blank">Deep Dive Claude Code · AI编程</a>
+      </div>
+    </div>
+    <div class="feature-card fc-3" data-reviewed="2026-12-01">
+      <span class="level-badge is-core">必修</span>
+      <h3>Computer Use 与智能体浏览器</h3>
+      <p>让 AI 直接操作网页与桌面：它不带你自己的账号，而是借用你的登录态——对每个网站来说，它与本人不可区分。2026 年的实测里，7 款主流智能体浏览器有 4 款存在绕过同源策略的路径。产品化要求四条：隔离运行、只登录必要站点、购买/转账/发消息/改设置必须人工确认、全程留存可回溯轨迹。</p>
+      <div class="tags">
+        <span>Computer Use</span><span>智能体浏览器</span><span>借用登录态</span><span>隔离运行</span><span>人工确认</span><span>轨迹留存</span>
+      </div>
+      <div class="res-badges">
+        <a class="res-badge res-badge-ai" href="https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/" target="_blank">OWASP · Agentic Security</a>
+        <a class="res-badge res-badge-gov" href="https://www.nist.gov/news-events/news/2026/02/new-concept-paper-identity-and-authority-software-agents" target="_blank">NIST · Agent 身份与授权</a>
       </div>
     </div>
   </div>
@@ -930,7 +955,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
   </div>
   <p class="layer-desc">将 AI 落地到真实业务场景，创造可衡量的商业价值</p>
   <div class="feature-grid">
-    <div class="feature-card fc-4">
+    <div class="feature-card fc-4" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>AI 客服与智能助手</h3>
       <p>最成熟的落地场景，但分水岭在“会不会做”：只会答的客服早已同质化，能执行退款、改单、查物流这类写操作的才形成壁垒——代价是权限分级、金额阈值、审批与幂等。</p>
@@ -942,7 +967,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <a class="res-badge res-badge-pg" href="https://www.promptingguide.ai/agents" target="_blank">提示工程指南 · Agents</a>
       </div>
     </div>
-    <div class="feature-card fc-4">
+    <div class="feature-card fc-4" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>AI 营销内容生成</h3>
       <p>三层要做全：生成（文案/图/视频，管品牌一致性与批量效率）、被发现（GEO/AEO，让 AI 搜索与 agent 选中你）、合规（2025-09 起生成内容需显式+隐式标识，素材与肖像需授权）。只做第一层，等于只做了内部降本。</p>
@@ -950,7 +975,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <span>GEO/AEO</span><span>品牌一致性</span><span>内容标识</span><span>素材授权</span><span>批量生产</span>
       </div>
     </div>
-    <div class="feature-card fc-4">
+    <div class="feature-card fc-4" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>AI 数据分析与商业智能</h3>
       <p>自然语言查询数据库、自动生成分析报告、智能数据可视化。PM 可以用 AI 将数据分析效率提升 10 倍，做到"问即所得"。</p>
@@ -958,7 +983,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <span>NL2SQL</span><span>自动分析</span><span>智能BI</span><span>数据洞察</span><span>决策辅助</span>
       </div>
     </div>
-    <div class="feature-card fc-4">
+    <div class="feature-card fc-4" data-reviewed="2026-12-01">
       <span class="level-badge">拓展</span>
       <h3>AI 知识管理</h3>
       <p>构建企业知识库、智能文档检索、自动知识萃取。使用 RAG + Graph 技术打通企业知识孤岛，实现"全公司知识一问即答"。</p>
@@ -966,7 +991,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <span>知识库</span><span>GraphRAG</span><span>文档解析</span><span>知识图谱</span>
       </div>
     </div>
-    <div class="feature-card fc-4">
+    <div class="feature-card fc-4" data-reviewed="2026-12-01">
       <span class="level-badge">拓展</span>
       <h3>AI 流程自动化（AI + RPA）</h3>
       <p>将 AI 决策能力与传统 RPA 结合，实现端到端的智能流程自动化。适用于财务对账、合同审核、简历筛选等高频重复场景。</p>
@@ -979,7 +1004,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <a class="res-badge res-badge-hm" href="https://hermes-agent.nousresearch.com/docs/zh-Hans/user-guide/features/cron" target="_blank">Hermes Agent · 定时自动化</a>
       </div>
     </div>
-    <div class="feature-card fc-4">
+    <div class="feature-card fc-4" data-reviewed="2026-12-01">
       <span class="level-badge">拓展</span>
       <h3>AI 辅助研发效能</h3>
       <p>代码生成→审查→测试→文档的全流程赋能。2026 年的量级：GitHub 上约 40% 的 PR 由 agent 起草初稿（半年前是 17%）。PM 要盯的不是“省了多少行代码”，而是评审负担、回归缺陷和回滚成本——这就是编排税。</p>
@@ -992,7 +1017,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <a class="res-badge res-badge-hm" href="https://hermes-agent.nousresearch.com/docs/zh-Hans/user-guide/cli" target="_blank">Hermes Agent · 研发工作流</a>
       </div>
     </div>
-    <div class="feature-card fc-4">
+    <div class="feature-card fc-4" data-reviewed="2026-12-01">
       <span class="level-badge">拓展</span>
       <h3>AI 驱动的组织变革管理</h3>
       <p>理解 AI 如何重塑组织架构与团队协作模式：从"AI 工具使用者"到"AI 转型推动者"的角色升级、跨职能 AI 小组搭建、AI 文化培育（拥抱实验/容忍失败/数据驱动）、管理层 AI 认知对齐与变革沟通策略。</p>
@@ -1000,7 +1025,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <span>组织架构</span><span>变革管理</span><span>AI文化</span><span>跨职能协作</span><span>转型推动</span>
       </div>
     </div>
-    <div class="feature-card fc-4">
+    <div class="feature-card fc-4" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>AI 实践落地与价值验证</h3>
       <p>将 AI 从"实验玩具"推向"生产力引擎"：建立 AI 项目的可量化 KPI 体系（效率提升%/质量改善%/成本降低%）、A/B 验证方法论、ROI 测算模型、从 PoC → 试点 → 规模化落地的路径设计。让 AI 的价值"看得见、算得清"。</p>
@@ -1008,10 +1033,10 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <span>KPI体系</span><span>ROI测算</span><span>A/B验证</span><span>规模化</span><span>PoC→落地</span>
       </div>
     </div>
-    <div class="feature-card fc-4">
+    <div class="feature-card fc-4" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>AI 产品商业化与增长</h3>
-      <p>把能力变成可持续生意：价值主张、套餐与计费、单位经济、GTM 与客户成功。2026 年多了两条：一是 B2A——agent 会成为你的用户，它要机器可读的能力声明与可调用接口；二是计费规则要写死边界（失败是否扣费、降级是否退差、重复提交是否去重）。</p>
+      <p>把能力变成可持续生意：价值主张、套餐与计费、单位经济、GTM 与客户成功。2026 年多了两条：一是 B2A——agent 会成为你的用户，它要机器可读的能力声明与可调用接口；二是计费规则要写死边界（失败是否扣费、降级是否退差、重复提交是否去重），以及「被 Agent 选中」这条新渠道：机器可读的能力声明与可调用接口（llms.txt、MCP server、结构化能力清单）。</p>
       <div class="tags">
         <span>B2A</span><span>用量计费</span><span>单位经济</span><span>GTM</span><span>客户成功</span>
       </div>
@@ -1031,7 +1056,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
   </div>
   <p class="layer-desc">用 AI 武装自己，将工作效率提升 10 倍的核心技能</p>
   <div class="feature-grid">
-    <div class="feature-card fc-5">
+    <div class="feature-card fc-5" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>AI 搜索与信息整合</h3>
       <p>从“搜到链接”到“给出结论并代你操作”：AI 搜索、Deep Research 长任务、智能体浏览器三条线。效率提升的前提是核验动作不省——每条关键结论回到一手来源，标日期与口径。</p>
@@ -1039,7 +1064,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <span>Deep Research</span><span>智能体浏览器</span><span>Perplexity</span><span>一手来源</span><span>时效标注</span>
       </div>
     </div>
-    <div class="feature-card fc-5">
+    <div class="feature-card fc-5" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>AI 文档与报告写作</h3>
       <p>用 AI 生成 PRD、MRD、竞品分析、周报月报、商业计划书。掌握"AI 写初稿→人工精修"的高效工作流，让 AI 处理结构化内容。</p>
@@ -1047,7 +1072,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <span>PRD生成</span><span>竞品分析</span><span>报告写作</span><span>结构化输出</span>
       </div>
     </div>
-    <div class="feature-card fc-5">
+    <div class="feature-card fc-5" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>AI 会议与信息管理</h3>
       <p>AI 会议纪要（通义听悟/Fireflies）、AI 知识整理（Notion AI/Obsidian AI）、AI 日程管理。让 AI 处理信息整理类重复劳动。</p>
@@ -1055,7 +1080,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <span>通义听悟</span><span>Fireflies</span><span>Notion AI</span><span>Obsidian AI</span>
       </div>
     </div>
-    <div class="feature-card fc-5">
+    <div class="feature-card fc-5" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>AI 学习与知识获取</h3>
       <p>用 AI 加速学习：AI 导师对话式学习、论文/文档智能摘要、代码解释、外语学习。掌握"不会就问 AI"的敏捷学习模式。</p>
@@ -1067,12 +1092,12 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <a class="res-badge res-badge-pg" href="https://www.promptingguide.ai/zh" target="_blank">提示工程指南 · 系统学习</a>
       </div>
     </div>
-    <div class="feature-card fc-5">
+    <div class="feature-card fc-5" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>AI 高质量网站与社区使用</h3>
-      <p>掌握常用站点的分工：OpenRouter 比模型与路由，GitHub 读项目、Issue 与版本，Hugging Face 查模型/数据集/Demo，agentskills.io 与 AAIF 跟标准与技能生态。判断一个生态是真规模还是刷量，看下载、接入方与治理结构，而不是热榜。</p>
+      <p>掌握常用站点的分工：OpenRouter 比模型与路由，GitHub 读项目、Issue 与版本，Hugging Face 查模型/数据集/Demo，agentskills.io 与 AAIF 跟标准与技能生态。判断一个生态是真规模还是刷量，看下载、接入方与治理结构，而不是热榜。再往前一步是个人 Agent 工作台：把重复工作固化成自己的 Skill 与定时任务，让工具从「用来查」变成「替你跑」。</p>
       <div class="tags">
-        <span>OpenRouter</span><span>GitHub</span><span>Hugging Face</span><span>agentskills.io</span><span>AAIF</span><span>信息源核验</span>
+        <span>OpenRouter</span><span>GitHub</span><span>Hugging Face</span><span>agentskills.io</span><span>AAIF</span><span>个人工作台</span><span>定时任务</span>
       </div>
       <div class="res-badges">
         <a class="res-badge res-badge-ai" href="https://openrouter.ai/" target="_blank" rel="noopener noreferrer">OpenRouter</a>
@@ -1080,7 +1105,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <a class="res-badge res-badge-pg" href="https://huggingface.co/" target="_blank" rel="noopener noreferrer">Hugging Face</a>
       </div>
     </div>
-    <div class="feature-card fc-5">
+    <div class="feature-card fc-5" data-reviewed="2026-12-01">
       <span class="level-badge">拓展</span>
       <h3>AI 决策辅助</h3>
       <p>用 AI 进行 SWOT 分析、数据驱动的决策建议、多方案评估矩阵。AI 不是替你做决定，而是帮你看到更多维度和可能性。</p>
@@ -1096,11 +1121,11 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
   <div class="layer-bar">
     <span class="layer-no">L6</span>
     <h2>副业变现能力</h2>
-    <span class="layer-meta"><span>6 项能力</span><a class="section-quiz-link" href="ai-capability-quiz.html?layer=l6">开始测验 · 8 题</a></span>
+    <span class="layer-meta"><span>7 项能力</span><a class="section-quiz-link" href="ai-capability-quiz.html?layer=l6">开始测验 · 8 题</a></span>
   </div>
   <p class="layer-desc">将 AI 技能转化为可落地的副业收入来源</p>
   <div class="feature-grid">
-    <div class="feature-card fc-6">
+    <div class="feature-card fc-6" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>AI 自媒体内容创作</h3>
       <p>脚本→配图→配音→剪辑的矩阵化生产，加上两条硬约束：平台要求 AI 生成内容显式+隐式标识（国内 2025-09 起），数字人需肖像授权。低成本生成不等于长期价值，差异化与信任才决定留存。</p>
@@ -1108,7 +1133,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <span>内容矩阵</span><span>AI 标识</span><span>肖像授权</span><span>差异化</span><span>数字人</span>
       </div>
     </div>
-    <div class="feature-card fc-6">
+    <div class="feature-card fc-6" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>AI 工具开发（无代码/低代码）</h3>
       <p>用 Claude Code / Codex / Lovable / Base44 这类工具，把需求变成可上线的小产品。门槛下降后，竞争点变成：谁能写清验收条件、管住依赖与密钥、给出回滚方案。</p>
@@ -1123,7 +1148,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <a class="res-badge res-badge-hm" href="https://hermes-agent.nousresearch.com/docs/zh-Hans/user-guide/features/skills" target="_blank">Hermes Agent · 技能开发</a>
       </div>
     </div>
-    <div class="feature-card fc-6">
+    <div class="feature-card fc-6" data-reviewed="2026-12-01">
       <span class="level-badge is-core">必修</span>
       <h3>AI 咨询与培训</h3>
       <p>从“教工具”升级为“做落地”：场景筛选、Agent 准入制度、评测集与运营监控。企业不缺会用 ChatGPT 的人，缺的是能把 agent 放进流程并管住风险的人。</p>
@@ -1131,7 +1156,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <span>场景筛选</span><span>Agent 准入</span><span>评测与运营</span><span>落地陪跑</span>
       </div>
     </div>
-    <div class="feature-card fc-6">
+    <div class="feature-card fc-6" data-reviewed="2026-12-01">
       <span class="level-badge">拓展</span>
       <h3>AI 数字人 / 虚拟主播</h3>
       <p>利用 HeyGen / D-ID / 剪映数字人等工具创建 AI 数字人，用于直播带货、课程讲师、客服前台等场景。2026 年数字人已高度逼真。</p>
@@ -1139,18 +1164,18 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <span>HeyGen</span><span>D-ID</span><span>剪映数字人</span><span>虚拟直播</span>
       </div>
     </div>
-    <div class="feature-card fc-6">
+    <div class="feature-card fc-6" data-reviewed="2026-12-01">
       <span class="level-badge">拓展</span>
-      <h3>AI 数据标注与微调服务</h3>
-      <p>为垂直行业提供数据标注、数据集构建、模型微调服务。专业领域（医疗/法律/金融）的 AI 数据服务有高附加值。</p>
+      <h3>垂直评测集与领域数据资产</h3>
+      <p>单纯卖标注工时，已被模型能力与合成数据挤压。更值钱的是判断力：行业金标评测集、失败样本库、评分 rubric，以及「这个垂直任务到底能不能做」的判定能力。卖的是结论与证据，不是人天。</p>
       <div class="tags">
-        <span>数据标注</span><span>数据集</span><span>微调服务</span><span>垂直领域</span>
+        <span>行业金标集</span><span>失败样本库</span><span>评分 rubric</span><span>领域评测</span><span>数据授权</span>
       </div>
       <div class="res-badges">
-        <a class="res-badge res-badge-pg" href="https://www.promptingguide.ai/zh/applications/finetuning-gpt4o" target="_blank">提示工程指南 · 微调</a>
+        <a class="res-badge res-badge-gov" href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank">NIST AI RMF · 评测与治理</a>
       </div>
     </div>
-    <div class="feature-card fc-6">
+    <div class="feature-card fc-6" data-reviewed="2026-12-01">
       <span class="level-badge">拓展</span>
       <h3>AI 自动化服务（SaaS + Agent）</h3>
       <p>开发面向特定场景的 AI Agent 自动化服务：简历筛选、合同审核、社交媒体管理、电商运营等。按次/按月收费的轻量 SaaS 模式。</p>
@@ -1161,6 +1186,18 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
         <a class="res-badge res-badge-dc" href="https://deep-dive-claude-code.vercel.app/chapter/ch01" target="_blank">Deep Dive Claude Code · Agent</a>
         <a class="res-badge res-badge-pg" href="https://www.promptingguide.ai/agents/deep-agents" target="_blank">提示工程指南 · Deep Agents</a>
         <a class="res-badge res-badge-hm" href="https://hermes-agent.nousresearch.com/docs/zh-Hans/user-guide/messaging/" target="_blank">Hermes Agent · 多渠道自动化</a>
+      </div>
+    </div>
+    <div class="feature-card fc-6" data-reviewed="2026-12-01">
+      <span class="level-badge">拓展</span>
+      <h3>Skill / 连接器上架变现</h3>
+      <p>把能力包成可被安装的 Skill 或 MCP 连接器，走生态分发：技能市场已有约 100 万个技能、近 2.8 亿次安装、70+ 平台接入。卖的不是「模型」，是别人装一次就能用的流程。要过三道关：上架规范、安全审查、定价与维护承诺。</p>
+      <div class="tags">
+        <span>Agent Skills</span><span>MCP 连接器</span><span>生态分发</span><span>安全审查</span><span>订阅/买断</span>
+      </div>
+      <div class="res-badges">
+        <a class="res-badge res-badge-ai" href="https://agentskills.io/" target="_blank" rel="noopener noreferrer">Agent Skills 标准</a>
+        <a class="res-badge res-badge-hm" href="https://hermes-agent.nousresearch.com/docs/zh-Hans/user-guide/features/skills" target="_blank">Hermes Agent · 技能开发</a>
       </div>
     </div>
   </div>
@@ -1318,6 +1355,26 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
             <th style="width:100px;text-align:center;"><br>Prompt Guide</th>
             <th>学习链接</th>
           </tr>
+          <tr>
+            <td><span class="rt-layer rt-layer-3">L3 产品</span></td>
+            <td class="rt-name">Computer Use 与智能体浏览器</td>
+            <td class="rt-match"><span class="rt-match-partial">—</span></td>
+            <td class="rt-match"><span class="rt-match-partial">—</span></td>
+            <td><div class="rt-links">
+              <a class="rt-link-ai" href="https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/" target="_blank">OWASP · Agentic</a>
+              <a class="rt-link-ai" href="https://www.nist.gov/news-events/news/2026/02/new-concept-paper-identity-and-authority-software-agents" target="_blank">NIST · 身份授权</a>
+            </div></td>
+          </tr>
+          <tr>
+            <td><span class="rt-layer rt-layer-1">L1 认知</span></td>
+            <td class="rt-name">智能体技术栈与标准地图</td>
+            <td class="rt-match"><span class="rt-match-partial">—</span></td>
+            <td class="rt-match"><span class="rt-match-partial">—</span></td>
+            <td><div class="rt-links">
+              <a class="rt-link-ai" href="https://modelcontextprotocol.io/specification" target="_blank">MCP 规范</a>
+              <a class="rt-link-ai" href="https://agentskills.io/" target="_blank">Agent Skills</a>
+            </div></td>
+          </tr>
         </thead>
         <tbody>
           <!-- Layer 1 -->
@@ -1446,7 +1503,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
             <td class="rt-match"><span class="rt-match-partial">—</span></td>
             <td class="rt-match"><span class="rt-match-partial">部分</span></td>
             <td><div class="rt-links">
-              <a class="rt-link-pg" href="https://www.promptingguide.ai/zh/applications/finetuning-gpt4o" target="_blank">微调指南</a>
+              <a class="rt-link-ai" href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank">NIST AI RMF</a>
             </div></td>
           </tr>
           <tr>
@@ -1578,7 +1635,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
           </tr>
           <tr>
             <td><span class="rt-layer rt-layer-6">L6 变现</span></td>
-            <td class="rt-name">AI 数据标注与微调服务</td>
+            <td class="rt-name">垂直评测集与领域数据资产</td>
             <td class="rt-match"><span class="rt-match-partial">—</span></td>
             <td class="rt-match"><span class="rt-match-partial">部分</span></td>
             <td><div class="rt-links">
@@ -1596,6 +1653,16 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
               <a class="rt-link-hm" href="https://hermes-agent.nousresearch.com/docs/zh-Hans/user-guide/messaging/" target="_blank">Hermes 网关</a>
             </div></td>
           </tr>
+          <tr>
+            <td><span class="rt-layer rt-layer-6">L6 变现</span></td>
+            <td class="rt-name">Skill / 连接器上架变现</td>
+            <td class="rt-match"><span class="rt-match-partial">—</span></td>
+            <td class="rt-match"><span class="rt-match-partial">—</span></td>
+            <td><div class="rt-links">
+              <a class="rt-link-ai" href="https://agentskills.io/" target="_blank">Agent Skills 标准</a>
+              <a class="rt-link-ai" href="https://hermes-agent.nousresearch.com/docs/zh-Hans/user-guide/features/skills" target="_blank">技能开发</a>
+            </div></td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -1607,7 +1674,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
 <section class="cta-section">
   <div class="inner">
     <h2>从 L1 认知地基开始</h2>
-    <p>6 个层级、43 项能力、65 道测验题。建议按顺序推进：先看能力地图，再进专项路径，最后用测验确认掌握程度。</p>
+    <p>6 个层级、46 项能力、65 道测验题。建议按顺序推进：先看能力地图，再进专项路径，最后用测验确认掌握程度。</p>
     <a href="#foundation" class="btn-cta">进入 L1 认知地基</a>
   </div>
 </section>
