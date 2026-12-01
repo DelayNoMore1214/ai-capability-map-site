@@ -30,6 +30,7 @@ cd ai-capability-map-site && python3 -m http.server 8080
 | `ai-capability-quiz.html`                                                                 | 分层测验页：分组渲染、组内得分、通过线判定               | 中。逻辑改动要跑冒烟测试                       |
 | `ai-capability-drills-data.js`                                                            | 实操题库数据：32 道 T1–T4                   | 中。字段缺失会白屏                          |
 | `ai-capability-drills.html`                                                               | 实操题库页：筛选、验收勾选、5 维自评                 | 中                                  |
+| `ai-capability-harness-scorecard.html` | Agent 运行时十维评分卡（交互工具）：0–2 锚点、可调权重、一票否决、导出 Markdown | 低。纯前端无数据依赖 |
 | `ai-capability-learning-path.html`                                                        | 43 条专项路径概要（三阶段 × 6 条目）              | 中。`detailedSkills` 白名单决定「进入学习」是否显示 |
 | `ai-capability-checkpoint.html`                                                           | 学习单元详情页：六段式模板 + 题池抽取                | 中。模板与字段强耦合                         |
 | `ai-capability-checkpoint-l1-data.js`<br />`-l1b-data.js` / `-l2-data.js` / `-l5-data.js` | 单元正文数据，按层拆分                         | 中。ID 必须与路径页 key 一致                 |
