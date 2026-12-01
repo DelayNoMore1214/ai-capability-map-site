@@ -254,6 +254,7 @@ nav .links a.is-active { color:var(--ink-text); background:var(--ink-2); }
   transition:border-color var(--dur-2) var(--ease);
 }
 .feature-card:hover { border-color:var(--line-2); }
+.feature-card.is-located { border-color:var(--accent); box-shadow:0 0 0 3px rgba(79,70,229,.12); }
 
 .card-no {
   font-family:var(--mono); font-size:11px; color:var(--text-3);
@@ -570,7 +571,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
   <path d="M9 9h.01" />
   <path d="M15 9h.01" /></symbol><symbol id="i-l6-data-service" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3" />
   <path d="M3 5V19A9 3 0 0 0 21 19V5" />
-  <path d="M3 12A9 3 0 0 0 21 12" /></symbol><symbol id="i-l6-saas-agent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></symbol></defs></svg>
+  <path d="M3 12A9 3 0 0 0 21 12" /></symbol><symbol id="i-l6-saas-agent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></symbol><symbol id="i-l1-stack" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5" /><path d="m3 17 9 5 9-5" /></symbol><symbol id="i-l3-computer-use" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2" /><path d="M8 21h8" /><path d="M12 17v4" /><path d="m9 9 5 2-2 .9L11 14z" /></symbol><symbol id="i-l6-skill-market" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18" /><path d="M4 9V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3" /><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9" /><path d="M12 9v11" /></symbol></defs></svg>
 
 <!-- ===== Nav ===== -->
 <nav>
@@ -1702,30 +1703,32 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
 (function () {
   var layerOf = { foundation: 'L1', skills: 'L2', product: 'L3', business: 'L4', efficiency: 'L5', income: 'L6' };
 
-  var icons = {"l1":"history","l2":"brain","l3":"scale","l4":"server","l5":"radar","l6":"target","l2-prompt":"message-square-text","l2-rag":"search","l2-agent":"bot","l2-multimodal":"images","l2-finetune":"sliders-horizontal","l2-coding":"code","l2-harness":"blocks","l3-strategy":"route","l3-design":"layout-template","l3-data-flywheel":"refresh-cw","l3-eval":"clipboard-check","l3-security":"shield","l3-compliance":"file-check","l3-operations":"activity","l3-analytics":"chart-column","l3-prototype":"pen-tool","l4-service":"headset","l4-marketing":"megaphone","l4-bi":"table-2","l4-knowledge":"library","l4-automation":"workflow","l4-dev":"git-branch","l4-change":"users","l4-value":"trending-up","l4-commercialization":"banknote","l5-search":"globe","l5-writing":"pen-line","l5-meeting":"calendar-clock","l5-learning":"graduation-cap","l5-ai-sites":"layout-grid","l5-decision":"git-fork","l6-media":"clapperboard","l6-tools":"wrench","l6-consulting":"briefcase","l6-digital-human":"scan-face","l6-data-service":"database","l6-saas-agent":"cloud","l1-history":"history","l1-principles":"brain","l1-selection":"scale","l1-infra":"server","l1-trends":"radar","l1-pm-role":"target"};
+  var icons = {"l1":"history","l2":"brain","l3":"scale","l4":"server","l5":"radar","l6":"target","l2-prompt":"message-square-text","l2-rag":"search","l2-agent":"bot","l2-multimodal":"images","l2-finetune":"sliders-horizontal","l2-coding":"code","l2-harness":"blocks","l3-strategy":"route","l3-design":"layout-template","l3-data-flywheel":"refresh-cw","l3-eval":"clipboard-check","l3-security":"shield","l3-compliance":"file-check","l3-operations":"activity","l3-analytics":"chart-column","l3-prototype":"pen-tool","l4-service":"headset","l4-marketing":"megaphone","l4-bi":"table-2","l4-knowledge":"library","l4-automation":"workflow","l4-dev":"git-branch","l4-change":"users","l4-value":"trending-up","l4-commercialization":"banknote","l5-search":"globe","l5-writing":"pen-line","l5-meeting":"calendar-clock","l5-learning":"graduation-cap","l5-ai-sites":"layout-grid","l5-decision":"git-fork","l6-media":"clapperboard","l6-tools":"wrench","l6-consulting":"briefcase","l6-digital-human":"scan-face","l6-data-service":"database","l6-saas-agent":"cloud","l1-history":"history","l1-principles":"brain","l1-selection":"scale","l1-infra":"server","l1-trends":"radar","l1-pm-role":"target","l1-stack":"layers","l3-computer-use":"monitor","l6-skill-market":"store"};
 
   function iconSvg(id) {
     if (!icons[id]) return '';
     return '<svg class="card-icon" aria-hidden="true"><use href="#i-' + id + '"/></svg>';
   }
 
-  var skillIds = [
-    'l1-history','l1-principles','l1-selection','l1-infra','l1-trends','l1-pm-role',
-    'l2-prompt','l2-rag','l2-agent','l2-multimodal','l2-finetune','l2-coding','l2-harness',
-    'l3-strategy','l3-design','l3-data-flywheel','l3-eval','l3-security','l3-compliance','l3-operations','l3-analytics','l3-prototype',
-    'l4-service','l4-marketing','l4-bi','l4-knowledge','l4-automation','l4-dev','l4-change','l4-value','l4-commercialization',
-    'l5-search','l5-writing','l5-meeting','l5-learning','l5-ai-sites','l5-decision',
-    'l6-media','l6-tools','l6-consulting','l6-digital-human','l6-data-service','l6-saas-agent'
-  ];
-  document.querySelectorAll('.feature-card').forEach(function (card, index) {
-    var id = skillIds[index];
+  var skillIds = {
+    foundation: ['l1-history','l1-principles','l1-selection','l1-infra','l1-trends','l1-pm-role','l1-stack'],
+    skills: ['l2-prompt','l2-rag','l2-agent','l2-multimodal','l2-finetune','l2-coding','l2-harness'],
+    product: ['l3-strategy','l3-design','l3-data-flywheel','l3-eval','l3-security','l3-compliance','l3-operations','l3-analytics','l3-prototype','l3-computer-use'],
+    business: ['l4-service','l4-marketing','l4-bi','l4-knowledge','l4-automation','l4-dev','l4-change','l4-value','l4-commercialization'],
+    efficiency: ['l5-search','l5-writing','l5-meeting','l5-learning','l5-ai-sites','l5-decision'],
+    income: ['l6-media','l6-tools','l6-consulting','l6-digital-human','l6-data-service','l6-saas-agent','l6-skill-market']
+  };
+  document.querySelectorAll('.feature-card').forEach(function (card) {
+    var sectionId = card.closest('.section') ? card.closest('.section').id : '';
+    var code = layerOf[sectionId] || '';
+    var pos = Array.prototype.indexOf.call(card.parentNode.children, card) + 1;
+    var id = (skillIds[sectionId] || [])[pos - 1];
     if (!id) return;
+    card.id = id;
     var head = document.createElement('div');
     head.className = 'card-head';
     var no = document.createElement('span');
     no.className = 'card-no';
-    var code = layerOf[card.closest('.section') ? card.closest('.section').id : ''] || '';
-    var pos = Array.prototype.indexOf.call(card.parentNode.children, card) + 1;
     no.textContent = code + '-' + String(pos).padStart(2, '0');
     head.appendChild(no);
     head.insertAdjacentHTML('beforeend', iconSvg(id));
@@ -1740,6 +1743,15 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
     if (title) link.setAttribute('aria-label', '进入' + title.textContent.trim() + '专项学习路径');
     card.appendChild(link);
   });
+
+  var focusId = (location.hash || '').replace(/^#/, '');
+  var focusCard = document.getElementById(focusId);
+  if (focusCard && focusCard.classList.contains('feature-card')) {
+    focusCard.classList.add('is-located');
+    window.addEventListener('load', function () {
+      focusCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, { once: true });
+  }
 
   var navLinks = [].slice.call(document.querySelectorAll('#navlinks a'));
   var targets = ['foundation', 'skills', 'product', 'business', 'efficiency', 'income', 'resources']

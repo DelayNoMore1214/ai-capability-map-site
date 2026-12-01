@@ -112,7 +112,7 @@ window.L{层}_CHECKPOINT_SETS = { 'l3-security': {layer,title,version,checkpoint
 
 ---
 
-## 5. 发布单元：六件套（缺一不可）
+## 5. 发布单元：七件套（缺一不可）
 
 > 依据 `专项学习内容编写指南.md` 第一节。只做第 1 条，视为未完成。
 
@@ -120,8 +120,17 @@ window.L{层}_CHECKPOINT_SETS = { 'l3-security': {layer,title,version,checkpoint
 2. `ai-capability-learning-path.html` 路径：三阶段 6 条目 + 实践任务 + 资源
 3. 6 个单元正文写入对应 `-data.js`
 4. 在 `window.L{层}_CHECKPOINT_SETS` 注册，并在 `checkpoint.html` 引入脚本
-5. 把路径 ID 加入 `learning-path.html` 的 `detailedSkills` 白名单（否则「进入学习」不显示）
-6. 该能力项在题池里 ≥2 题，并升 `version`
+5. **三张映射表必须同改**（最容易漏，漏了卡片就没有编号/图标/「进入专项学习」）：
+   - `index.html` 的 `skillIds.{层}` 数组：按卡片**文档顺序**补上路径 ID，长度要与该层卡片数一致
+   - `index.html` 的 `icons` 表 + `<symbol id="i-{路径ID}">`：缺 symbol 则图标空白
+   - `learning-path.html` 的 `catalog` 数组：缺则上一篇/下一篇跳过该路径
+6. 把路径 ID 加入 `learning-path.html` 的 `detailedSkills` 白名单（否则路径页的「进入学习」不显示）
+7. 该能力项在题池里 ≥2 题，并升 `version`
+
+自检命令（在 `ai-capability-map-site/` 下执行，输出应全部 `OK`）：
+```bash
+node -e "const fs=require('fs'),s=fs.readFileSync('index.html','utf8');const m=s.match(/var skillIds = \{([\s\S]*?)\n  \};/)[1];const map={};m.replace(/(\w+): \[([^\]]*)\]/g,(_,k,v)=>map[k]=v.split(',').map(x=>x.trim().replace(/'/g,'')).filter(Boolean));const ic=eval('('+s.match(/var icons = (\{[^}]*\})/)[1]+')');['foundation','skills','product','business','efficiency','income'].forEach(id=>{const i=s.indexOf('id=\"'+id+'\"'),j=s.indexOf('</section>',i);const n=(s.slice(i,j).match(/class=\"feature-card/g)||[]).length;const a=map[id]||[];console.log(id,n===a.length?'OK':'MISMATCH','noIcon:',a.filter(x=>!ic[x]).join(',')||'-')})"
+```
 
 同时更新四处计数：首屏统计、层内「N 项能力」、各层「开始测验 · N 题」、资源矩阵行。
 
