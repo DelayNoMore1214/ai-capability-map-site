@@ -1278,7 +1278,7 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
     <div class="layer-bar is-dark">
       <svg class="bar-icon" style="color:var(--accent-on-dark)" aria-hidden="true"><use href="#i-l4-knowledge"/></svg>
       <h2>推荐学习资源</h2>
-      <span class="layer-meta"><span>5 个资源</span></span>
+      <span class="layer-meta"><span>4 个资源 + 1 篇延伸阅读</span></span>
     </div>
     <p class="subtitle">基于能力地图的每一项能力，我们为你匹配了最优质的学习资源。点击即可直达对应章节。</p>
     <a class="read-more" href="ai-keyword-dictionary-2026-09.html">延伸阅读 · 9 月 AI 关键词词典（41 条术语 / 2 个赛道对照 / 12 个竞品拆解）<span>→</span></a>
@@ -1361,7 +1361,10 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
       </div>
     </div>
 
-    <div class="resource-table-wrap">
+    <details class="resource-matrix">
+      <summary>资源-能力对照（人工整理，覆盖 27/46）</summary>
+      <div class="resource-matrix-note">匹配度说明：完美 = 主学入口；匹配 = 覆盖主体内容；部分 = 仅作补充；— = 暂无直接匹配。表格为人工整理，不随学习进度或卡片资源徽章自动更新。</div>
+      <div class="resource-table-wrap">
       <table class="resource-table">
         <thead>
           <tr>
@@ -1371,6 +1374,8 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
             <th style="width:100px;text-align:center;"><br>Prompt Guide</th>
             <th>学习链接</th>
           </tr>
+        </thead>
+        <tbody>
           <tr>
             <td><span class="rt-layer rt-layer-3">L3 产品</span></td>
             <td class="rt-name">Computer Use 与智能体浏览器</td>
@@ -1391,8 +1396,6 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
               <a class="rt-link-ai" href="https://agentskills.io/" target="_blank">Agent Skills</a>
             </div></td>
           </tr>
-        </thead>
-        <tbody>
           <!-- Layer 1 -->
           <tr>
             <td><span class="rt-layer rt-layer-1">L1 认知</span></td>
@@ -1606,24 +1609,6 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
               <a class="rt-link-hm" href="https://hermes-agent.nousresearch.com/docs/zh-Hans/user-guide/cli" target="_blank">Hermes 研发</a>
             </div></td>
           </tr>
-          <tr>
-            <td><span class="rt-layer rt-layer-4">L4 业务</span></td>
-            <td class="rt-name">AI 驱动的组织变革管理</td>
-            <td class="rt-match"><span class="rt-match-partial">—</span></td>
-            <td class="rt-match"><span class="rt-match-partial">—</span></td>
-            <td><div class="rt-links">
-              <span style="font-size:12px;color:var(--ink-text-3);">推荐资源收集中</span>
-            </div></td>
-          </tr>
-          <tr>
-            <td><span class="rt-layer rt-layer-4">L4 业务</span></td>
-            <td class="rt-name">AI 实践落地与价值验证</td>
-            <td class="rt-match"><span class="rt-match-partial">—</span></td>
-            <td class="rt-match"><span class="rt-match-partial">—</span></td>
-            <td><div class="rt-links">
-              <span style="font-size:12px;color:var(--ink-text-3);">推荐资源收集中</span>
-            </div></td>
-          </tr>
           <!-- Layer 5 -->
           <tr>
             <td><span class="rt-layer rt-layer-5">L5 提效</span></td>
@@ -1681,17 +1666,9 @@ footer p a:hover { color:var(--ink-text); text-decoration:underline; }
           </tr>
         </tbody>
       </table>
-    </div>
+      </div>
+    </details>
     
-  </div>
-</section>
-
-<!-- ===== CTA ===== -->
-<section class="cta-section">
-  <div class="inner">
-    <h2>从 L1 认知地基开始</h2>
-    <p>6 个层级、46 项能力、93 道测验题。建议按顺序推进：先看能力地图，再进专项路径，最后用测验确认掌握程度。</p>
-    <a href="#foundation" class="btn-cta">进入 L1 认知地基</a>
   </div>
 </section>
 
