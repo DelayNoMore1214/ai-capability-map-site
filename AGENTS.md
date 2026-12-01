@@ -30,6 +30,7 @@ cd ai-capability-map-site && python3 -m http.server 8080
 | `ai-capability-quiz.html`                                                                 | 分层测验页：分组渲染、组内得分、通过线判定               | 中。逻辑改动要跑冒烟测试                       |
 | `ai-capability-drills-data.js`                                                            | 实操题库数据：32 道 T1–T4                   | 中。字段缺失会白屏                          |
 | `ai-capability-drills.html`                                                               | 实操题库页：筛选、验收勾选、5 维自评                 | 中                                  |
+| `tools/check-cardmap.js` | 卡片-路径映射自检（卡片数/skillIds/路径/symbol/catalog 四项）。改完卡片必跑 | 低 |
 | `ai-capability-harness-scorecard.html` | Agent 运行时十维评分卡（交互工具）：0–2 锚点、可调权重、一票否决、导出 Markdown | 低。纯前端无数据依赖 |
 | `ai-capability-learning-path.html`                                                        | 43 条专项路径概要（三阶段 × 6 条目）              | 中。`detailedSkills` 白名单决定「进入学习」是否显示 |
 | `ai-capability-checkpoint.html`                                                           | 学习单元详情页：六段式模板 + 题池抽取                | 中。模板与字段强耦合                         |
@@ -127,10 +128,11 @@ window.L{层}_CHECKPOINT_SETS = { 'l3-security': {layer,title,version,checkpoint
 6. 把路径 ID 加入 `learning-path.html` 的 `detailedSkills` 白名单（否则路径页的「进入学习」不显示）
 7. 该能力项在题池里 ≥2 题，并升 `version`
 
-自检命令（在 `ai-capability-map-site/` 下执行，输出应全部 `OK`）：
+自检命令（在 `ai-capability-map-site/` 下执行，输出应全部 `OK`，退出码 0）：
 ```bash
-node -e "const fs=require('fs'),s=fs.readFileSync('index.html','utf8');const m=s.match(/var skillIds = \{([\s\S]*?)\n  \};/)[1];const map={};m.replace(/(\w+): \[([^\]]*)\]/g,(_,k,v)=>map[k]=v.split(',').map(x=>x.trim().replace(/'/g,'')).filter(Boolean));const ic=eval('('+s.match(/var icons = (\{[^}]*\})/)[1]+')');['foundation','skills','product','business','efficiency','income'].forEach(id=>{const i=s.indexOf('id=\"'+id+'\"'),j=s.indexOf('</section>',i);const n=(s.slice(i,j).match(/class=\"feature-card/g)||[]).length;const a=map[id]||[];console.log(id,n===a.length?'OK':'MISMATCH','noIcon:',a.filter(x=>!ic[x]).join(',')||'-')})"
+node tools/check-cardmap.js
 ```
+检查四项：每层卡片数 == `skillIds` 数组长度、每个 ID 在 `learning-path.html` 有对应 `P()` 路径、有 `<symbol id="i-{ID}">`、在 `catalog` 里。任一不满足则退出码 1，可直接挂 pre-commit。
 
 同时更新四处计数：首屏统计、层内「N 项能力」、各层「开始测验 · N 题」、资源矩阵行。
 
