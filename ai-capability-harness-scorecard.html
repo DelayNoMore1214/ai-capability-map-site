@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent 运行时十维评分卡 — AI 能力地图</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fff; --paper-2:#f7f8fa; --paper-3:#f1f3f6;
+  --line:rgba(17,24,39,.10); --line-2:rgba(17,24,39,.22);
+  --text:#111827; --text-2:#4b5565; --text-3:#6b7487;
+  --accent:#4f46e5; --accent-soft:#eef0fd; --ok:#16a34a; --warn:#b45309; --bad:#be123c;
+  --dur-1:150ms; --ease:cubic-bezier(.22,1,.36,1);
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter','Noto Sans SC',-apple-system,system-ui,sans-serif;background:var(--paper);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:52px}
+.nav a{font-family:var(--mono);font-size:12px;color:var(--text);text-decoration:none;padding:5px 10px;border:1px solid var(--line);border-radius:6px}
+.nav a:hover{background:var(--paper-3)}
+.nav span{font-family:var(--mono);font-size:12px;color:var(--text-3)}
+.main{max-width:1120px;margin:auto;padding:36px 24px 70px}
+.kicker{font-family:var(--mono);font-size:12px;color:var(--text-3);margin-bottom:8px}
+h1{font-size:29px;font-weight:500;letter-spacing:-.01em;margin-bottom:10px}
+.lead{font-size:14px;color:var(--text-2);max-width:800px}
+.note{margin-top:14px;border-left:2px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 6px 6px 0;font-size:13px;color:var(--text-2);max-width:840px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:24px 0 18px}
+.tab{font-family:var(--mono);font-size:12px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--text-2);cursor:pointer;transition:background-color var(--dur-1) var(--ease)}
+.tab:hover{background:var(--paper-3)}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.panel{display:none}
+.panel.on{display:block}
+.tip{font-size:13px;color:var(--text-3);margin-bottom:10px}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:820px}
+thead th{position:sticky;top:0;background:var(--paper-2);text-align:left;font-family:var(--mono);font-size:11px;font-weight:400;color:var(--text-2);padding:9px 10px;border-bottom:1px solid var(--line-2);white-space:nowrap}
+thead th.c{text-align:center;width:118px}
+tbody td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:hover{background:var(--paper-2)}
+.dn{font-weight:500;white-space:nowrap}
+.dn small{display:block;font-family:var(--mono);font-size:10px;color:var(--text-3);font-weight:400}
+.wt{display:inline-flex;align-items:center;gap:3px;margin-left:6px}
+.wt button{width:18px;height:18px;border:1px solid var(--line);background:var(--paper);border-radius:4px;font-size:12px;line-height:1;cursor:pointer;color:var(--text-2)}
+.wt button:hover{background:var(--paper-3)}
+.wt b{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--text-2);min-width:24px;text-align:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.seg button{width:34px;height:26px;border:0;background:var(--paper);font-family:var(--mono);font-size:12px;color:var(--text-3);cursor:pointer;transition:background-color var(--dur-1) var(--ease)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button:hover{background:var(--paper-3)}
+.seg button.on{background:var(--accent);color:#fff}
+.seg button.veto.on{background:var(--bad)}
+tfoot td{padding:10px;border-top:1px solid var(--line-2);font-family:var(--mono);font-size:12px}
+.total{font-size:15px;font-weight:500;color:var(--text)}
+.rank{font-family:var(--mono);font-size:11px;padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--text-2)}
+.rank.first{border-color:rgba(22,163,74,.35);color:var(--ok)}
+.rank.out{border-color:rgba(190,18,60,.3);color:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.btn{font-size:13px;padding:8px 14px;border-radius:7px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+.btn.ghost{background:var(--paper);color:var(--accent)}
+.btn:hover{filter:brightness(.96)}
+.msg{font-family:var(--mono);font-size:12px;color:var(--text-3)}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:12px;background:var(--paper)}
+.card h3{font-size:15px;font-weight:500;margin-bottom:4px}
+.card .q{font-size:13px;color:var(--text-3);margin-bottom:10px}
+.anchors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.anchor{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--paper-2)}
+.anchor b{display:block;font-family:var(--mono);font-size:11px;color:var(--text-2);margin-bottom:3px}
+.anchor p{font-size:13px}
+.miss{margin-top:10px;font-size:13px;color:var(--warn)}
+.prose p{font-size:14px;color:var(--text-2);margin-bottom:12px;max-width:860px}
+.prose h3{font-size:15px;font-weight:500;margin:22px 0 8px}
+ol.trend{padding-left:20px}
+ol.trend li{font-size:14px;margin-bottom:10px;max-width:860px}
+.tl{border-left:2px solid var(--line-2);padding-left:16px;margin:12px 0 4px}
+.tl div{font-size:13px;color:var(--text-2);margin-bottom:10px}
+.tl b{font-family:var(--mono);font-size:11px;color:var(--text);display:block}
+footer{max-width:1120px;margin:auto;padding:28px 24px 60px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--text-3);display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:var(--text-2);text-decoration:none}
+footer a:hover{color:var(--accent)}
+@media(max-width:760px){h1{font-size:23px}.main{padding:24px 14px 60px}.anchors{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="nav"><div class="nav-inner"><a href="index.html">← 返回能力地图</a><span>L2-07 · 运行时选型</span></div></div>
+<main class="main">
+  <div class="kicker">SCORECARD · Agent Harness</div>
+  <h1>Agent 运行时十维评分卡</h1>
+  <p class="lead">把「哪个 Harness 更好」从口头争论变成可复算的比较：十个维度、每维 0–2 分的行为锚点、可调权重、一票否决，最后给出加权总分与淘汰原因。</p>
+  <div class="note">用法：先勾硬约束（一票否决），再按每维锚点打分。分数不是目的——<strong>每个分数背后必须有一条证据</strong>（文档、代码、实测或合同条款）。没有证据的分数只能打 1。</div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-p="p1">① 评分卡</button>
+    <button class="tab" data-p="p2">② 十维详解</button>
+    <button class="tab" data-p="p3">③ 由来与趋势</button>
+  </div>
+
+  <section class="panel on" id="p1">
+    <div class="tip">四列是四种常见形态，可直接改。点数字打 0/1/2 分，点 ± 调权重，勾 ☠ 表示「该维为 0 直接淘汰」。</div>
+    <div class="wrap"><table>
+      <thead><tr><th>维度（权重）</th><th class="c">开源自建</th><th class="c">云托管</th><th class="c">极简脚本</th><th class="c">企业级全家桶</th></tr></thead>
+      <tbody id="rows"></tbody>
+      <tfoot><tr><td>加权总分 / 淘汰状态</td><td id="t0"></td><td id="t1"></td><td id="t2"></td><td id="t3"></td></tr></tfoot>
+    </table></div>
+    <div class="actions">
+      <button class="btn" id="export">复制为 Markdown 表格</button>
+      <button class="btn ghost" id="reset">恢复默认</button>
+      <span class="msg" id="msg"></span>
+    </div>
+  </section>
+
+  <section class="panel" id="p2"><div id="detail"></div></section>
+
+  <section class="panel" id="p3">
+    <div class="prose">
+      <h3>为什么 2026 年才需要「横向比较运行时」</h3>
+      <p>2023–2025 年，讨论重心是模型：谁的上下文更长、谁的多模态更强。选型就是选模型，Harness 只是各家自己写的胶水代码，没有可比性。</p>
+      <p>三件事同时发生后，比较对象变了：<strong>①模型能力同质化</strong>（旗舰之间差距缩小，差异转移到「怎么组织模型工作」）；<strong>②标准分层</strong>（API、能力包、连接、路由、执行逐层出现厂商中立规范，十维因此有了共同语言）；<strong>③成本塌陷</strong>（分层路由把单价压到原来的零头，运行时效率与治理成本开始主导总成本）。</p>
+      <p>另一条推力来自事故：智能体浏览器能绕过同源策略、注入成功率压到 11% 仍未清零、Agent 借用用户登录态导致「与本人不可区分」。安全从「提示词写清楚」变成「执行环境必须隔离」，沙箱与会话回放从加分项变成硬指标。</p>
+      <h3>十维是怎么选出来的</h3>
+      <p>不是理论推演，而是把「一次真实事故/一次真实迁移」倒推成维度：迁不动供应商 → 路由与许可；查不出为什么错 → 可观测与会话持久化；上线跑一周就崩 → 沙箱与超时；改一个工具要改十处 → 扩展机制；新人半天上不了手 → 启动体验与预设模式；工具调用轮次太多 → 调用方式；多任务互相污染 → 多 Agent 协作。</p>
+      <p>所以每一维都对应一个「会疼的地方」。如果你的场景不会疼，就把权重调低甚至归零——评分卡不是标准答案，是你场景的显影液。</p>
+      <h3>2026 年的五个变化趋势</h3>
+      <ol class="trend">
+        <li><strong>从「功能清单」到「可治理性」</strong>：早期比谁工具多，现在比谁能审计、能回滚、能限权。功能可以补，治理补不上。</li>
+        <li><strong>从「有状态长连接」到「无状态 + 多轮往返」</strong>：MCP 2026-07 规范改为无状态请求响应，换来可部署到无服务器与边缘、易路由易审计；代价是客户端要自己管更多状态。</li>
+        <li><strong>从「文本日志」到「仅追加轨迹 + Fork 回放」</strong>：可覆盖的日志无法还原决策序列；能复现某次失败，才谈得上客诉处理与责任界定。</li>
+        <li><strong>从「声明式调用」到「代码化调用」并存</strong>：PTC 让模型用代码编排循环分支、减少往返，但执行面扩大，沙箱与审计要求同步上升。</li>
+        <li><strong>从「插件市场」到「准入制度」</strong>：十项目标准化了格式，却没人规定「谁能发布、加载后能碰什么」。准入（发布者、版本、可达范围、可撤销）成为宿主产品的差异化能力。</li>
+      </ol>
+      <h3>四个常见误判</h3>
+      <p><strong>①把总分当结论</strong>：加权总分只用于排序，决策要看「哪一维触发了否决」与「最强项是否真的用得上」。<strong>②权重平均分配</strong>：平均分等于没有观点，权重必须来自场景约束（合规 40% 和合规 5% 是两种产品）。<strong>③用官网宣传打分</strong>：宣称支持 ≠ 生产可用，凡无法验证的一律 1 分。<strong>④忽略迁移成本</strong>：换运行时不是换库，准入、审计、监控、培训都要重做，这部分要计入退出成本。</p>
+      <div class="tl">
+        <div><b>2024-11 → 2025</b>MCP 提出并被捐给基金会，连接层开始收敛；Agent 仍以「能调工具」为主要卖点。</div>
+        <div><b>2025-10 → 2025-12</b>Agent Skills 出现并成为开放标准，能力包从「提示词库」变成「可安装资产」。</div>
+        <div><b>2026-07</b>MCP 规范改为无状态并引入多轮往返，运行时可以跑在无服务器与边缘。</div>
+        <div><b>2026-10</b>基金会一次性接收四个项目，智能体栈每层都有厂商中立规范；「准入」成为唯一空白。</div>
+        <div><b>2026-11 → 12</b>多智能体成为默认开发范式，编排税被写进成本模型；沙箱、会话回放进入采购清单。</div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>AI 能力地图 2026.12 · 挂载于 L2-07 Agent Harness 与智能体运行时</span>
+  <span><a href="index.html#skills">回 L2 核心技能</a> · <a href="ai-capability-drills.html?layer=l2">L2 实操训练</a> · <a href="ai-capability-checkpoint.html?skill=l2-harness&amp;checkpoint=0-0">l2-harness 单元</a></span>
+</footer>
+<script>
+const DIMS=[
+ {k:'arch',n:'架构哲学',q:'它怎么组织「循环 / 会话 / 工具 / 权限」这四件事？',w:1,
+  a:['单体循环，四件事混在一起','有分层但耦合，改一处动全身','职责清晰，循环/会话/工具/权限可分别替换'],
+  miss:'把「支持插件」当成架构清晰；插件多不等于分层好。'},
+ {k:'license',n:'许可与部署',q:'能不能私有化？许可允不允许商用与二次分发？',w:1.5,veto:true,
+  a:['仅 SaaS，无法私有化','可私有化但许可限制商用/闭源再分发','许可清晰，支持私有化、离线与二次分发'],
+  miss:'只看「开源」不看许可证类型；MIT 与 AGPL 在商业上是两回事。'},
+ {k:'ext',n:'扩展机制',q:'加一个工具或改一个行为，要改几处？',w:1,
+  a:['改核心代码，升级即冲突','有扩展点但需改配置多处','插件化，声明即可接入且可卸载'],
+  miss:'扩展点多 ≠ 可维护；没有生命周期与清理机制会越装越乱。'},
+ {k:'obs',n:'可观测性',q:'出问题能不能只靠日志还原决策序列？',w:1.2,
+  a:['只有 console 输出','有结构化日志，但无法回放','仅追加轨迹，可按版本回放与 Fork 复现'],
+  miss:'有日志不等于可复现；覆盖式日志会丢掉中间步骤。'},
+ {k:'boot',n:'启动体验',q:'新人多久能跑通第一个任务？',w:.8,
+  a:['要看文档改一堆配置才能跑','一条命令能起，但示例不全','一条命令起，自带可跑示例与预设'],
+  miss:'上手快常靠隐藏默认值，生产前要确认这些默认值是否安全。'},
+ {k:'preset',n:'预设模式',q:'是否为不同风险的任务提供成体系的默认配置？',w:1,
+  a:['只有一个默认模式','有少数预设但含义不清','按任务风险分层预设，参数有文档解释'],
+  miss:'预设多不等于好用；关键是每个预设的适用边界说清楚。'},
+ {k:'tools',n:'工具调用方式',q:'支持声明式与代码化调用吗？各自代价是否可控？',w:1,
+  a:['只支持单一方式，且不可扩展','两种都支持但代码化无隔离','两种可选，代码化有沙箱与审计'],
+  miss:'代码化调用省往返，但执行面扩大；没有沙箱等于给模型 root。'},
+ {k:'sandbox',n:'沙箱隔离',q:'网络、文件、进程、凭证四类资源分别怎么限？',w:1.5,veto:true,
+  a:['无隔离，靠提示词约束','只做进程/容器隔离，网络与凭证未限','四类资源分级限制，权限按工具×资源授予'],
+  miss:'「有容器」不等于沙箱；容器里放着长期凭证等于没隔离。'},
+ {k:'session',n:'会话持久化',q:'能否中断恢复、分支试错、事后回放？',w:1.2,
+  a:['刷新即丢，无持久化','可持久化但不可回放/分支','持久化 + 回放 + 分支（Fork）'],
+  miss:'把「存了聊天记录」当成会话持久化；恢复要重建状态，而非重放副作用。'},
+ {k:'multi',n:'多 Agent 协作',q:'子 Agent 是否隔离上下文？结果如何合并与兜底？',w:1,
+  a:['不支持或只靠提示模拟','支持派生但共享上下文，易互相污染','独立上下文与工作树，有合并与冲突处理'],
+  miss:'并行不等于更快；没有合并策略时，编排税会吃掉全部收益。'}
+];
+const CANDS=['开源自建','云托管','极简脚本','企业级'];
+const DEFAULT={
+ arch:[2,1,1,2], license:[2,1,2,1], ext:[2,1,1,2], obs:[2,2,1,2], boot:[1,2,2,1],
+ preset:[1,2,0,2], tools:[2,1,1,2], sandbox:[2,2,0,2], session:[2,2,1,2], multi:[2,1,0,2]
+};
+let score=JSON.parse(JSON.stringify(DEFAULT));
+let weight=Object.fromEntries(DIMS.map(d=>[d.k,d.w]));
+let veto=Object.fromEntries(DIMS.map(d=>[d.k,!!d.veto]));
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function rows(){
+  $('rows').innerHTML=DIMS.map(d=>`<tr>
+    <td class="dn">${d.n}<span class="wt"><button data-w="${d.k}" data-v="-1">−</button><b>${weight[d.k].toFixed(1)}</b><button data-w="${d.k}" data-v="1">+</button></span>
+      <small>${esc(d.q)}</small></td>
+    ${[0,1,2,3].map(ci=>`<td style="text-align:center"><span class="seg">
+      ${[0,1,2].map(v=>`<button class="${score[d.k][ci]===v?'on':''} ${veto[d.k]&&v===0?'veto':''}" data-k="${d.k}" data-c="${ci}" data-s="${v}">${v}</button>`).join('')}
+    </span></td>`).join('')}
+  </tr>`).join('');
+  $('rows').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.w, v=+b.dataset.v;
+    weight[k]=Math.max(0,Math.min(2,Math.round((weight[k]+v*0.1)*10)/10));
+    render();
+  });
+  $('rows').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{
+    score[b.dataset.k][+b.dataset.c]=+b.dataset.s;render();
+  });
+}
+
+function totals(){
+  const out=[];
+  for(let c=0;c<4;c++){
+    let sum=0,wsum=0,vetos=[];
+    DIMS.forEach(d=>{
+      const s=score[d.k][c], w=weight[d.k];
+      sum+=s*w; wsum+=2*w;
+      if(veto[d.k]&&s===0) vetos.push(d.n);
+    });
+    out.push({score:sum/wsum*10, vetos}); // 满分 10
+  }
+  const valid=out.map((o,i)=>o.vetos.length?null:o.score);
+  const best=Math.max(...valid.filter(v=>v!==null),-1);
+  return out.map((o,i)=>({...o, first:!o.vetos.length&&Math.abs(o.score-best)<1e-9}));
+}
+
+function render(){
+  rows();
+  const t=totals();
+  t.forEach((o,i)=>{
+    $('t'+i).innerHTML=`<span class="total">${o.vetos.length?'—':o.score.toFixed(1)}</span> ${o.vetos.length?`<span class="rank out">淘汰</span><div style="font-size:11px;color:#be123c;margin-top:2px">触发否决：${esc(o.vetos.join('、'))}</div>`:(o.first?'<span class="rank first">最优</span>':`<span class="rank">第 ${t.filter(x=>!x.vetos.length&&x.score>o.score).length+1} 名</span>`)}`;
+  });
+}
+
+function detail(){
+  $('detail').innerHTML=DIMS.map((d,i)=>`<div class="card">
+    <h3>${i+1}. ${d.n}　<span style="font-family:var(--mono);font-size:11px;color:var(--text-3)">默认权重 ${d.w}${d.veto?' · 可设否决':''}</span></h3>
+    <div class="q">${esc(d.q)}</div>
+    <div class="anchors">${d.a.map((x,j)=>`<div class="anchor"><b>${j} 分</b><p>${esc(x)}</p></div>`).join('')}</div>
+    <div class="miss">常见误判：${esc(d.miss)}</div>
+  </div>`).join('')+`<div class="card"><h3>怎么用这张卡</h3>
+    <div class="anchors" style="grid-template-columns:1fr 1fr">
+      <div class="anchor"><b>① 先定否决</b><p>把「绝不能妥协」的条件设成否决：必须私有化、必须沙箱、必须可回放。为 0 即出局，不参与加权。</p></div>
+      <div class="anchor"><b>② 再定权重</b><p>权重来自场景：面向强合规客户，许可与沙箱各 1.5 起；内部工具可把启动体验提到 1.2。</p></div>
+      <div class="anchor"><b>③ 逐维找证据</b><p>每维至少一条可验证证据：文档章节、代码位置、实测日志、合同条款。找不到就是 1 分。</p></div>
+      <div class="anchor"><b>④ 算分后看散点</b><p>总分接近时看强项是否用得上：小团队用不到多 Agent，就不要为它付复杂度。</p></div>
+    </div></div>`;
+}
+
+$('tabs').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+  $('tabs').querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  $(b.dataset.p).classList.add('on');
+});
+$('reset').onclick=()=>{score=JSON.parse(JSON.stringify(DEFAULT));weight=Object.fromEntries(DIMS.map(d=>[d.k,d.w]));render();$('msg').textContent='已恢复默认';};
+$('export').onclick=async()=>{
+  const t=totals();
+  let md='| 维度 | 权重 | '+CANDS.join(' | ')+' |\n|---|---|'+CANDS.map(()=>'---|').join('')+'\n';
+  DIMS.forEach(d=>{md+=`| ${d.n} | ${weight[d.k].toFixed(1)} | ${score[d.k].join(' | ')} |\n`;});
+  md+=`| **加权总分（满分 10）** | — | ${t.map(o=>o.vetos.length?'淘汰':o.score.toFixed(1)).join(' | ')} |\n`;
+  try{await navigator.clipboard.writeText(md);$('msg').textContent='已复制 Markdown（粘贴到交付物里）';}
+  catch(e){$('msg').textContent='复制失败，可手动选中表格';}
+};
+render();detail();
+</script>
+</body>
+</html>
