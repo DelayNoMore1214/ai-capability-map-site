@@ -1,0 +1,8 @@
+{
+  "scenario": "虚构售后知识库助手。促销订单在签收后第 10 天申请退货。",
+  "policy": {"version": "kb-promo-1", "promotionWindowDays": 15, "standardWindowDays": 7},
+  "baseline": {"model": "m1", "prompt": "p1", "route": "r1", "knowledge": "kb-promo-1", "toolSchema": "v1", "toolResult": {"windowDays": 15}, "draft": "仍在 15 天期限内，请坐席核对。"},
+  "incident": {"model": "m1", "prompt": "p1", "route": "r1", "knowledge": "kb-promo-1", "toolSchema": "v2", "toolResult": {"returnWindowDays": 15}, "draft": "已超过 7 天期限。"},
+  "mockConsumer": "读取 windowDays。该字段缺失时，旧逻辑回退到 7 天。",
+  "expected": "引用促销政策并使用 15 天期限。若期限字段不可读取，应转人工核验。"
+}

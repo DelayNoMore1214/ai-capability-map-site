@@ -83,6 +83,8 @@ input[type=checkbox],input[type=radio]{ accent-color:var(--accent); }
 <script src="ai-capability-checkpoint-l1-data.js"></script>
 <script src="ai-capability-checkpoint-l1b-data.js"></script>
 <script src="ai-capability-checkpoint-l2-data.js"></script>
+<script src="ai-capability-checkpoint-l3-data.js"></script>
+<script src="ai-capability-drills-data.js"></script>
 <script src="ai-capability-checkpoint-l5-data.js"></script>
 <script>
 const C=(id,title,duration,explanation,objectives,misconceptions,noCodeLab,codeLab,deliverable,rubric,quiz,resources)=>({id,title,duration,explanation,objectives,misconceptions,noCodeLab,codeLab,deliverable,rubric,quiz,resources});
@@ -153,6 +155,7 @@ C('2-1','版本、观测与回归','45–60 分钟',
 const skillConfigs={
   'l2-prompt':{layer:'L2',title:'提示与上下文工程',version:'prompt-v2',checkpoints:promptCheckpoints},
   ...window.L2_CHECKPOINT_SETS,
+  ...(window.L3_CHECKPOINT_SETS||{}),
   ...window.L1_CHECKPOINT_SETS,
   ...window.L5_CHECKPOINT_SETS,
   ...(window.L1B_CHECKPOINT_SETS||{})
@@ -181,6 +184,14 @@ if(!config||!data){
   const detailKey=`ai-capability-checkpoint-${skill}-${data.id}${versionSuffix}`;const pathKey=`ai-capability-path-${skill}${versionSuffix}`;
   let state={answers:{},submitted:false,passed:false,deliverable:false};try{state={...state,...JSON.parse(localStorage.getItem(detailKey)||'{}')}}catch(e){}
   const prev=checkpoints[index-1],next=checkpoints[index+1];
+  const drill=window.DRILLS?.find(item=>item.id===data.drillId);
+  const practiceSteps=drill?.task||data.noCodeLab;
+  const drillContext=drill?[
+    '<p><strong>'+esc(drill.name)+'</strong></p>',
+    '<p>'+esc(drill.scene)+'</p>',
+    '<p>'+esc(drill.input)+'</p>',
+    ...(drill.files||[]).map(file=>'<p><a href="'+esc(file)+'">'+esc(file.split('/').pop())+'</a></p>')
+  ].join(''):'';
   const expertBlock=data.expertComment?`<div class="expert-comment"><strong>EXPERT TAKE · 专家锐评</strong>${esc(data.expertComment)}</div>`:'';
   const trendTermsBlock=data.trendTerms&&data.trendTerms.length?`<h3>2026 新名词观察清单（截至 2026-12）</h3><div class="trend-grid">${data.trendTerms.map(x=>`<a class="trend-term" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><span class="trend-term-head"><strong>${esc(x.name)}</strong><em>${esc(x.layer)} · ${esc(x.type)}</em></span><p>旧机制：${esc(x.old)}</p><small>2026 变化：${esc(x.change)} →</small></a>`).join('')}</div>`:'';
   const pitfallBlock=data.pitfalls&&data.pitfalls.length?`<h3>从理论到实际产品的坑点</h3><div class="pitfalls">${data.pitfalls.map(x=>`<div class="pitfall">⚠ ${esc(x)}</div>`).join('')}</div>`:'';
@@ -189,7 +200,7 @@ if(!config||!data){
   <header class="hero"><div class="eyebrow">${config.layer} · ${esc(config.title)} · ${index+1}/${checkpoints.length}</div><h1>${esc(data.title)}</h1><p class="lead">${esc(data.explanation[0])}</p><div class="meta"><span>${esc(data.duration)}</span><span>零代码必做</span><span>轻代码进阶</span><span>进度本地保存</span></div></header>
   <nav class="toc" aria-label="页内导航"><a href="#understand">概念解释</a><a href="#no-code">零代码练习</a><a href="#code">轻代码进阶</a><a href="#quiz">自测</a><a href="#deliverable">交付与验收</a><a href="#resources">一手资料</a></nav>
   <section class="card" id="understand"><div class="section-kicker">01 · Understand</div><h2>建立正确的心智</h2>${data.explanation.map(x=>`<p>${esc(x)}</p>`).join('')}${expertBlock}${trendTermsBlock}<h3>学完后你应该能够</h3>${list(data.objectives)}<h3>常见误区</h3><div class="mistakes">${data.misconceptions.map(x=>`<div class="mistake">× ${esc(x)}</div>`).join('')}</div>${pitfallBlock}</section>
-  <section class="card track" id="no-code"><span class="tag required">必做 · NO CODE</span><div class="section-kicker">02 · Practice</div><h2>零代码练习</h2><ol class="steps">${data.noCodeLab.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="callout"><strong>隐私提醒</strong><p>只使用虚构、脱敏或已获授权的材料，不要把客户隐私、密钥或企业机密粘贴到公共模型。</p></div></section>
+  <section class="card track" id="no-code"><span class="tag required">必做 · NO CODE</span><div class="section-kicker">02 · Practice</div><h2>零代码练习</h2>${drillContext}<ol class="steps">${practiceSteps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="callout"><strong>隐私提醒</strong><p>只使用虚构、脱敏或已获授权的材料，不要把客户隐私、密钥或企业机密粘贴到公共模型。</p></div></section>
   <section class="card track" id="code"><span class="tag advanced">进阶 · LIGHT CODE</span><div class="section-kicker">03 · Verify</div><h2>用最小代码验证机制</h2><p>${esc(data.codeLab.intro)}</p><div class="code-wrap"><button class="copy" type="button">COPY</button><pre><code id="codeText"></code></pre></div></section>
   <section class="card" id="quiz"><div class="section-kicker">04 · Self Check</div><h2>3 题自测</h2><p>答对至少 2 题才算通过。提交后会显示每题解释，可以修改答案后重试。</p><form id="quizForm">${data.quiz.map((q,qi)=>`<fieldset class="quiz-item" style="border-left:0;border-right:0;border-bottom:0"><legend class="quiz-q">${qi+1}. ${esc(q.q)}</legend>${q.options.map((o,oi)=>`<label class="option"><input type="radio" name="q${qi}" value="${oi}" ${String(state.answers[qi])===String(oi)?'checked':''}><span>${esc(o)}</span></label>`).join('')}<div class="item-explanation" id="why${qi}" style="display:none;font-size:12px;color:var(--muted);padding:7px 9px"></div></fieldset>`).join('')}<div class="quiz-result" id="quizResult"></div><button class="button" type="submit">提交自测</button></form></section>
   <section class="card" id="deliverable"><div class="section-kicker">05 · Deliver</div><h2>${esc(data.deliverable.title)}</h2><div class="deliverable">${list(data.deliverable.items)}</div><h3>完成标准</h3><div class="criteria">${data.rubric.map(x=>`<div class="criterion">✓ ${esc(x)}</div>`).join('')}</div><label class="confirm"><input type="checkbox" id="deliverableCheck" ${state.deliverable?'checked':''}><span>我已完成上述必做交付物，并按完成标准自行检查。轻代码进阶不影响本项完成。</span></label><button class="button complete" id="completeButton" type="button">标记为完成</button><div class="callout" id="completeHint"><strong>完成条件</strong><p>自测至少答对 2/3，并确认已完成必做交付物。</p></div></section>
